@@ -113,14 +113,18 @@ export default function AppNavigator() {
               animation: "timing",
               config: {
                 duration: 300,
-                easing: require("react-native").Easing.out(require("react-native").Easing.poly(4)),
+                easing: require("react-native").Easing.out(
+                  require("react-native").Easing.poly(4),
+                ),
               },
             },
             close: {
               animation: "timing",
               config: {
                 duration: 250,
-                easing: require("react-native").Easing.in(require("react-native").Easing.poly(4)),
+                easing: require("react-native").Easing.in(
+                  require("react-native").Easing.poly(4),
+                ),
               },
             },
           },
@@ -141,15 +145,27 @@ export default function AppNavigator() {
           component={InstallmentDetailScreen}
         />
         <Stack.Screen name="ContractDetail" component={ContractDetailScreen} />
-        <Stack.Screen name="EditProfile" component={EditProfileScreen} options={{ animation: "slide_from_bottom" }} />
+        <Stack.Screen
+          name="EditProfile"
+          component={EditProfileScreen}
+          options={{ animation: "slide_from_bottom" }}
+        />
         <Stack.Screen name="Installments" component={InstallmentsScreen} />
         <Stack.Screen name="Referral" component={ReferralScreen} />
         <Stack.Screen name="Notifications" component={NotificationsScreen} />
         <Stack.Screen name="Documents" component={DocumentsScreen} />
         <Stack.Screen name="Redemption" component={RedemptionScreen} />
         <Stack.Screen name="Contracts" component={ContractsScreen} />
-        <Stack.Screen name="Settings" component={SettingsScreen} options={{ animation: "slide_from_bottom" }} />
-        <Stack.Screen name="Support" component={SupportScreen} options={{ animation: "slide_from_bottom" }} />
+        <Stack.Screen
+          name="Settings"
+          component={SettingsScreen}
+          options={{ animation: "slide_from_bottom" }}
+        />
+        <Stack.Screen
+          name="Support"
+          component={SupportScreen}
+          options={{ animation: "slide_from_bottom" }}
+        />
         <Stack.Screen name="Search" component={SearchScreen} />
       </Stack.Navigator>
     </NavigationContainer>
