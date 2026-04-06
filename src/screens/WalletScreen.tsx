@@ -21,8 +21,11 @@ export default function WalletScreen() {
   const { colors } = useTheme();
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<User | null>(null);
+
+  // RTL/LTR layout helpers
   const rowDirection = isRTL ? "row-reverse" : "row";
   const textAlign = isRTL ? "right" : "left";
+  const alignStart = isRTL ? "flex-end" : "flex-start";
 
   useEffect(() => {
     api.getUser().then((data) => {
@@ -89,10 +92,22 @@ export default function WalletScreen() {
     >
       <ScreenHeader title={t("myWallet")} showBack={false} />
       <ScrollView
-        contentContainerStyle={{ padding: 20, gap: 20, paddingBottom: 100 }}
+        contentContainerStyle={{
+          padding: 20,
+          gap: 20,
+          paddingBottom: 100,
+          direction: isRTL ? "rtl" : "ltr",
+        }}
       >
         <View
-          style={[styles.balanceCard, { backgroundColor: colors.primary, alignItems: isRTL ? "flex-end" : "center" }]}
+          style={[
+            styles.balanceCard,
+            {
+              backgroundColor: colors.primary,
+              alignItems: isRTL ? "flex-end" : "center",
+              direction: isRTL ? "rtl" : "ltr",
+            },
+          ]}
           testID="points-balance"
         >
           <Text
@@ -131,7 +146,7 @@ export default function WalletScreen() {
           </Text>
         </View>
         <View
-          style={[styles.statsGrid]}
+          style={[styles.statsGrid, { direction: isRTL ? "rtl" : "ltr" }]}
           testID="wallet-stats"
         >
           {stats.map(({ label, value, icon, color }) => (
@@ -142,46 +157,79 @@ export default function WalletScreen() {
                 {
                   backgroundColor: colors.card,
                   borderColor: colors.border,
-                  alignItems: isRTL ? "flex-end" : "flex-start",
+                  alignItems: alignStart,
+                  direction: isRTL ? "rtl" : "ltr",
                 },
               ]}
             >
               <View
-                style={[styles.statIcon, { backgroundColor: color + "15" }]}
+                style={{
+                  flexDirection: rowDirection,
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  width: "100%",
+                  marginBottom: 12,
+                  direction: isRTL ? "rtl" : "ltr",
+                }}
               >
-                <Ionicons name={icon} size={24} color={color} />
+                <View
+                  style={[styles.statIcon, { backgroundColor: color + "15" }]}
+                >
+                  <Ionicons name={icon} size={24} color={color} />
+                </View>
               </View>
-              <Text
+              <View
                 style={{
-                  fontSize: 22,
-                  fontWeight: "700",
-                  color: colors.foreground,
-                  textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  flexDirection: "column",
+                  alignItems: alignStart,
+                  width: "100%",
+                  direction: isRTL ? "rtl" : "ltr",
                 }}
               >
-                {value.toLocaleString()}
-              </Text>
-              <Text
-                style={{
-                  fontSize: 13,
-                  color: colors.mutedForeground,
-                  marginTop: 2,
-                  textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
-                }}
-              >
-                {label}
-              </Text>
+                <Text
+                  style={{
+                    fontSize: 22,
+                    fontWeight: "700",
+                    color: colors.foreground,
+                    textAlign,
+                    writingDirection: isRTL ? "rtl" : "ltr",
+                  }}
+                >
+                  {value.toLocaleString()}
+                </Text>
+                <Text
+                  style={{
+                    fontSize: 13,
+                    color: colors.mutedForeground,
+                    marginTop: 4,
+                    textAlign,
+                    writingDirection: isRTL ? "rtl" : "ltr",
+                  }}
+                >
+                  {label}
+                </Text>
+              </View>
             </View>
           ))}
         </View>
         <TouchableOpacity
           testID="view-history-button"
-          style={[styles.historyBtn, { borderColor: colors.primary }]}
+          style={[
+            styles.historyBtn,
+            {
+              borderColor: colors.primary,
+              direction: isRTL ? "rtl" : "ltr",
+            },
+          ]}
         >
           <Text
-            style={{ fontSize: 15, fontWeight: "600", color: colors.primary, textAlign, writingDirection: isRTL ? "rtl" : "ltr" }}
+            style={{
+              fontSize: 15,
+              fontWeight: "600",
+              color: colors.primary,
+              textAlign,
+              writingDirection: isRTL ? "rtl" : "ltr",
+            }}
           >
             {t("viewTransactionHistory")}
           </Text>

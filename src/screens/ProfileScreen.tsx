@@ -74,12 +74,13 @@ export default function ProfileScreen() {
       <View
         style={[
           styles.header,
-          { paddingTop: insets.top + 16, flexDirection: rowDirection },
+          {
+            paddingTop: insets.top + 16,
+            flexDirection: rowDirection,
+            direction: isRTL ? "rtl" : "ltr",
+          },
         ]}
       >
-        <Text style={[styles.headerTitle, { color: colors.foreground }]}>
-          {t("profile")}
-        </Text>
         <TouchableOpacity
           testID="settings-button"
           onPress={() => nav.navigate("Settings")}
@@ -91,6 +92,9 @@ export default function ProfileScreen() {
             color={colors.foreground}
           />
         </TouchableOpacity>
+        <Text style={[styles.headerTitle, { color: colors.foreground }]}>
+          {t("profile")}
+        </Text>
       </View>
       <View
         style={[styles.heroCard, { backgroundColor: colors.primary }]}

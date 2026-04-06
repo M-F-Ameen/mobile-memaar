@@ -50,34 +50,22 @@ export default function SettingsScreen() {
           },
         ]}
       >
-        <View
-          style={{
-            flexDirection: rowDirection,
-            alignItems: "center",
-            gap: 8,
-            direction: isRTL ? "rtl" : "ltr",
-          }}
+        <TouchableOpacity
+          onPress={() => nav.goBack()}
+          style={[styles.backBtn, { backgroundColor: colors.muted }]}
         >
-          <TouchableOpacity
-            onPress={() => nav.goBack()}
-            style={[styles.backBtn, { backgroundColor: colors.muted }]}
-          >
-            <Ionicons
-              name={isRTL ? "arrow-forward" : "arrow-back"}
-              size={22}
-              color={colors.foreground}
-            />
-          </TouchableOpacity>
-          <Text
-            style={[
-              styles.headerTitle,
-              { color: colors.foreground, textAlign },
-            ]}
-          >
-            {t("settings")}
-          </Text>
-        </View>
-        <View style={{ width: 40 }} />
+          <Ionicons
+            name={isRTL ? "arrow-back" : "arrow-back"}
+            size={22}
+            color={colors.foreground}
+          />
+        </TouchableOpacity>
+        <View style={{ flex: 1 }} />
+        <Text
+          style={[styles.headerTitle, { color: colors.foreground, textAlign }]}
+        >
+          {t("settings")}
+        </Text>
       </View>
       <ScrollView
         contentContainerStyle={{
@@ -284,7 +272,7 @@ export default function SettingsScreen() {
               styles.optionButton,
               {
                 backgroundColor: pushNotif ? colors.primary : colors.card,
-                borderColor: pushNotif ? colors.primary : colors.border,
+                borderColor: pushNotif ? colors.primary : "#ffcccc",
                 direction: isRTL ? "rtl" : "ltr",
                 shadowColor: pushNotif ? colors.primary : "#000",
               },

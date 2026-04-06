@@ -41,7 +41,7 @@ export default function ScreenHeader({
           style={[styles.backBtn, { backgroundColor: colors.muted }]}
         >
           <Ionicons
-            name={isRTL ? "arrow-forward" : "arrow-back"}
+            name={isRTL ? "arrow-back" : "arrow-back"}
             size={22}
             color={colors.foreground}
           />
