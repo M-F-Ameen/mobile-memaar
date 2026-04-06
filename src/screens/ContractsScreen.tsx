@@ -22,6 +22,9 @@ export default function ContractsScreen() {
   const { colors } = useTheme();
   const nav = useNavigation<RootNavigationProp>();
   const [contracts, setContracts] = useState<Contract[]>([]);
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
+  const alignEnd = isRTL ? "flex-start" : "flex-end";
 
   useEffect(() => {
     api.getContracts().then(setContracts);
@@ -29,7 +32,11 @@ export default function ContractsScreen() {
 
   return (
     <View
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       testID="contracts-screen"
     >
       <ScreenHeader title={t("myContracts")} />
@@ -43,7 +50,11 @@ export default function ContractsScreen() {
             onPress={() => nav.navigate("ContractDetail", { id: c.id })}
             style={[
               styles.card,
-              { backgroundColor: colors.card, borderColor: colors.border },
+              {
+                backgroundColor: colors.card,
+                borderColor: colors.border,
+                flexDirection: rowDirection,
+              },
             ]}
           >
             <View
@@ -55,12 +66,15 @@ export default function ContractsScreen() {
                 color={colors.primaryForeground}
               />
             </View>
-            <View style={{ flex: 1 }}>
+            <View
+              style={{ flex: 1, alignItems: isRTL ? "flex-end" : "flex-start" }}
+            >
               <Text
                 style={{
                   fontSize: 15,
                   fontWeight: "700",
                   color: colors.foreground,
+                  textAlign,
                 }}
               >
                 {c.number}
@@ -70,6 +84,7 @@ export default function ContractsScreen() {
                   fontSize: 13,
                   color: colors.mutedForeground,
                   marginTop: 2,
+                  textAlign,
                 }}
               >
                 {getContractTypeLabel(c.type, t)} · {t("unit")}: {c.unit}
@@ -80,12 +95,13 @@ export default function ContractsScreen() {
                   fontWeight: "700",
                   color: colors.accent,
                   marginTop: 4,
+                  textAlign,
                 }}
               >
                 EGP {c.value.toLocaleString()}
               </Text>
             </View>
-            <View style={{ alignItems: "flex-end", gap: 8 }}>
+            <View style={{ alignItems: alignEnd, gap: 8 }}>
               <StatusBadge
                 status={c.status}
                 label={getContractStatusLabel(c.status, t)}

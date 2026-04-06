@@ -22,6 +22,9 @@ export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const nav = useNavigation<RootNavigationProp>();
   const [user, setUser] = useState<User | null>(null);
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
+  const alignStart = isRTL ? "flex-end" : "flex-start";
 
   useEffect(() => {
     api.getUser().then(setUser);
@@ -60,11 +63,20 @@ export default function ProfileScreen() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       contentContainerStyle={{ paddingBottom: 100 }}
       testID="profile-screen"
     >
-      <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
+      <View
+        style={[
+          styles.header,
+          { paddingTop: insets.top + 16, flexDirection: rowDirection },
+        ]}
+      >
         <Text style={[styles.headerTitle, { color: colors.foreground }]}>
           {t("profile")}
         </Text>
@@ -110,6 +122,7 @@ export default function ProfileScreen() {
             fontWeight: "700",
             color: colors.primaryForeground,
             marginTop: 16,
+            textAlign,
           }}
         >
           {isRTL ? user.nameAr : user.name}
@@ -119,12 +132,19 @@ export default function ProfileScreen() {
             fontSize: 14,
             color: colors.primaryForeground + "80",
             marginTop: 2,
+            textAlign,
           }}
         >
           {user.customerCode}
         </Text>
         <View
-          style={[styles.tierRow, { backgroundColor: colors.accent + "18" }]}
+          style={[
+            styles.tierRow,
+            {
+              backgroundColor: colors.accent + "18",
+              flexDirection: rowDirection,
+            },
+          ]}
         >
           <Ionicons name="star" size={14} color={colors.accent} />
           <Text
@@ -141,7 +161,7 @@ export default function ProfileScreen() {
         ]}
         testID="contact-info"
       >
-        <View style={styles.contactRow}>
+        <View style={[styles.contactRow, { flexDirection: rowDirection }]}>
           <View
             style={[
               styles.contactIcon,
@@ -150,7 +170,7 @@ export default function ProfileScreen() {
           >
             <Ionicons name="mail-outline" size={20} color={colors.info} />
           </View>
-          <View>
+          <View style={{ alignItems: alignStart }}>
             <Text style={{ fontSize: 11, color: colors.mutedForeground }}>
               {t("email")}
             </Text>
@@ -159,6 +179,7 @@ export default function ProfileScreen() {
                 fontSize: 14,
                 fontWeight: "500",
                 color: colors.foreground,
+                textAlign,
               }}
             >
               {user.email}
@@ -166,7 +187,7 @@ export default function ProfileScreen() {
           </View>
         </View>
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
-        <View style={styles.contactRow}>
+        <View style={[styles.contactRow, { flexDirection: rowDirection }]}>
           <View
             style={[
               styles.contactIcon,
@@ -175,7 +196,7 @@ export default function ProfileScreen() {
           >
             <Ionicons name="call-outline" size={20} color={colors.success} />
           </View>
-          <View>
+          <View style={{ alignItems: alignStart }}>
             <Text style={{ fontSize: 11, color: colors.mutedForeground }}>
               {t("phone")}
             </Text>
@@ -184,6 +205,7 @@ export default function ProfileScreen() {
                 fontSize: 14,
                 fontWeight: "500",
                 color: colors.foreground,
+                textAlign,
               }}
             >
               {user.phone}
@@ -203,7 +225,7 @@ export default function ProfileScreen() {
             <TouchableOpacity
               testID={`menu-${screen.toLowerCase()}`}
               onPress={() => nav.navigate(screen)}
-              style={styles.menuItem}
+              style={[styles.menuItem, { flexDirection: rowDirection }]}
             >
               <View
                 style={[
@@ -223,6 +245,7 @@ export default function ProfileScreen() {
                   fontSize: 15,
                   fontWeight: "500",
                   color: colors.foreground,
+                  textAlign,
                 }}
               >
                 {label}
@@ -249,6 +272,7 @@ export default function ProfileScreen() {
           {
             borderColor: colors.destructive + "40",
             backgroundColor: colors.destructive + "08",
+            flexDirection: rowDirection,
           },
         ]}
       >

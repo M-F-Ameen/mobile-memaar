@@ -17,10 +17,12 @@ import { COUNT_UP_DURATION_MS, POINTS_TO_EGP_RATIO } from "@/constants";
 import type { User } from "@/types";
 
 export default function WalletScreen() {
-  const { t } = useLanguage();
+  const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<User | null>(null);
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
 
   useEffect(() => {
     api.getUser().then((data) => {
@@ -37,7 +39,13 @@ export default function WalletScreen() {
 
   if (loading || !user)
     return (
-      <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: colors.background,
+          direction: isRTL ? "rtl" : "ltr",
+        }}
+      >
         <ScreenHeader title={t("myWallet")} showBack={false} />
         <SkeletonList count={3} />
       </View>
@@ -72,7 +80,11 @@ export default function WalletScreen() {
 
   return (
     <View
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       testID="wallet-screen"
     >
       <ScreenHeader title={t("myWallet")} showBack={false} />
@@ -88,6 +100,7 @@ export default function WalletScreen() {
               fontSize: 14,
               color: colors.primaryForeground + "99",
               fontWeight: "500",
+              textAlign,
             }}
           >
             {t("availablePoints")}
@@ -98,6 +111,7 @@ export default function WalletScreen() {
               fontWeight: "700",
               color: colors.primaryForeground,
               marginTop: 12,
+              textAlign,
             }}
           >
             {pointsCount.toLocaleString()}
@@ -107,18 +121,26 @@ export default function WalletScreen() {
               fontSize: 14,
               color: colors.primaryForeground + "70",
               marginTop: 8,
+              textAlign,
             }}
           >
             ≈ EGP {(user.points / POINTS_TO_EGP_RATIO).toLocaleString()}
           </Text>
         </View>
-        <View style={styles.statsGrid} testID="wallet-stats">
+        <View
+          style={[styles.statsGrid, { flexDirection: rowDirection }]}
+          testID="wallet-stats"
+        >
           {stats.map(({ label, value, icon, color }) => (
             <View
               key={label}
               style={[
                 styles.statCard,
-                { backgroundColor: colors.card, borderColor: colors.border },
+                {
+                  backgroundColor: colors.card,
+                  borderColor: colors.border,
+                  alignItems: isRTL ? "flex-end" : "flex-start",
+                },
               ]}
             >
               <View
@@ -131,6 +153,7 @@ export default function WalletScreen() {
                   fontSize: 22,
                   fontWeight: "700",
                   color: colors.foreground,
+                  textAlign,
                 }}
               >
                 {value.toLocaleString()}
@@ -140,6 +163,7 @@ export default function WalletScreen() {
                   fontSize: 13,
                   color: colors.mutedForeground,
                   marginTop: 2,
+                  textAlign,
                 }}
               >
                 {label}

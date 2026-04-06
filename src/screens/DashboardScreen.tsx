@@ -106,18 +106,32 @@ export default function DashboardScreen() {
     },
   ];
 
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
+  const alignStart = isRTL ? "flex-end" : "flex-start";
+
   return (
     <ScrollView
-      style={{ backgroundColor: colors.background }}
+      style={{
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       contentContainerStyle={{ paddingBottom: 100 }}
       testID="dashboard-screen"
     >
       <View
-        style={[styles.header, { paddingTop: insets.top + 20 }]}
+        style={[
+          styles.header,
+          { paddingTop: insets.top + 20, flexDirection: rowDirection },
+        ]}
         testID="dashboard-header"
       >
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <TouchableOpacity onPress={() => nav.navigate("Profile")}>
+        <View
+          style={{ flexDirection: rowDirection, alignItems: "center", gap: 8 }}
+        >
+          <TouchableOpacity
+            onPress={() => nav.navigate("MainTabs", { screen: "Profile" })}
+          >
             <Image
               source={require("../../assets/user-image.jpg")}
               style={styles.userImage}
@@ -128,12 +142,13 @@ export default function DashboardScreen() {
               fontSize: 20,
               fontWeight: "700",
               color: colors.foreground,
+              textAlign,
             }}
           >
-            Welcome {(isRTL ? user.nameAr : user.name).split(" ")[0]}
+            {`${t("welcomeBack")} ${(isRTL ? user.nameAr : user.name).split(" ")[0]}`}
           </Text>
         </View>
-        <View style={{ flexDirection: "row", gap: 12 }}>
+        <View style={{ flexDirection: rowDirection, gap: 12 }}>
           <TouchableOpacity
             testID="search-button"
             onPress={() => nav.navigate("Search")}
@@ -155,7 +170,16 @@ export default function DashboardScreen() {
               size={20}
               color={colors.foreground}
             />
-            <View style={[styles.badge, { backgroundColor: colors.accent }]}>
+            <View
+              style={[
+                styles.badge,
+                {
+                  backgroundColor: colors.accent,
+                  right: isRTL ? undefined : 4,
+                  left: isRTL ? 4 : undefined,
+                },
+              ]}
+            >
               <Text
                 style={{
                   fontSize: 9,
@@ -201,7 +225,7 @@ export default function DashboardScreen() {
       >
         <View
           style={{
-            flexDirection: "row",
+            flexDirection: rowDirection,
             justifyContent: "space-between",
             alignItems: "flex-start",
           }}
@@ -211,6 +235,7 @@ export default function DashboardScreen() {
               fontSize: 14,
               color: colors.primaryForeground,
               fontWeight: "500",
+              textAlign,
             }}
           >
             {t("loyaltyPoints")}
@@ -233,6 +258,7 @@ export default function DashboardScreen() {
             fontWeight: "700",
             color: colors.primaryForeground,
             marginTop: 8,
+            textAlign,
           }}
         >
           {pointsCount.toLocaleString()}
@@ -242,6 +268,7 @@ export default function DashboardScreen() {
             fontSize: 14,
             color: colors.primaryForeground + "80",
             marginTop: 4,
+            textAlign,
           }}
         >
           ≈ EGP {(user.points / POINTS_TO_EGP_RATIO).toLocaleString()}
@@ -249,7 +276,11 @@ export default function DashboardScreen() {
         <View
           style={[
             styles.pendingBadge,
-            { backgroundColor: colors.primaryForeground + "18" },
+            {
+              backgroundColor: colors.primaryForeground + "18",
+              flexDirection: rowDirection,
+              alignSelf: alignStart,
+            },
           ]}
         >
           <Ionicons name="star" size={14} color={colors.primaryForeground} />
@@ -258,6 +289,7 @@ export default function DashboardScreen() {
               fontSize: 13,
               color: colors.primaryForeground,
               fontWeight: "500",
+              textAlign,
             }}
           >
             {user.pendingPoints} {t("pending")}
@@ -269,6 +301,7 @@ export default function DashboardScreen() {
         style={[
           styles.statsRow,
           {
+            flexDirection: rowDirection,
             transform: [
               {
                 translateX: statsAnim.interpolate({
@@ -287,7 +320,11 @@ export default function DashboardScreen() {
           onPress={() => nav.navigate("MainTabs", { screen: "Units" })}
           style={[
             styles.statCard,
-            { backgroundColor: colors.card, borderColor: colors.border },
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              alignItems: alignStart,
+            },
           ]}
         >
           <View
@@ -307,6 +344,7 @@ export default function DashboardScreen() {
               fontSize: 28,
               fontWeight: "700",
               color: colors.foreground,
+              textAlign,
             }}
           >
             {unitsCount}
@@ -316,6 +354,7 @@ export default function DashboardScreen() {
               fontSize: 13,
               color: colors.mutedForeground,
               marginTop: 2,
+              textAlign,
             }}
           >
             {t("units")}
@@ -329,6 +368,7 @@ export default function DashboardScreen() {
             {
               backgroundColor: colors.accent + "08",
               borderColor: colors.accent + "15",
+              alignItems: alignStart,
             },
           ]}
         >
@@ -346,6 +386,7 @@ export default function DashboardScreen() {
               fontSize: 28,
               fontWeight: "700",
               color: colors.foreground,
+              textAlign,
             }}
           >
             {contractsCount}
@@ -355,6 +396,7 @@ export default function DashboardScreen() {
               fontSize: 13,
               color: colors.mutedForeground,
               marginTop: 2,
+              textAlign,
             }}
           >
             {t("contracts")}
@@ -379,13 +421,15 @@ export default function DashboardScreen() {
         ]}
         testID="quick-actions"
       >
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+        <Text
+          style={[styles.sectionTitle, { color: colors.foreground, textAlign }]}
+        >
           {t("quickActions")}
         </Text>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ gap: 20 }}
+          contentContainerStyle={{ gap: 20, flexDirection: rowDirection }}
         >
           {quickActions.map(({ icon, label, screen }) => (
             <TouchableOpacity
@@ -415,7 +459,9 @@ export default function DashboardScreen() {
       </Animated.View>
 
       <View style={styles.section} testID="next-payment">
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+        <Text
+          style={[styles.sectionTitle, { color: colors.foreground, textAlign }]}
+        >
           {t("nextPaymentDue")}
         </Text>
         <TouchableOpacity
@@ -423,7 +469,11 @@ export default function DashboardScreen() {
           onPress={() => nav.navigate("InstallmentDetail", { id: "1" })}
           style={[
             styles.paymentCard,
-            { backgroundColor: colors.card, borderColor: colors.border },
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              flexDirection: rowDirection,
+            },
           ]}
         >
           <View
@@ -438,12 +488,13 @@ export default function DashboardScreen() {
               color={colors.accentForeground}
             />
           </View>
-          <View style={{ flex: 1 }}>
+          <View style={{ flex: 1, alignItems: alignStart }}>
             <Text
               style={{
                 fontSize: 15,
                 fontWeight: "700",
                 color: colors.foreground,
+                textAlign,
               }}
             >
               Villa 42-B
@@ -453,13 +504,19 @@ export default function DashboardScreen() {
                 fontSize: 13,
                 color: colors.mutedForeground,
                 marginTop: 2,
+                textAlign,
               }}
             >
               {t("due")}: 2025-02-15
             </Text>
           </View>
           <Text
-            style={{ fontSize: 16, fontWeight: "700", color: colors.accent }}
+            style={{
+              fontSize: 16,
+              fontWeight: "700",
+              color: colors.accent,
+              textAlign,
+            }}
           >
             EGP 45,000
           </Text>
@@ -485,7 +542,7 @@ export default function DashboardScreen() {
       >
         <View
           style={{
-            flexDirection: "row",
+            flexDirection: rowDirection,
             justifyContent: "space-between",
             alignItems: "center",
             marginBottom: 16,
@@ -494,7 +551,7 @@ export default function DashboardScreen() {
           <Text
             style={[
               styles.sectionTitle,
-              { color: colors.foreground, marginBottom: 0 },
+              { color: colors.foreground, marginBottom: 0, textAlign },
             ]}
           >
             {t("activeOffers")}
@@ -512,7 +569,7 @@ export default function DashboardScreen() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ gap: 16 }}
+          contentContainerStyle={{ gap: 16, flexDirection: rowDirection }}
         >
           {[
             {
@@ -554,7 +611,7 @@ export default function DashboardScreen() {
             >
               <View
                 style={{
-                  flexDirection: "row",
+                  flexDirection: rowDirection,
                   alignItems: "center",
                   gap: 8,
                   marginBottom: 12,
@@ -591,6 +648,7 @@ export default function DashboardScreen() {
                   fontSize: 17,
                   fontWeight: "700",
                   color: offer.textColor,
+                  textAlign,
                 }}
               >
                 {offer.title}
@@ -600,6 +658,7 @@ export default function DashboardScreen() {
                   fontSize: 12,
                   color: offer.textColor + "80",
                   marginTop: 6,
+                  textAlign,
                 }}
               >
                 {offer.sub}

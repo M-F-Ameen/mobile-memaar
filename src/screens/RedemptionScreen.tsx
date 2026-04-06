@@ -15,9 +15,11 @@ import ScreenHeader from "@/components/ScreenHeader";
 import type { User } from "@/types";
 
 export default function RedemptionScreen() {
-  const { t } = useLanguage();
+  const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
   const [user, setUser] = useState<User | null>(null);
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
 
   useEffect(() => {
     api.getUser().then(setUser);
@@ -52,7 +54,11 @@ export default function RedemptionScreen() {
 
   return (
     <View
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       testID="redemption-screen"
     >
       <ScreenHeader title={t("redeemPoints")} />
@@ -62,7 +68,11 @@ export default function RedemptionScreen() {
         <View
           style={[
             styles.balanceCard,
-            { backgroundColor: colors.card, borderColor: colors.border },
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              flexDirection: rowDirection,
+            },
           ]}
           testID="redemption-balance"
         >
@@ -75,12 +85,19 @@ export default function RedemptionScreen() {
               color={colors.primaryForeground}
             />
           </View>
-          <View>
-            <Text style={{ fontSize: 13, color: colors.mutedForeground }}>
+          <View style={{ alignItems: isRTL ? "flex-end" : "flex-start" }}>
+            <Text
+              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+            >
               {t("availableBalance")}
             </Text>
             <Text
-              style={{ fontSize: 22, fontWeight: "700", color: colors.primary }}
+              style={{
+                fontSize: 22,
+                fontWeight: "700",
+                color: colors.primary,
+                textAlign,
+              }}
             >
               {(user?.points ?? 0).toLocaleString()} {t("pts")}
             </Text>
@@ -95,7 +112,7 @@ export default function RedemptionScreen() {
               { backgroundColor: colors.card, borderColor: colors.border },
             ]}
           >
-            <View style={{ flexDirection: "row", gap: 16 }}>
+            <View style={{ flexDirection: rowDirection, gap: 16 }}>
               <View
                 style={[
                   styles.balIcon,
@@ -108,12 +125,18 @@ export default function RedemptionScreen() {
                   color={colors.primaryForeground}
                 />
               </View>
-              <View style={{ flex: 1 }}>
+              <View
+                style={{
+                  flex: 1,
+                  alignItems: isRTL ? "flex-end" : "flex-start",
+                }}
+              >
                 <Text
                   style={{
                     fontSize: 15,
                     fontWeight: "700",
                     color: colors.foreground,
+                    textAlign,
                   }}
                 >
                   {title}
@@ -123,6 +146,7 @@ export default function RedemptionScreen() {
                     fontSize: 13,
                     color: colors.mutedForeground,
                     marginTop: 4,
+                    textAlign,
                   }}
                 >
                   {desc}
@@ -133,6 +157,7 @@ export default function RedemptionScreen() {
                     fontWeight: "700",
                     color: colors.accent,
                     marginTop: 8,
+                    textAlign,
                   }}
                 >
                   {cost.toLocaleString()} {t("pts")}

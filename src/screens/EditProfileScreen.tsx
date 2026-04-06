@@ -15,12 +15,13 @@ import ScreenHeader from "@/components/ScreenHeader";
 import type { User } from "@/types";
 
 export default function EditProfileScreen() {
-  const { t } = useLanguage();
+  const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
   const [user, setUser] = useState<User | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const textAlign = isRTL ? "right" : "left";
 
   useEffect(() => {
     api.getUser().then((data) => {
@@ -35,7 +36,11 @@ export default function EditProfileScreen() {
 
   return (
     <View
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       testID="edit-profile-screen"
     >
       <ScreenHeader title={t("editProfile")} />
@@ -49,6 +54,7 @@ export default function EditProfileScreen() {
                 fontSize: 36,
                 fontWeight: "700",
                 color: colors.primaryForeground,
+                textAlign,
               }}
             >
               {name.charAt(0)}
@@ -59,6 +65,7 @@ export default function EditProfileScreen() {
               fontSize: 13,
               color: colors.mutedForeground,
               marginTop: 12,
+              textAlign,
             }}
           >
             {t("changePhoto")}
@@ -76,6 +83,7 @@ export default function EditProfileScreen() {
                 fontWeight: "600",
                 color: colors.mutedForeground,
                 marginBottom: 8,
+                textAlign,
               }}
             >
               {label}
@@ -89,6 +97,7 @@ export default function EditProfileScreen() {
                   backgroundColor: colors.muted,
                   borderColor: colors.border,
                   color: colors.foreground,
+                  textAlign,
                 },
               ]}
             />
@@ -101,6 +110,7 @@ export default function EditProfileScreen() {
               fontWeight: "600",
               color: colors.mutedForeground,
               marginBottom: 8,
+              textAlign,
             }}
           >
             {t("customerCode")}
@@ -114,6 +124,7 @@ export default function EditProfileScreen() {
                 backgroundColor: colors.muted + "80",
                 borderColor: colors.border,
                 color: colors.mutedForeground,
+                textAlign,
               },
             ]}
           />

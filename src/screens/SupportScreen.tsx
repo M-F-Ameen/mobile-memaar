@@ -15,9 +15,11 @@ import ScreenHeader from "@/components/ScreenHeader";
 import { SUPPORT_EMAIL } from "@/constants";
 
 export default function SupportScreen() {
-  const { t } = useLanguage();
+  const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
   const faqs = Array.from({ length: 5 }, (_, i) => ({
     q: t(`faqQ${i + 1}`),
     a: t(`faqA${i + 1}`),
@@ -25,14 +27,21 @@ export default function SupportScreen() {
 
   return (
     <View
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       testID="support-screen"
     >
       <ScreenHeader title={t("supportTitle")} />
       <ScrollView
         contentContainerStyle={{ padding: 20, gap: 20, paddingBottom: 100 }}
       >
-        <View style={styles.contactRow} testID="contact-buttons">
+        <View
+          style={[styles.contactRow, { flexDirection: rowDirection }]}
+          testID="contact-buttons"
+        >
           <TouchableOpacity
             testID="call-button"
             style={[
@@ -56,11 +65,14 @@ export default function SupportScreen() {
                 fontSize: 15,
                 fontWeight: "700",
                 color: colors.foreground,
+                textAlign,
               }}
             >
               {t("callUs")}
             </Text>
-            <Text style={{ fontSize: 13, color: colors.mutedForeground }}>
+            <Text
+              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+            >
               {t("available24")}
             </Text>
           </TouchableOpacity>
@@ -91,11 +103,14 @@ export default function SupportScreen() {
                 fontSize: 15,
                 fontWeight: "700",
                 color: colors.foreground,
+                textAlign,
               }}
             >
               {t("whatsapp")}
             </Text>
-            <Text style={{ fontSize: 13, color: colors.mutedForeground }}>
+            <Text
+              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+            >
               {t("quickResponse")}
             </Text>
           </TouchableOpacity>
@@ -113,6 +128,7 @@ export default function SupportScreen() {
               fontWeight: "700",
               color: colors.foreground,
               marginBottom: 12,
+              textAlign,
             }}
           >
             {t("faqTitle")}
@@ -126,7 +142,7 @@ export default function SupportScreen() {
             >
               <View
                 style={{
-                  flexDirection: "row",
+                  flexDirection: rowDirection,
                   justifyContent: "space-between",
                   alignItems: "center",
                 }}
@@ -137,6 +153,7 @@ export default function SupportScreen() {
                     fontWeight: "600",
                     color: colors.foreground,
                     flex: 1,
+                    textAlign,
                   }}
                 >
                   {faq.q}
@@ -154,6 +171,7 @@ export default function SupportScreen() {
                     color: colors.mutedForeground,
                     marginTop: 8,
                     lineHeight: 20,
+                    textAlign,
                   }}
                 >
                   {faq.a}
@@ -175,6 +193,7 @@ export default function SupportScreen() {
               fontWeight: "700",
               color: colors.foreground,
               marginBottom: 12,
+              textAlign,
             }}
           >
             {t("contactForm")}
@@ -188,6 +207,7 @@ export default function SupportScreen() {
                 backgroundColor: colors.muted,
                 borderColor: colors.border,
                 color: colors.foreground,
+                textAlign,
               },
             ]}
           />
@@ -201,6 +221,7 @@ export default function SupportScreen() {
                 backgroundColor: colors.muted,
                 borderColor: colors.border,
                 color: colors.foreground,
+                textAlign,
               },
             ]}
           />
@@ -217,6 +238,7 @@ export default function SupportScreen() {
                 color: colors.foreground,
                 height: 80,
                 textAlignVertical: "top",
+                textAlign,
               },
             ]}
           />
@@ -239,7 +261,11 @@ export default function SupportScreen() {
         <View
           style={[
             styles.emailCard,
-            { backgroundColor: colors.card, borderColor: colors.border },
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              flexDirection: rowDirection,
+            },
           ]}
         >
           <View
@@ -254,8 +280,10 @@ export default function SupportScreen() {
               color={colors.primaryForeground}
             />
           </View>
-          <View>
-            <Text style={{ fontSize: 13, color: colors.mutedForeground }}>
+          <View style={{ alignItems: isRTL ? "flex-end" : "flex-start" }}>
+            <Text
+              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+            >
               {t("emailSupport")}
             </Text>
             <Text
@@ -263,6 +291,7 @@ export default function SupportScreen() {
                 fontSize: 15,
                 fontWeight: "700",
                 color: colors.foreground,
+                textAlign,
               }}
             >
               {SUPPORT_EMAIL}

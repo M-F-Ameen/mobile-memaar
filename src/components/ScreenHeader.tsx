@@ -26,7 +26,11 @@ export default function ScreenHeader({
     <View
       style={[
         styles.container,
-        { backgroundColor: colors.background, paddingTop: insets.top + 14 },
+        {
+          backgroundColor: colors.background,
+          paddingTop: insets.top + 14,
+          flexDirection: isRTL ? "row-reverse" : "row",
+        },
       ]}
       testID="screen-header"
     >
@@ -44,7 +48,10 @@ export default function ScreenHeader({
         </TouchableOpacity>
       )}
       <Text
-        style={[styles.title, { color: colors.foreground }]}
+        style={[
+          styles.title,
+          { color: colors.foreground, textAlign: isRTL ? "right" : "left" },
+        ]}
         numberOfLines={1}
       >
         {title}
@@ -69,5 +76,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  title: { flex: 1, fontSize: 20, fontWeight: "700" },
+  title: { flex: 1, fontSize: 20, fontWeight: "700", textAlign: "left" },
 });

@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useTheme } from "@/context/ThemeContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 const slides = [
   {
@@ -24,39 +25,32 @@ const slides = [
 
 export default function OnboardingScreen() {
   const { colors } = useTheme();
+  const { t, isRTL } = useLanguage();
   const nav = useNavigation<any>();
   const [current, setCurrent] = useState(0);
   const isLast = current === slides.length - 1;
   const slide = slides[current];
 
-  // Force English for onboarding
-  const t = (key: string) => {
-    const translations = {
-      skip: "Skip",
-      next: "Next",
-      getStarted: "Get Started",
-      onboarding1Title: "Manage Your Properties",
-      onboarding1Subtitle:
-        "View all your units, contracts, and payment schedules in one place.",
-      onboarding2Title: "Earn Loyalty Points",
-      onboarding2Subtitle:
-        "Get rewarded for every payment and refer friends to earn more.",
-      onboarding3Title: "Redeem Rewards",
-      onboarding3Subtitle:
-        "Use your points for discounts, upgrades, and exclusive services.",
-    };
-    return translations[key as keyof typeof translations] || key;
-  };
-
   return (
     <View
-      style={[styles.container, { backgroundColor: colors.background }]}
+      style={[
+        styles.container,
+        {
+          backgroundColor: colors.background,
+          direction: isRTL ? "rtl" : "ltr",
+        },
+      ]}
       testID="onboarding-screen"
     >
-      <View style={styles.skipRow}>
+      <View
+        style={[
+          styles.skipRow,
+          { alignItems: isRTL ? "flex-start" : "flex-end" },
+        ]}
+      >
         <TouchableOpacity
           testID="skip-button"
-          onPress={() => nav.replace("Login")}
+          onPress={() => nav.navigate("Login")}
         >
           <Text style={[styles.skip, { color: colors.accent }]}>
             {t("skip")}
@@ -71,15 +65,25 @@ export default function OnboardingScreen() {
             resizeMode="contain"
           />
         </View>
-        <Text style={[styles.title, { color: "#161a22" }]}>
+        <Text style={[styles.title, { color: colors.primary }]}>
           {current === 0 ? "Memaar Degla" : t(slide.titleKey)}
         </Text>
-        <Text style={[styles.subtitle, { color: "#6b7280" }]}>
+        <Text
+          style={[
+            styles.subtitle,
+            { color: "#6b7280", textAlign: isRTL ? "right" : "center" },
+          ]}
+        >
           {t(slide.subtitleKey)}
         </Text>
       </View>
       <View style={styles.bottom}>
-        <View style={styles.dots}>
+        <View
+          style={[
+            styles.dots,
+            { flexDirection: isRTL ? "row-reverse" : "row" },
+          ]}
+        >
           {slides.map((_, i) => (
             <View
               key={i}
@@ -99,11 +103,18 @@ export default function OnboardingScreen() {
         <TouchableOpacity
           testID="next-button"
           onPress={() =>
-            isLast ? nav.replace("Login") : setCurrent((c) => c + 1)
+            isLast ? nav.navigate("Login") : setCurrent((c) => c + 1)
           }
-          style={[styles.nextBtn, { backgroundColor: colors.primary }]}
+          style={[
+            styles.nextBtn,
+            {
+              borderColor: colors.primary,
+              borderWidth: 2,
+              backgroundColor: "transparent",
+            },
+          ]}
         >
-          <Text style={[styles.nextText, { color: colors.primaryForeground }]}>
+          <Text style={[styles.nextText, { color: colors.primary }]}>
             {isLast ? t("getStarted") : t("next")}
           </Text>
         </TouchableOpacity>

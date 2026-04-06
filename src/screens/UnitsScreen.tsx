@@ -24,6 +24,8 @@ export default function UnitsScreen() {
   const nav = useNavigation<RootNavigationProp>();
   const [loading, setLoading] = useState(true);
   const [units, setUnits] = useState<Unit[]>([]);
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
 
   useEffect(() => {
     api.getUnits().then((data) => {
@@ -34,7 +36,11 @@ export default function UnitsScreen() {
 
   return (
     <View
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       testID="units-screen"
     >
       <ScreenHeader title={t("myUnits")} showBack={false} />
@@ -51,7 +57,11 @@ export default function UnitsScreen() {
               onPress={() => nav.navigate("UnitDetail", { id: unit.id })}
               style={[
                 styles.card,
-                { backgroundColor: colors.card, borderColor: colors.border },
+                {
+                  backgroundColor: colors.card,
+                  borderColor: colors.border,
+                  flexDirection: rowDirection,
+                },
               ]}
             >
               <View
@@ -66,12 +76,18 @@ export default function UnitsScreen() {
                   color={colors.primaryForeground}
                 />
               </View>
-              <View style={{ flex: 1 }}>
+              <View
+                style={{
+                  flex: 1,
+                  alignItems: isRTL ? "flex-end" : "flex-start",
+                }}
+              >
                 <Text
                   style={{
                     fontSize: 15,
                     fontWeight: "700",
                     color: colors.foreground,
+                    textAlign,
                   }}
                 >
                   {unit.code}
@@ -81,11 +97,18 @@ export default function UnitsScreen() {
                     fontSize: 13,
                     color: colors.mutedForeground,
                     marginTop: 2,
+                    textAlign,
                   }}
                 >
                   {isRTL ? unit.projectAr : unit.project}
                 </Text>
-                <Text style={{ fontSize: 13, color: colors.mutedForeground }}>
+                <Text
+                  style={{
+                    fontSize: 13,
+                    color: colors.mutedForeground,
+                    textAlign,
+                  }}
+                >
                   {getUnitTypeLabel(unit.type, t)} · {unit.area} sqm
                 </Text>
               </View>

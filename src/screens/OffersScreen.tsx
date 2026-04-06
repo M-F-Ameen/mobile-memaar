@@ -16,6 +16,8 @@ export default function OffersScreen() {
   const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
   const nav = useNavigation<any>();
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
 
   const offers = [
     {
@@ -55,7 +57,11 @@ export default function OffersScreen() {
 
   return (
     <View
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       testID="offers-screen"
     >
       <ScreenHeader title={t("offersAndCampaigns")} showBack={false} />
@@ -68,7 +74,14 @@ export default function OffersScreen() {
             onPress={() => nav.navigate("OfferDetail", { id: offer.id })}
             style={[styles.card, { backgroundColor: offer.bg }]}
           >
-            <View style={{ position: "absolute", top: 16, right: 16 }}>
+            <View
+              style={{
+                position: "absolute",
+                top: 16,
+                right: isRTL ? undefined : 16,
+                left: isRTL ? 16 : undefined,
+              }}
+            >
               <View
                 style={[
                   styles.discountBadge,
@@ -88,7 +101,7 @@ export default function OffersScreen() {
             </View>
             <View
               style={{
-                flexDirection: "row",
+                flexDirection: rowDirection,
                 alignItems: "center",
                 gap: 10,
                 marginBottom: 12,
@@ -124,7 +137,9 @@ export default function OffersScreen() {
                 fontSize: 20,
                 fontWeight: "700",
                 color: offer.textColor,
-                paddingRight: 60,
+                textAlign,
+                paddingRight: isRTL ? 0 : 60,
+                paddingLeft: isRTL ? 60 : 0,
               }}
             >
               {offer.title}
@@ -135,20 +150,25 @@ export default function OffersScreen() {
                 color: offer.textColor + "aa",
                 marginTop: 8,
                 lineHeight: 20,
+                textAlign,
               }}
             >
               {offer.desc}
             </Text>
             <View
               style={{
-                flexDirection: "row",
+                flexDirection: rowDirection,
                 justifyContent: "space-between",
                 alignItems: "center",
                 marginTop: 16,
               }}
             >
               <View
-                style={{ flexDirection: "row", alignItems: "center", gap: 6 }}
+                style={{
+                  flexDirection: rowDirection,
+                  alignItems: "center",
+                  gap: 6,
+                }}
               >
                 <Ionicons
                   name="time-outline"
@@ -160,7 +180,11 @@ export default function OffersScreen() {
                 </Text>
               </View>
               <View
-                style={{ flexDirection: "row", alignItems: "center", gap: 4 }}
+                style={{
+                  flexDirection: rowDirection,
+                  alignItems: "center",
+                  gap: 4,
+                }}
               >
                 <Text
                   style={{

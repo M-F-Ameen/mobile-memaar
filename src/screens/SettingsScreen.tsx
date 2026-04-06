@@ -21,13 +21,24 @@ export default function SettingsScreen() {
   const nav = useNavigation<any>();
   const [pushNotif, setPushNotif] = useState(true);
   const [emailNotif, setEmailNotif] = useState(true);
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
 
   return (
     <View
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       testID="settings-screen"
     >
-      <View style={[styles.header, { paddingTop: insets.top + 14 }]}>
+      <View
+        style={[
+          styles.header,
+          { paddingTop: insets.top + 14, flexDirection: rowDirection },
+        ]}
+      >
         <TouchableOpacity
           onPress={() => nav.goBack()}
           style={[styles.backBtn, { backgroundColor: colors.muted }]}
@@ -38,7 +49,9 @@ export default function SettingsScreen() {
             color={colors.foreground}
           />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.foreground }]}>
+        <Text
+          style={[styles.headerTitle, { color: colors.foreground, textAlign }]}
+        >
           {t("settings")}
         </Text>
         <View style={{ width: 40 }} />
@@ -52,7 +65,12 @@ export default function SettingsScreen() {
             { backgroundColor: colors.card, borderColor: colors.border },
           ]}
         >
-          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+          <Text
+            style={[
+              styles.sectionTitle,
+              { color: colors.foreground, textAlign },
+            ]}
+          >
             {t("language")}
           </Text>
           {(["en", "ar"] as const).map((l) => (
@@ -63,6 +81,7 @@ export default function SettingsScreen() {
               style={[
                 styles.langRow,
                 {
+                  flexDirection: rowDirection,
                   backgroundColor:
                     lang === l ? colors.primary + "15" : "transparent",
                 },
@@ -79,6 +98,7 @@ export default function SettingsScreen() {
                   fontSize: 15,
                   color: lang === l ? colors.primary : colors.foreground,
                   fontWeight: lang === l ? "600" : "400",
+                  textAlign,
                 }}
               >
                 {l === "en" ? t("english") : t("arabic")}
@@ -101,16 +121,28 @@ export default function SettingsScreen() {
             { backgroundColor: colors.card, borderColor: colors.border },
           ]}
         >
-          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+          <Text
+            style={[
+              styles.sectionTitle,
+              { color: colors.foreground, textAlign },
+            ]}
+          >
             {t("appearance")}
           </Text>
-          <View style={styles.settingRow}>
+          <View style={[styles.settingRow, { flexDirection: rowDirection }]}>
             <Ionicons
               name={isDark ? "moon-outline" : "sunny-outline"}
               size={20}
               color={colors.primary}
             />
-            <Text style={{ flex: 1, fontSize: 15, color: colors.foreground }}>
+            <Text
+              style={{
+                flex: 1,
+                fontSize: 15,
+                color: colors.foreground,
+                textAlign,
+              }}
+            >
               {isDark ? t("darkMode") : t("lightMode")}
             </Text>
             <Switch
@@ -128,16 +160,28 @@ export default function SettingsScreen() {
             { backgroundColor: colors.card, borderColor: colors.border },
           ]}
         >
-          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+          <Text
+            style={[
+              styles.sectionTitle,
+              { color: colors.foreground, textAlign },
+            ]}
+          >
             {t("notifications")}
           </Text>
-          <View style={styles.settingRow}>
+          <View style={[styles.settingRow, { flexDirection: rowDirection }]}>
             <Ionicons
               name="notifications-outline"
               size={20}
               color={colors.primary}
             />
-            <Text style={{ flex: 1, fontSize: 15, color: colors.foreground }}>
+            <Text
+              style={{
+                flex: 1,
+                fontSize: 15,
+                color: colors.foreground,
+                textAlign,
+              }}
+            >
               {t("pushNotifications")}
             </Text>
             <Switch
@@ -147,9 +191,16 @@ export default function SettingsScreen() {
               trackColor={{ true: colors.primary }}
             />
           </View>
-          <View style={styles.settingRow}>
+          <View style={[styles.settingRow, { flexDirection: rowDirection }]}>
             <Ionicons name="mail-outline" size={20} color={colors.primary} />
-            <Text style={{ flex: 1, fontSize: 15, color: colors.foreground }}>
+            <Text
+              style={{
+                flex: 1,
+                fontSize: 15,
+                color: colors.foreground,
+                textAlign,
+              }}
+            >
               {t("emailNotifications")}
             </Text>
             <Switch
@@ -167,11 +218,23 @@ export default function SettingsScreen() {
             { backgroundColor: colors.card, borderColor: colors.border },
           ]}
         >
-          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+          <Text
+            style={[
+              styles.sectionTitle,
+              { color: colors.foreground, textAlign },
+            ]}
+          >
             {t("about")}
           </Text>
-          <View style={styles.settingRow}>
-            <Text style={{ flex: 1, fontSize: 15, color: colors.foreground }}>
+          <View style={[styles.settingRow, { flexDirection: rowDirection }]}>
+            <Text
+              style={{
+                flex: 1,
+                fontSize: 15,
+                color: colors.foreground,
+                textAlign,
+              }}
+            >
               {t("privacyPolicy")}
             </Text>
             <Ionicons
@@ -180,8 +243,15 @@ export default function SettingsScreen() {
               color={colors.mutedForeground}
             />
           </View>
-          <View style={styles.settingRow}>
-            <Text style={{ flex: 1, fontSize: 15, color: colors.foreground }}>
+          <View style={[styles.settingRow, { flexDirection: rowDirection }]}>
+            <Text
+              style={{
+                flex: 1,
+                fontSize: 15,
+                color: colors.foreground,
+                textAlign,
+              }}
+            >
               {t("appVersion")}
             </Text>
             <Text style={{ color: colors.mutedForeground }}>{APP_VERSION}</Text>

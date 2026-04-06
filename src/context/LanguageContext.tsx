@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useCallback } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { I18nManager } from "react-native";
+import { DevSettings, I18nManager, Platform } from "react-native";
 
 type Language = "en" | "ar";
 
@@ -427,14 +427,56 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
   const [lang, setLangState] = useState<Language>("en");
 
   React.useEffect(() => {
-    setLang("en");
-  }, [setLang]);
+    if (Platform.OS !== "web") {
+      I18nManager.allowRTL(true);
+      I18nManager.swapLeftAndRightInRTL(true);
+    }
 
-  const setLang = useCallback((l: Language) => {
-    setLangState(l);
-    AsyncStorage.setItem("memaar-lang", l);
-    I18nManager.forceRTL(l === "ar");
+    let mounted = true;
+
+    AsyncStorage.getItem("memaar-lang").then((saved) => {
+      if (!mounted) return;
+      if (saved === "ar" || saved === "en") {
+        setLangState(saved);
+
+        const nextIsRTL = saved === "ar";
+        const directionChanged = I18nManager.isRTL !== nextIsRTL;
+
+        if (Platform.OS !== "web" && directionChanged) {
+          I18nManager.allowRTL(true);
+          I18nManager.swapLeftAndRightInRTL(true);
+          I18nManager.forceRTL(nextIsRTL);
+          DevSettings.reload();
+        }
+      }
+    });
+
+    return () => {
+      mounted = false;
+    };
   }, []);
+
+  const setLang = useCallback(
+    (l: Language) => {
+      if (l === lang) return;
+
+      setLangState(l);
+      AsyncStorage.setItem("memaar-lang", l);
+
+      const nextIsRTL = l === "ar";
+      const directionChanged = I18nManager.isRTL !== nextIsRTL;
+
+      if (Platform.OS !== "web" && directionChanged) {
+        I18nManager.allowRTL(true);
+        I18nManager.swapLeftAndRightInRTL(true);
+        I18nManager.forceRTL(nextIsRTL);
+
+        // Full RTL layout updates require a reload on native platforms.
+        DevSettings.reload();
+      }
+    },
+    [lang],
+  );
 
   const t = useCallback(
     (key: string) => translations[lang][key] || key,

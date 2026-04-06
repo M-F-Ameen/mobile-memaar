@@ -6,6 +6,8 @@ import { APP_NAME, SPLASH_DURATION_MS } from "@/constants";
 export default function SplashScreen() {
   const nav = useNavigation<any>();
   const [text, setText] = useState("");
+  const splashDuration = __DEV__ ? 500 : SPLASH_DURATION_MS;
+  const typeInterval = __DEV__ ? 50 : 200;
 
   useEffect(() => {
     let i = 0;
@@ -13,16 +15,13 @@ export default function SplashScreen() {
       setText(APP_NAME.slice(0, i + 1));
       i++;
       if (i >= APP_NAME.length) clearInterval(interval);
-    }, 200);
-    const timeout = setTimeout(
-      () => nav.replace("Onboarding"),
-      SPLASH_DURATION_MS,
-    );
+    }, typeInterval);
+    const timeout = setTimeout(() => nav.replace("Onboarding"), splashDuration);
     return () => {
       clearInterval(interval);
       clearTimeout(timeout);
     };
-  }, []);
+  }, [nav, splashDuration, typeInterval]);
 
   return (
     <View style={styles.container} testID="splash-screen">

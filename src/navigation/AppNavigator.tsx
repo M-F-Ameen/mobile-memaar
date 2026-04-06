@@ -11,25 +11,6 @@ import type { RootStackParamList, MainTabParamList } from "./types";
 import SplashScreen from "@/screens/SplashScreen";
 import OnboardingScreen from "@/screens/OnboardingScreen";
 import LoginScreen from "@/screens/LoginScreen";
-import DashboardScreen from "@/screens/DashboardScreen";
-import UnitsScreen from "@/screens/UnitsScreen";
-import UnitDetailScreen from "@/screens/UnitDetailScreen";
-import WalletScreen from "@/screens/WalletScreen";
-import OffersScreen from "@/screens/OffersScreen";
-import OfferDetailScreen from "@/screens/OfferDetailScreen";
-import ProfileScreen from "@/screens/ProfileScreen";
-import EditProfileScreen from "@/screens/EditProfileScreen";
-import InstallmentsScreen from "@/screens/InstallmentsScreen";
-import InstallmentDetailScreen from "@/screens/InstallmentDetailScreen";
-import ReferralScreen from "@/screens/ReferralScreen";
-import NotificationsScreen from "@/screens/NotificationsScreen";
-import DocumentsScreen from "@/screens/DocumentsScreen";
-import RedemptionScreen from "@/screens/RedemptionScreen";
-import ContractsScreen from "@/screens/ContractsScreen";
-import ContractDetailScreen from "@/screens/ContractDetailScreen";
-import SettingsScreen from "@/screens/SettingsScreen";
-import SupportScreen from "@/screens/SupportScreen";
-import SearchScreen from "@/screens/SearchScreen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -71,27 +52,27 @@ function MainTabs() {
     >
       <Tab.Screen
         name="Dashboard"
-        component={DashboardScreen}
+        getComponent={() => require("@/screens/DashboardScreen").default}
         options={{ tabBarLabel: t("home") }}
       />
       <Tab.Screen
         name="Units"
-        component={UnitsScreen}
+        getComponent={() => require("@/screens/UnitsScreen").default}
         options={{ tabBarLabel: t("units") }}
       />
       <Tab.Screen
         name="Wallet"
-        component={WalletScreen}
+        getComponent={() => require("@/screens/WalletScreen").default}
         options={{ tabBarLabel: t("wallet") }}
       />
       <Tab.Screen
         name="Offers"
-        component={OffersScreen}
+        getComponent={() => require("@/screens/OffersScreen").default}
         options={{ tabBarLabel: t("offers") }}
       />
       <Tab.Screen
         name="Profile"
-        component={ProfileScreen}
+        getComponent={() => require("@/screens/ProfileScreen").default}
         options={{ tabBarLabel: t("profile") }}
       />
     </Tab.Navigator>
@@ -100,34 +81,15 @@ function MainTabs() {
 
 export default function AppNavigator() {
   const { colors } = useTheme();
+  const { isRTL } = useLanguage();
 
   return (
-    <NavigationContainer>
+    <NavigationContainer direction={isRTL ? "rtl" : "ltr"}>
       <Stack.Navigator
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: colors.background },
           animation: "slide_from_right",
-          transitionSpec: {
-            open: {
-              animation: "timing",
-              config: {
-                duration: 300,
-                easing: require("react-native").Easing.out(
-                  require("react-native").Easing.poly(4),
-                ),
-              },
-            },
-            close: {
-              animation: "timing",
-              config: {
-                duration: 250,
-                easing: require("react-native").Easing.in(
-                  require("react-native").Easing.poly(4),
-                ),
-              },
-            },
-          },
         }}
       >
         <Stack.Screen name="Splash" component={SplashScreen} />
@@ -138,35 +100,67 @@ export default function AppNavigator() {
           component={MainTabs}
           options={{ animation: "fade" }}
         />
-        <Stack.Screen name="UnitDetail" component={UnitDetailScreen} />
-        <Stack.Screen name="OfferDetail" component={OfferDetailScreen} />
+        <Stack.Screen
+          name="UnitDetail"
+          getComponent={() => require("@/screens/UnitDetailScreen").default}
+        />
+        <Stack.Screen
+          name="OfferDetail"
+          getComponent={() => require("@/screens/OfferDetailScreen").default}
+        />
         <Stack.Screen
           name="InstallmentDetail"
-          component={InstallmentDetailScreen}
+          getComponent={() =>
+            require("@/screens/InstallmentDetailScreen").default
+          }
         />
-        <Stack.Screen name="ContractDetail" component={ContractDetailScreen} />
+        <Stack.Screen
+          name="ContractDetail"
+          getComponent={() => require("@/screens/ContractDetailScreen").default}
+        />
         <Stack.Screen
           name="EditProfile"
-          component={EditProfileScreen}
+          getComponent={() => require("@/screens/EditProfileScreen").default}
           options={{ animation: "slide_from_bottom" }}
         />
-        <Stack.Screen name="Installments" component={InstallmentsScreen} />
-        <Stack.Screen name="Referral" component={ReferralScreen} />
-        <Stack.Screen name="Notifications" component={NotificationsScreen} />
-        <Stack.Screen name="Documents" component={DocumentsScreen} />
-        <Stack.Screen name="Redemption" component={RedemptionScreen} />
-        <Stack.Screen name="Contracts" component={ContractsScreen} />
+        <Stack.Screen
+          name="Installments"
+          getComponent={() => require("@/screens/InstallmentsScreen").default}
+        />
+        <Stack.Screen
+          name="Referral"
+          getComponent={() => require("@/screens/ReferralScreen").default}
+        />
+        <Stack.Screen
+          name="Notifications"
+          getComponent={() => require("@/screens/NotificationsScreen").default}
+        />
+        <Stack.Screen
+          name="Documents"
+          getComponent={() => require("@/screens/DocumentsScreen").default}
+        />
+        <Stack.Screen
+          name="Redemption"
+          getComponent={() => require("@/screens/RedemptionScreen").default}
+        />
+        <Stack.Screen
+          name="Contracts"
+          getComponent={() => require("@/screens/ContractsScreen").default}
+        />
         <Stack.Screen
           name="Settings"
-          component={SettingsScreen}
+          getComponent={() => require("@/screens/SettingsScreen").default}
           options={{ animation: "slide_from_bottom" }}
         />
         <Stack.Screen
           name="Support"
-          component={SupportScreen}
+          getComponent={() => require("@/screens/SupportScreen").default}
           options={{ animation: "slide_from_bottom" }}
         />
-        <Stack.Screen name="Search" component={SearchScreen} />
+        <Stack.Screen
+          name="Search"
+          getComponent={() => require("@/screens/SearchScreen").default}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );

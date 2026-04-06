@@ -15,8 +15,11 @@ import { REFERRAL_CODE } from "@/constants";
 import * as Clipboard from "expo-clipboard";
 
 export default function ReferralScreen() {
-  const { t } = useLanguage();
+  const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
+  const alignStart = isRTL ? "flex-end" : "flex-start";
   const handleCopy = async () => {
     await Clipboard.setStringAsync(REFERRAL_CODE);
     Alert.alert(t("codeCopied"));
@@ -24,7 +27,11 @@ export default function ReferralScreen() {
 
   return (
     <View
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       testID="referral-screen"
     >
       <ScreenHeader title={t("referrals")} />
@@ -47,17 +54,21 @@ export default function ReferralScreen() {
               color: colors.primaryForeground,
               letterSpacing: 6,
               marginTop: 12,
+              textAlign,
             }}
           >
             {REFERRAL_CODE}
           </Text>
-          <View style={{ flexDirection: "row", gap: 16, marginTop: 20 }}>
+          <View style={{ flexDirection: rowDirection, gap: 16, marginTop: 20 }}>
             <TouchableOpacity
               testID="copy-code-button"
               onPress={handleCopy}
               style={[
                 styles.actionBtn,
-                { backgroundColor: colors.primaryForeground + "25" },
+                {
+                  backgroundColor: colors.primaryForeground + "25",
+                  flexDirection: rowDirection,
+                },
               ]}
             >
               <Ionicons
@@ -76,7 +87,10 @@ export default function ReferralScreen() {
               onPress={() => Alert.alert(t("linkShared"))}
               style={[
                 styles.actionBtn,
-                { backgroundColor: colors.primaryForeground + "25" },
+                {
+                  backgroundColor: colors.primaryForeground + "25",
+                  flexDirection: rowDirection,
+                },
               ]}
             >
               <Ionicons
@@ -92,7 +106,10 @@ export default function ReferralScreen() {
             </TouchableOpacity>
           </View>
         </View>
-        <View style={styles.statsRow} testID="referral-stats">
+        <View
+          style={[styles.statsRow, { flexDirection: rowDirection }]}
+          testID="referral-stats"
+        >
           <View
             style={[
               styles.statCard,
@@ -116,11 +133,14 @@ export default function ReferralScreen() {
                 fontSize: 28,
                 fontWeight: "700",
                 color: colors.foreground,
+                textAlign,
               }}
             >
               8
             </Text>
-            <Text style={{ fontSize: 13, color: colors.mutedForeground }}>
+            <Text
+              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+            >
               {t("registered")}
             </Text>
           </View>
@@ -143,11 +163,14 @@ export default function ReferralScreen() {
                 fontSize: 28,
                 fontWeight: "700",
                 color: colors.foreground,
+                textAlign,
               }}
             >
               3
             </Text>
-            <Text style={{ fontSize: 13, color: colors.mutedForeground }}>
+            <Text
+              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+            >
               {t("converted")}
             </Text>
           </View>
@@ -155,7 +178,11 @@ export default function ReferralScreen() {
         <View
           style={[
             styles.pointsCard,
-            { backgroundColor: colors.card, borderColor: colors.border },
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              flexDirection: rowDirection,
+            },
           ]}
         >
           <View
@@ -167,13 +194,20 @@ export default function ReferralScreen() {
               color={colors.accentForeground}
             />
           </View>
-          <View>
+          <View style={{ alignItems: alignStart }}>
             <Text
-              style={{ fontSize: 22, fontWeight: "700", color: colors.accent }}
+              style={{
+                fontSize: 22,
+                fontWeight: "700",
+                color: colors.accent,
+                textAlign,
+              }}
             >
               4,500
             </Text>
-            <Text style={{ fontSize: 13, color: colors.mutedForeground }}>
+            <Text
+              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+            >
               {t("pointsFromReferrals")}
             </Text>
           </View>

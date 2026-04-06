@@ -13,14 +13,22 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 
 export default function LoginScreen() {
-  const { t } = useLanguage();
+  const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
   const nav = useNavigation<any>();
   const [showPassword, setShowPassword] = useState(false);
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
 
   return (
     <View
-      style={[styles.container, { backgroundColor: colors.background }]}
+      style={[
+        styles.container,
+        {
+          backgroundColor: colors.background,
+          direction: isRTL ? "rtl" : "ltr",
+        },
+      ]}
       testID="login-screen"
     >
       <View style={styles.inner}>
@@ -29,22 +37,31 @@ export default function LoginScreen() {
           style={styles.logo}
           resizeMode="contain"
         />
-        <Text style={[styles.title, { color: "#161a22" }]}>
+        <Text style={[styles.title, { color: colors.primary, textAlign }]}>
           {t("welcomeBackTitle")}
         </Text>
-        <Text style={[styles.subtitle, { color: "#6b7280" }]}>
+        <Text style={[styles.subtitle, { color: "#6b7280", textAlign }]}>
           {t("signInSubtitle")}
         </Text>
 
         <View style={{ gap: 16, marginTop: 32, width: "100%" }}>
           <View>
-            <Text style={[styles.label, { color: colors.mutedForeground }]}>
+            <Text
+              style={[
+                styles.label,
+                { color: colors.mutedForeground, textAlign },
+              ]}
+            >
               {t("emailOrPhone")}
             </Text>
             <View
               style={[
                 styles.inputWrap,
-                { backgroundColor: colors.muted, borderColor: colors.border },
+                {
+                  backgroundColor: colors.muted,
+                  borderColor: colors.border,
+                  flexDirection: rowDirection,
+                },
               ]}
             >
               <Ionicons
@@ -57,18 +74,33 @@ export default function LoginScreen() {
                 placeholder={t("emailPlaceholder")}
                 placeholderTextColor={colors.mutedForeground}
                 defaultValue="ahmed@email.com"
-                style={[styles.input, { color: colors.foreground }]}
+                style={[
+                  styles.input,
+                  {
+                    color: colors.foreground,
+                    textAlign,
+                  },
+                ]}
               />
             </View>
           </View>
           <View>
-            <Text style={[styles.label, { color: colors.mutedForeground }]}>
+            <Text
+              style={[
+                styles.label,
+                { color: colors.mutedForeground, textAlign },
+              ]}
+            >
               {t("password")}
             </Text>
             <View
               style={[
                 styles.inputWrap,
-                { backgroundColor: colors.muted, borderColor: colors.border },
+                {
+                  backgroundColor: colors.muted,
+                  borderColor: colors.border,
+                  flexDirection: rowDirection,
+                },
               ]}
             >
               <Ionicons
@@ -82,7 +114,14 @@ export default function LoginScreen() {
                 placeholderTextColor={colors.mutedForeground}
                 defaultValue="password"
                 secureTextEntry={!showPassword}
-                style={[styles.input, { color: colors.foreground, flex: 1 }]}
+                style={[
+                  styles.input,
+                  {
+                    color: colors.foreground,
+                    flex: 1,
+                    textAlign,
+                  },
+                ]}
               />
               <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
                 <Ionicons
@@ -93,7 +132,9 @@ export default function LoginScreen() {
               </TouchableOpacity>
             </View>
           </View>
-          <TouchableOpacity style={{ alignSelf: "flex-end" }}>
+          <TouchableOpacity
+            style={{ alignSelf: isRTL ? "flex-start" : "flex-end" }}
+          >
             <Text style={[styles.forgot, { color: colors.primary }]}>
               {t("forgotPassword")}
             </Text>
@@ -120,7 +161,7 @@ export default function LoginScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: "center", padding: 24 },
-  inner: { alignItems: "center" },
+  inner: { alignItems: "center", width: "100%" },
   logo: { width: 80, height: 80, marginBottom: 16 },
   title: { fontSize: 28, fontWeight: "700" },
   subtitle: { fontSize: 14, marginTop: 4 },

@@ -1,6 +1,6 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { useTheme } from '@/context/ThemeContext';
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
+import { useTheme } from "@/context/ThemeContext";
 
 interface Props {
   status: string;
@@ -10,19 +10,25 @@ interface Props {
 export default function StatusBadge({ status, label }: Props) {
   const { colors } = useTheme();
   const colorMap: Record<string, { bg: string; text: string }> = {
-    active: { bg: colors.success + '25', text: colors.success },
-    paid: { bg: colors.success + '25', text: colors.success },
-    completed: { bg: colors.success + '25', text: colors.success },
-    handover: { bg: colors.info + '25', text: colors.info },
-    due: { bg: colors.warning + '25', text: colors.warning },
+    active: { bg: colors.success + "25", text: colors.success },
+    paid: { bg: colors.success + "25", text: colors.success },
+    completed: { bg: colors.success + "25", text: colors.success },
+    handover: { bg: colors.info + "25", text: colors.info },
+    due: { bg: colors.warning + "25", text: colors.warning },
     upcoming: { bg: colors.muted, text: colors.mutedForeground },
-    overdue: { bg: colors.destructive + '25', text: colors.destructive },
+    overdue: { bg: colors.destructive + "25", text: colors.destructive },
     underConstruction: { bg: colors.muted, text: colors.mutedForeground },
   };
-  const c = colorMap[status] || { bg: colors.muted, text: colors.mutedForeground };
+  const c = colorMap[status] || {
+    bg: colors.muted,
+    text: colors.mutedForeground,
+  };
 
   return (
-    <View style={[styles.badge, { backgroundColor: c.bg }]} testID={`status-badge-${status}`}>
+    <View
+      style={[styles.badge, { backgroundColor: c.bg }]}
+      testID={`status-badge-${status}`}
+    >
       <Text style={[styles.text, { color: c.text }]}>{label}</Text>
     </View>
   );
@@ -30,5 +36,5 @@ export default function StatusBadge({ status, label }: Props) {
 
 const styles = StyleSheet.create({
   badge: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 20 },
-  text: { fontSize: 10, fontWeight: '600' },
+  text: { fontSize: 10, fontWeight: "600", textAlign: "center" },
 });

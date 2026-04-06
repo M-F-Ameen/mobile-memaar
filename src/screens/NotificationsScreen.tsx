@@ -26,6 +26,8 @@ export default function NotificationsScreen() {
   const { colors } = useTheme();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [filter, setFilter] = useState<"all" | "unread">("all");
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
 
   useEffect(() => {
     api.getNotifications().then(setNotifications);
@@ -47,7 +49,11 @@ export default function NotificationsScreen() {
 
   return (
     <View
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       testID="notifications-screen"
     >
       <ScreenHeader
@@ -66,7 +72,12 @@ export default function NotificationsScreen() {
           </TouchableOpacity>
         }
       />
-      <View style={[styles.tabs, { backgroundColor: colors.muted }]}>
+      <View
+        style={[
+          styles.tabs,
+          { backgroundColor: colors.muted, flexDirection: rowDirection },
+        ]}
+      >
         {(["all", "unread"] as const).map((f) => (
           <TouchableOpacity
             key={f}
@@ -74,6 +85,7 @@ export default function NotificationsScreen() {
             onPress={() => setFilter(f)}
             style={[
               styles.tab,
+              { flexDirection: rowDirection },
               filter === f && { backgroundColor: colors.card },
             ]}
           >
@@ -83,6 +95,7 @@ export default function NotificationsScreen() {
                 fontWeight: "600",
                 color:
                   filter === f ? colors.foreground : colors.mutedForeground,
+                textAlign,
               }}
             >
               {f === "all" ? t("allNotifications") : t("unreadNotifications")}
@@ -126,7 +139,11 @@ export default function NotificationsScreen() {
               onPress={() => markRead(n.id)}
               style={[
                 styles.card,
-                { backgroundColor: colors.card, borderColor: colors.border },
+                {
+                  backgroundColor: colors.card,
+                  borderColor: colors.border,
+                  flexDirection: rowDirection,
+                },
               ]}
             >
               <View style={{ position: "relative" }}>
@@ -144,7 +161,14 @@ export default function NotificationsScreen() {
                 </View>
                 {!n.read && (
                   <View
-                    style={[styles.unreadDot, { backgroundColor: colors.info }]}
+                    style={[
+                      styles.unreadDot,
+                      {
+                        backgroundColor: colors.info,
+                        left: isRTL ? undefined : -2,
+                        right: isRTL ? -2 : undefined,
+                      },
+                    ]}
                   />
                 )}
               </View>
@@ -154,6 +178,7 @@ export default function NotificationsScreen() {
                     fontSize: 15,
                     fontWeight: "700",
                     color: colors.foreground,
+                    textAlign,
                   }}
                 >
                   {t(n.title)}
@@ -163,6 +188,7 @@ export default function NotificationsScreen() {
                     fontSize: 13,
                     color: colors.mutedForeground,
                     marginTop: 4,
+                    textAlign,
                   }}
                 >
                   {isRTL ? n.bodyAr : n.body}
@@ -172,6 +198,7 @@ export default function NotificationsScreen() {
                     fontSize: 11,
                     color: colors.mutedForeground + "99",
                     marginTop: 6,
+                    textAlign,
                   }}
                 >
                   {isRTL ? n.timeAr : n.time}

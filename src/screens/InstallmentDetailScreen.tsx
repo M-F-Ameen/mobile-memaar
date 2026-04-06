@@ -21,11 +21,13 @@ import type { RootStackScreenProps } from "@/navigation/types";
 
 export default function InstallmentDetailScreen() {
   const route = useRoute<RootStackScreenProps<"InstallmentDetail">["route"]>();
-  const { t } = useLanguage();
+  const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
   const [showConfirm, setShowConfirm] = useState(false);
   const [inst, setInst] = useState<Installment | undefined>();
   const [loading, setLoading] = useState(true);
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
 
   useEffect(() => {
     api.getInstallmentById(route.params.id).then((data) => {
@@ -36,7 +38,13 @@ export default function InstallmentDetailScreen() {
 
   if (loading)
     return (
-      <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: colors.background,
+          direction: isRTL ? "rtl" : "ltr",
+        }}
+      >
         <ScreenHeader title={t("installmentDetails")} />
       </View>
     );
@@ -64,7 +72,11 @@ export default function InstallmentDetailScreen() {
 
   return (
     <View
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
       testID="installment-detail-screen"
     >
       <ScreenHeader title={t("installmentDetails")} />
@@ -80,13 +92,14 @@ export default function InstallmentDetailScreen() {
               fontSize: 40,
               fontWeight: "700",
               color: colors.primaryForeground,
+              textAlign,
             }}
           >
             EGP {inst.amount.toLocaleString()}
           </Text>
           <View
             style={{
-              flexDirection: "row",
+              flexDirection: rowDirection,
               alignItems: "center",
               gap: 12,
               marginTop: 12,
@@ -97,13 +110,20 @@ export default function InstallmentDetailScreen() {
               label={getInstallmentStatusLabel(inst.status, t)}
             />
             <Text
-              style={{ fontSize: 14, color: colors.primaryForeground + "99" }}
+              style={{
+                fontSize: 14,
+                color: colors.primaryForeground + "99",
+                textAlign,
+              }}
             >
               #{inst.number}/{inst.total}
             </Text>
           </View>
         </View>
-        <View style={styles.detailGrid} testID="installment-details-grid">
+        <View
+          style={[styles.detailGrid, { flexDirection: rowDirection }]}
+          testID="installment-details-grid"
+        >
           {details.map(({ icon, label, value }) => (
             <View
               key={label}
@@ -132,6 +152,7 @@ export default function InstallmentDetailScreen() {
                   fontSize: 15,
                   fontWeight: "700",
                   color: colors.foreground,
+                  textAlign,
                 }}
               >
                 {value}
@@ -146,6 +167,7 @@ export default function InstallmentDetailScreen() {
               {
                 backgroundColor: colors.success + "15",
                 borderColor: colors.success + "30",
+                flexDirection: rowDirection,
               },
             ]}
             testID="paid-banner"
@@ -162,17 +184,24 @@ export default function InstallmentDetailScreen() {
                 color={colors.success}
               />
             </View>
-            <View>
+            <View style={{ alignItems: isRTL ? "flex-end" : "flex-start" }}>
               <Text
                 style={{
                   fontSize: 15,
                   fontWeight: "700",
                   color: colors.success,
+                  textAlign,
                 }}
               >
                 {t("paidOn")}
               </Text>
-              <Text style={{ fontSize: 13, color: colors.success + "cc" }}>
+              <Text
+                style={{
+                  fontSize: 13,
+                  color: colors.success + "cc",
+                  textAlign,
+                }}
+              >
                 {inst.paidDate}
               </Text>
             </View>
@@ -185,6 +214,7 @@ export default function InstallmentDetailScreen() {
               {
                 backgroundColor: colors.destructive + "15",
                 borderColor: colors.destructive + "30",
+                flexDirection: rowDirection,
               },
             ]}
             testID="overdue-banner"
@@ -201,17 +231,24 @@ export default function InstallmentDetailScreen() {
                 color={colors.destructive}
               />
             </View>
-            <View>
+            <View style={{ alignItems: isRTL ? "flex-end" : "flex-start" }}>
               <Text
                 style={{
                   fontSize: 15,
                   fontWeight: "700",
                   color: colors.destructive,
+                  textAlign,
                 }}
               >
                 {t("overdueWarning")}
               </Text>
-              <Text style={{ fontSize: 13, color: colors.destructive + "cc" }}>
+              <Text
+                style={{
+                  fontSize: 13,
+                  color: colors.destructive + "cc",
+                  textAlign,
+                }}
+              >
                 {t("overdueWarningDesc")}
               </Text>
             </View>

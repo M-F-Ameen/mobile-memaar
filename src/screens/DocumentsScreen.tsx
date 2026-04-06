@@ -1,36 +1,101 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { useLanguage } from '@/context/LanguageContext';
-import { useTheme } from '@/context/ThemeContext';
-import { api } from '@/services/api';
-import ScreenHeader from '@/components/ScreenHeader';
-import type { Document } from '@/types';
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  StyleSheet,
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { useLanguage } from "@/context/LanguageContext";
+import { useTheme } from "@/context/ThemeContext";
+import { api } from "@/services/api";
+import ScreenHeader from "@/components/ScreenHeader";
+import type { Document } from "@/types";
 
-const iconMap: Record<string, keyof typeof Ionicons.glyphMap> = { pdf: 'document-text-outline', image: 'image-outline', doc: 'document-outline' };
+const iconMap: Record<string, keyof typeof Ionicons.glyphMap> = {
+  pdf: "document-text-outline",
+  image: "image-outline",
+  doc: "document-outline",
+};
 
 export default function DocumentsScreen() {
   const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
   const [docs, setDocs] = useState<Document[]>([]);
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
 
-  useEffect(() => { api.getDocuments().then(setDocs); }, []);
+  useEffect(() => {
+    api.getDocuments().then(setDocs);
+  }, []);
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }} testID="documents-screen">
-      <ScreenHeader title={t('documents')} />
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        direction: isRTL ? "rtl" : "ltr",
+      }}
+      testID="documents-screen"
+    >
+      <ScreenHeader title={t("documents")} />
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 100 }}>
         {docs.map((doc, i) => (
-          <View key={doc.id} testID={`document-item-${doc.id}`} style={[styles.row, i < docs.length - 1 && { borderBottomWidth: 1, borderBottomColor: colors.border }]}>
+          <View
+            key={doc.id}
+            testID={`document-item-${doc.id}`}
+            style={[
+              styles.row,
+              { flexDirection: rowDirection },
+              i < docs.length - 1 && {
+                borderBottomWidth: 1,
+                borderBottomColor: colors.border,
+              },
+            ]}
+          >
             <View style={[styles.icon, { backgroundColor: colors.muted }]}>
-              <Ionicons name={iconMap[doc.type] || 'document-outline'} size={24} color={colors.primary} />
+              <Ionicons
+                name={iconMap[doc.type] || "document-outline"}
+                size={24}
+                color={colors.primary}
+              />
             </View>
-            <View style={{ flex: 1 }}>
-              <Text style={{ fontSize: 15, fontWeight: '700', color: colors.foreground }} numberOfLines={1}>{isRTL ? doc.titleAr : doc.title}</Text>
-              <Text style={{ fontSize: 13, color: colors.accent, fontWeight: '500', marginTop: 2 }}>{t(doc.category)}</Text>
+            <View
+              style={{ flex: 1, alignItems: isRTL ? "flex-end" : "flex-start" }}
+            >
+              <Text
+                style={{
+                  fontSize: 15,
+                  fontWeight: "700",
+                  color: colors.foreground,
+                  textAlign,
+                }}
+                numberOfLines={1}
+              >
+                {isRTL ? doc.titleAr : doc.title}
+              </Text>
+              <Text
+                style={{
+                  fontSize: 13,
+                  color: colors.accent,
+                  fontWeight: "500",
+                  marginTop: 2,
+                  textAlign,
+                }}
+              >
+                {t(doc.category)}
+              </Text>
             </View>
-            <TouchableOpacity testID={`download-doc-${doc.id}`} style={[styles.dlBtn, { backgroundColor: 'transparent' }]}>
-              <Ionicons name="download-outline" size={20} color={colors.mutedForeground} />
+            <TouchableOpacity
+              testID={`download-doc-${doc.id}`}
+              style={[styles.dlBtn, { backgroundColor: "transparent" }]}
+            >
+              <Ionicons
+                name="download-outline"
+                size={20}
+                color={colors.mutedForeground}
+              />
             </TouchableOpacity>
           </View>
         ))}
@@ -39,7 +104,24 @@ export default function DocumentsScreen() {
   );
 }
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 20 },
-  icon: { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  dlBtn: { width: 40, height: 40, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 16,
+    paddingVertical: 20,
+  },
+  icon: {
+    width: 48,
+    height: 48,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  dlBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });
