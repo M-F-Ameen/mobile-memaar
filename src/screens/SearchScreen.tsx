@@ -114,7 +114,7 @@ export default function SearchScreen() {
             style={{ alignItems: "center", paddingTop: 60 }}
             testID="no-results"
           >
-            <Text style={{ color: colors.mutedForeground }}>
+            <Text style={{ color: colors.mutedForeground, textAlign }}>
               {t("noResults")}
             </Text>
           </View>

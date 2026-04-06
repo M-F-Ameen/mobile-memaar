@@ -92,7 +92,7 @@ export default function WalletScreen() {
         contentContainerStyle={{ padding: 20, gap: 20, paddingBottom: 100 }}
       >
         <View
-          style={[styles.balanceCard, { backgroundColor: colors.primary }]}
+          style={[styles.balanceCard, { backgroundColor: colors.primary, alignItems: isRTL ? "flex-end" : "center" }]}
           testID="points-balance"
         >
           <Text
@@ -101,6 +101,7 @@ export default function WalletScreen() {
               color: colors.primaryForeground + "99",
               fontWeight: "500",
               textAlign,
+              writingDirection: isRTL ? "rtl" : "ltr",
             }}
           >
             {t("availablePoints")}
@@ -112,6 +113,7 @@ export default function WalletScreen() {
               color: colors.primaryForeground,
               marginTop: 12,
               textAlign,
+              writingDirection: isRTL ? "rtl" : "ltr",
             }}
           >
             {pointsCount.toLocaleString()}
@@ -122,13 +124,14 @@ export default function WalletScreen() {
               color: colors.primaryForeground + "70",
               marginTop: 8,
               textAlign,
+              writingDirection: isRTL ? "rtl" : "ltr",
             }}
           >
             ≈ EGP {(user.points / POINTS_TO_EGP_RATIO).toLocaleString()}
           </Text>
         </View>
         <View
-          style={[styles.statsGrid, { flexDirection: rowDirection }]}
+          style={[styles.statsGrid]}
           testID="wallet-stats"
         >
           {stats.map(({ label, value, icon, color }) => (
@@ -154,6 +157,7 @@ export default function WalletScreen() {
                   fontWeight: "700",
                   color: colors.foreground,
                   textAlign,
+                  writingDirection: isRTL ? "rtl" : "ltr",
                 }}
               >
                 {value.toLocaleString()}
@@ -164,6 +168,7 @@ export default function WalletScreen() {
                   color: colors.mutedForeground,
                   marginTop: 2,
                   textAlign,
+                  writingDirection: isRTL ? "rtl" : "ltr",
                 }}
               >
                 {label}
@@ -176,7 +181,7 @@ export default function WalletScreen() {
           style={[styles.historyBtn, { borderColor: colors.primary }]}
         >
           <Text
-            style={{ fontSize: 15, fontWeight: "600", color: colors.primary }}
+            style={{ fontSize: 15, fontWeight: "600", color: colors.primary, textAlign, writingDirection: isRTL ? "rtl" : "ltr" }}
           >
             {t("viewTransactionHistory")}
           </Text>
@@ -186,7 +191,7 @@ export default function WalletScreen() {
   );
 }
 const styles = StyleSheet.create({
-  balanceCard: { borderRadius: 24, padding: 32, alignItems: "center" },
+  balanceCard: { borderRadius: 24, padding: 32 },
   statsGrid: { flexDirection: "row", flexWrap: "wrap", gap: 16 },
   statCard: { width: "47%", borderRadius: 24, padding: 20, borderWidth: 1 },
   statIcon: {

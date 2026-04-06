@@ -91,6 +91,7 @@ const translations: Record<Language, Record<string, string>> = {
     ramadanDesc:
       "Exclusive Ramadan discounts on select units. Limited time offer.",
     referralDoublePoints: "Referral Double Points",
+    endsMar31: "Ends Mar 31",
     email: "Email",
     phone: "Phone",
     myContracts: "My Contracts",
@@ -291,6 +292,7 @@ const translations: Record<Language, Record<string, string>> = {
     ramadanSpecial: "عرض رمضان الخاص",
     ramadanDesc: "خصومات رمضان الحصرية على وحدات مختارة. عرض لفترة محدودة.",
     referralDoublePoints: "نقاط الإحالة المضاعفة",
+    endsMar31: "ينتهي 31 مارس",
     email: "البريد الإلكتروني",
     phone: "الهاتف",
     myContracts: "عقودي",

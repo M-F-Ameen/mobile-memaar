@@ -122,33 +122,21 @@ export default function DashboardScreen() {
       <View
         style={[
           styles.header,
-          { paddingTop: insets.top + 20, flexDirection: rowDirection },
+          {
+            paddingTop: insets.top + 20,
+            flexDirection: rowDirection,
+            direction: isRTL ? "rtl" : "ltr",
+          },
         ]}
         testID="dashboard-header"
       >
         <View
-          style={{ flexDirection: rowDirection, alignItems: "center", gap: 8 }}
+          style={{
+            flexDirection: rowDirection,
+            gap: 12,
+            direction: isRTL ? "rtl" : "ltr",
+          }}
         >
-          <TouchableOpacity
-            onPress={() => nav.navigate("MainTabs", { screen: "Profile" })}
-          >
-            <Image
-              source={require("../../assets/user-image.jpg")}
-              style={styles.userImage}
-            />
-          </TouchableOpacity>
-          <Text
-            style={{
-              fontSize: 20,
-              fontWeight: "700",
-              color: colors.foreground,
-              textAlign,
-            }}
-          >
-            {`${t("welcomeBack")} ${(isRTL ? user.nameAr : user.name).split(" ")[0]}`}
-          </Text>
-        </View>
-        <View style={{ flexDirection: rowDirection, gap: 12 }}>
           <TouchableOpacity
             testID="search-button"
             onPress={() => nav.navigate("Search")}
@@ -200,6 +188,33 @@ export default function DashboardScreen() {
               name={isDark ? "sunny-outline" : "moon-outline"}
               size={20}
               color={colors.foreground}
+            />
+          </TouchableOpacity>
+        </View>
+        <View
+          style={{
+            flexDirection: rowDirection,
+            alignItems: "center",
+            gap: 8,
+            direction: isRTL ? "rtl" : "ltr",
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 20,
+              fontWeight: "700",
+              color: colors.foreground,
+              textAlign,
+            }}
+          >
+            {`${t("welcomeBack")} ${(isRTL ? user.nameAr : user.name).split(" ")[0]}`}
+          </Text>
+          <TouchableOpacity
+            onPress={() => nav.navigate("MainTabs", { screen: "Profile" })}
+          >
+            <Image
+              source={require("../../assets/user-image.jpg")}
+              style={styles.userImage}
             />
           </TouchableOpacity>
         </View>
@@ -448,7 +463,7 @@ export default function DashboardScreen() {
                   fontSize: 11,
                   color: colors.mutedForeground,
                   fontWeight: "500",
-                  textAlign: "center",
+                  textAlign,
                 }}
               >
                 {label}
@@ -560,7 +575,12 @@ export default function DashboardScreen() {
             onPress={() => nav.navigate("MainTabs", { screen: "Offers" })}
           >
             <Text
-              style={{ fontSize: 13, fontWeight: "600", color: colors.accent }}
+              style={{
+                fontSize: 13,
+                fontWeight: "600",
+                color: colors.accent,
+                textAlign,
+              }}
             >
               {t("viewAll")}
             </Text>
@@ -594,53 +614,71 @@ export default function DashboardScreen() {
             },
             {
               id: "3",
-              title: "Ramadan Special",
-              badge: "Campaign",
+              title: t("ramadanSpecial"),
+              badge: t("campaign"),
               icon: "star-outline" as const,
               bg: "#059669",
               textColor: "#ffffff",
               badgeBg: "#ffffff20",
-              sub: "Ends Mar 31",
+              sub: t("endsMar31"),
             },
           ].map((offer) => (
             <TouchableOpacity
               key={offer.id}
               testID={`offer-card-${offer.id}`}
               onPress={() => nav.navigate("OfferDetail", { id: offer.id })}
-              style={[styles.offerCard, { backgroundColor: offer.bg }]}
+              style={[
+                styles.offerCard,
+                {
+                  backgroundColor: offer.bg,
+                  direction: isRTL ? "rtl" : "ltr",
+                },
+              ]}
             >
               <View
                 style={{
                   flexDirection: rowDirection,
                   alignItems: "center",
-                  gap: 8,
+                  justifyContent: "space-between",
                   marginBottom: 12,
                 }}
               >
                 <View
-                  style={[styles.offerIcon, { backgroundColor: offer.badgeBg }]}
+                  style={{
+                    flexDirection: rowDirection,
+                    alignItems: "center",
+                    gap: 8,
+                  }}
                 >
-                  <Ionicons
-                    name={offer.icon}
-                    size={20}
-                    color={offer.textColor}
-                  />
-                </View>
-                <View
-                  style={[
-                    styles.offerBadge,
-                    { backgroundColor: offer.badgeBg },
-                  ]}
-                >
-                  <Text
-                    style={{
-                      fontSize: 11,
-                      fontWeight: "600",
-                      color: offer.textColor,
-                    }}
+                  <View
+                    style={[
+                      styles.offerIcon,
+                      { backgroundColor: offer.badgeBg },
+                    ]}
                   >
-                    {offer.badge}
-                  </Text>
+                    <Ionicons
+                      name={offer.icon}
+                      size={20}
+                      color={offer.textColor}
+                    />
+                  </View>
+                  <View
+                    style={[
+                      styles.offerBadge,
+                      { backgroundColor: offer.badgeBg },
+                    ]}
+                  >
+                    <Text
+                      style={{
+                        fontSize: 11,
+                        fontWeight: "600",
+                        color: offer.textColor,
+                        textAlign,
+                      }}
+                    >
+                      {offer.badge}
+                    </Text>
+                  </View>
                 </View>
               </View>
               <Text

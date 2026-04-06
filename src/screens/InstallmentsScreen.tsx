@@ -115,6 +115,7 @@ export default function InstallmentsScreen() {
                   fontSize: 15,
                   color: colors.mutedForeground,
                   marginTop: 16,
+                  textAlign,
                 }}
               >
                 {t("noResults")}

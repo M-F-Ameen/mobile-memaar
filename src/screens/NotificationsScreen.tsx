@@ -108,7 +108,7 @@ export default function NotificationsScreen() {
                 ]}
               >
                 <Text
-                  style={{ fontSize: 10, fontWeight: "700", color: "#fff" }}
+                  style={{ fontSize: 10, fontWeight: "700", color: "#fff", textAlign }}
                 >
                   {unreadCount}
                 </Text>
@@ -127,7 +127,7 @@ export default function NotificationsScreen() {
               size={64}
               color={colors.mutedForeground + "40"}
             />
-            <Text style={{ color: colors.mutedForeground, marginTop: 16 }}>
+            <Text style={{ color: colors.mutedForeground, marginTop: 16, textAlign }}>
               {t("noNotifications")}
             </Text>
           </View>

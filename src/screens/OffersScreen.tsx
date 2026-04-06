@@ -16,8 +16,11 @@ export default function OffersScreen() {
   const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
   const nav = useNavigation<any>();
+
+  // RTL/LTR layout helpers
   const rowDirection = isRTL ? "row-reverse" : "row";
   const textAlign = isRTL ? "right" : "left";
+  const alignStart = isRTL ? "flex-end" : "flex-start";
 
   const offers = [
     {
@@ -66,20 +69,31 @@ export default function OffersScreen() {
     >
       <ScreenHeader title={t("offersAndCampaigns")} showBack={false} />
       <ScrollView
-        contentContainerStyle={{ padding: 20, gap: 20, paddingBottom: 100 }}
+        contentContainerStyle={{
+          padding: 20,
+          gap: 20,
+          paddingBottom: 100,
+          direction: isRTL ? "rtl" : "ltr",
+        }}
       >
         {offers.map((offer) => (
           <TouchableOpacity
             key={offer.id}
             onPress={() => nav.navigate("OfferDetail", { id: offer.id })}
-            style={[styles.card, { backgroundColor: offer.bg }]}
+            style={[
+              styles.card,
+              {
+                backgroundColor: offer.bg,
+                direction: isRTL ? "rtl" : "ltr",
+              },
+            ]}
           >
             <View
               style={{
                 position: "absolute",
                 top: 16,
-                right: isRTL ? undefined : 16,
-                left: isRTL ? 16 : undefined,
+                right: isRTL ? 16 : undefined,
+                left: isRTL ? undefined : 16,
               }}
             >
               <View
@@ -93,6 +107,7 @@ export default function OffersScreen() {
                     fontSize: 16,
                     fontWeight: "700",
                     color: offer.textColor,
+                    textAlign: "center",
                   }}
                 >
                   {offer.discount}
@@ -103,8 +118,10 @@ export default function OffersScreen() {
               style={{
                 flexDirection: rowDirection,
                 alignItems: "center",
+                justifyContent: "flex-start",
                 gap: 10,
                 marginBottom: 12,
+                direction: isRTL ? "rtl" : "ltr",
               }}
             >
               <View
@@ -126,6 +143,7 @@ export default function OffersScreen() {
                     fontSize: 11,
                     fontWeight: "600",
                     color: offer.textColor,
+                    textAlign: "center",
                   }}
                 >
                   {offer.badge}
@@ -140,6 +158,7 @@ export default function OffersScreen() {
                 textAlign,
                 paddingRight: isRTL ? 0 : 60,
                 paddingLeft: isRTL ? 60 : 0,
+                writingDirection: isRTL ? "rtl" : "ltr",
               }}
             >
               {offer.title}
@@ -151,6 +170,7 @@ export default function OffersScreen() {
                 marginTop: 8,
                 lineHeight: 20,
                 textAlign,
+                writingDirection: isRTL ? "rtl" : "ltr",
               }}
             >
               {offer.desc}
@@ -161,6 +181,7 @@ export default function OffersScreen() {
                 justifyContent: "space-between",
                 alignItems: "center",
                 marginTop: 16,
+                direction: isRTL ? "rtl" : "ltr",
               }}
             >
               <View
@@ -168,6 +189,7 @@ export default function OffersScreen() {
                   flexDirection: rowDirection,
                   alignItems: "center",
                   gap: 6,
+                  direction: isRTL ? "rtl" : "ltr",
                 }}
               >
                 <Ionicons
@@ -175,7 +197,14 @@ export default function OffersScreen() {
                   size={14}
                   color={offer.textColor + "99"}
                 />
-                <Text style={{ fontSize: 12, color: offer.textColor + "99" }}>
+                <Text
+                  style={{
+                    fontSize: 12,
+                    color: offer.textColor + "99",
+                    textAlign,
+                    writingDirection: isRTL ? "rtl" : "ltr",
+                  }}
+                >
                   {isRTL ? `ينتهي ${offer.end}` : `Ends ${offer.end}`}
                 </Text>
               </View>
@@ -184,6 +213,7 @@ export default function OffersScreen() {
                   flexDirection: rowDirection,
                   alignItems: "center",
                   gap: 4,
+                  direction: isRTL ? "rtl" : "ltr",
                 }}
               >
                 <Text
@@ -191,6 +221,8 @@ export default function OffersScreen() {
                     fontSize: 13,
                     fontWeight: "600",
                     color: offer.textColor,
+                    textAlign,
+                    writingDirection: isRTL ? "rtl" : "ltr",
                   }}
                 >
                   {isRTL ? "التفاصيل" : "Details"}
