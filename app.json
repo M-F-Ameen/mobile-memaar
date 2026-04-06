@@ -13,14 +13,20 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "app.lovable.memaar"
+      "bundleIdentifier": "app.lovable.memaar",
+      "statusBar": {
+        "style": "dark"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0a0a0a"
       },
-      "package": "app.lovable.memaar"
+      "package": "app.lovable.memaar",
+      "statusBar": {
+        "barStyle": "dark-content"
+      }
     },
     "plugins": ["expo-font"]
   }
