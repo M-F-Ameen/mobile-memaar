@@ -66,7 +66,7 @@ export default function OnboardingScreen() {
       <View style={styles.center}>
         <View style={styles.logoBox}>
           <Image
-            source={require("../../assets/original logo.png")}
+            source={require("../../assets/logo.png")}
             style={styles.logo}
             resizeMode="contain"
           />

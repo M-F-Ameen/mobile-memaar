@@ -27,7 +27,7 @@ export default function SplashScreen() {
   return (
     <View style={styles.container} testID="splash-screen">
       <Image
-        source={require("../../assets/original logo.png")}
+        source={require("../../assets/logo.png")}
         style={styles.logoImage}
         resizeMode="contain"
       />

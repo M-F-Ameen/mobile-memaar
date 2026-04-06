@@ -25,7 +25,7 @@ export default function LoginScreen() {
     >
       <View style={styles.inner}>
         <Image
-          source={require("../../assets/original logo.png")}
+          source={require("../../assets/logo.png")}
           style={styles.logo}
           resizeMode="contain"
         />
