@@ -174,14 +174,19 @@ export default function SettingsScreen() {
           >
             {t("appearance")}
           </Text>
-          <View
+          <TouchableOpacity
+            testID="theme-toggle"
+            onPress={toggleTheme}
             style={[
-              styles.settingRow,
+              styles.optionButton,
               {
-                flexDirection: rowDirection,
+                backgroundColor: isDark ? colors.primary : colors.card,
+                borderColor: isDark ? colors.primary : colors.border,
                 direction: isRTL ? "rtl" : "ltr",
+                shadowColor: isDark ? colors.primary : "#000",
               },
             ]}
+            activeOpacity={0.8}
           >
             <View
               style={{
@@ -190,29 +195,68 @@ export default function SettingsScreen() {
                 gap: 16,
               }}
             >
-              <Ionicons
-                name={isDark ? "moon-outline" : "sunny-outline"}
-                size={20}
-                color={colors.primary}
-              />
-              <Text
-                style={{
-                  flex: 1,
-                  fontSize: 15,
-                  color: colors.foreground,
-                  textAlign,
-                }}
+              <View
+                style={[
+                  styles.optionIndicator,
+                  {
+                    backgroundColor: isDark
+                      ? colors.primaryForeground
+                      : colors.card,
+                    borderColor: isDark
+                      ? colors.primaryForeground
+                      : colors.mutedForeground,
+                    shadowColor: isDark
+                      ? colors.primaryForeground
+                      : colors.mutedForeground,
+                  },
+                ]}
               >
-                {isDark ? t("darkMode") : t("lightMode")}
-              </Text>
+                {isDark && (
+                  <View
+                    style={[
+                      styles.optionDot,
+                      {
+                        backgroundColor: colors.primaryForeground,
+                        shadowColor: colors.primaryForeground,
+                      },
+                    ]}
+                  />
+                )}
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text
+                  style={{
+                    fontSize: 16,
+                    fontWeight: "600",
+                    color: isDark
+                      ? colors.primaryForeground
+                      : colors.foreground,
+                    textAlign,
+                    marginBottom: 2,
+                  }}
+                >
+                  {isDark ? t("darkMode") : t("lightMode")}
+                </Text>
+                <Text
+                  style={{
+                    fontSize: 13,
+                    color: isDark
+                      ? colors.primaryForeground + "cc"
+                      : colors.mutedForeground,
+                    textAlign,
+                  }}
+                >
+                  {isDark ? "Switch to dark theme" : "Switch to light theme"}
+                </Text>
+              </View>
+              <Ionicons
+                name={isDark ? "moon" : "sunny"}
+                size={22}
+                color={isDark ? colors.primaryForeground : colors.primary}
+                style={{ opacity: 0.8 }}
+              />
             </View>
-            <Switch
-              testID="theme-toggle"
-              value={isDark}
-              onValueChange={toggleTheme}
-              trackColor={{ true: colors.primary }}
-            />
-          </View>
+          </TouchableOpacity>
         </View>
 
         <View
@@ -233,14 +277,19 @@ export default function SettingsScreen() {
           >
             {t("notifications")}
           </Text>
-          <View
+          <TouchableOpacity
+            testID="push-toggle"
+            onPress={() => setPushNotif(!pushNotif)}
             style={[
-              styles.settingRow,
+              styles.optionButton,
               {
-                flexDirection: rowDirection,
+                backgroundColor: pushNotif ? colors.primary : colors.card,
+                borderColor: pushNotif ? colors.primary : colors.border,
                 direction: isRTL ? "rtl" : "ltr",
+                shadowColor: pushNotif ? colors.primary : "#000",
               },
             ]}
+            activeOpacity={0.8}
           >
             <View
               style={{
@@ -249,37 +298,83 @@ export default function SettingsScreen() {
                 gap: 16,
               }}
             >
+              <View
+                style={[
+                  styles.optionIndicator,
+                  {
+                    backgroundColor: pushNotif
+                      ? colors.primaryForeground
+                      : colors.card,
+                    borderColor: pushNotif
+                      ? colors.primaryForeground
+                      : colors.mutedForeground,
+                    shadowColor: pushNotif
+                      ? colors.primaryForeground
+                      : colors.mutedForeground,
+                  },
+                ]}
+              >
+                {pushNotif && (
+                  <View
+                    style={[
+                      styles.optionDot,
+                      {
+                        backgroundColor: colors.primaryForeground,
+                        shadowColor: colors.primaryForeground,
+                      },
+                    ]}
+                  />
+                )}
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text
+                  style={{
+                    fontSize: 16,
+                    fontWeight: "600",
+                    color: pushNotif
+                      ? colors.primaryForeground
+                      : colors.foreground,
+                    textAlign,
+                    marginBottom: 2,
+                  }}
+                >
+                  {t("pushNotifications")}
+                </Text>
+                <Text
+                  style={{
+                    fontSize: 13,
+                    color: pushNotif
+                      ? colors.primaryForeground + "cc"
+                      : colors.mutedForeground,
+                    textAlign,
+                  }}
+                >
+                  {pushNotif
+                    ? "Receive push notifications"
+                    : "Push notifications disabled"}
+                </Text>
+              </View>
               <Ionicons
-                name="notifications-outline"
-                size={20}
-                color={colors.primary}
+                name="notifications"
+                size={22}
+                color={pushNotif ? colors.primaryForeground : colors.primary}
+                style={{ opacity: 0.8 }}
               />
-              <Text
-                style={{
-                  flex: 1,
-                  fontSize: 15,
-                  color: colors.foreground,
-                  textAlign,
-                }}
-              >
-                {t("pushNotifications")}
-              </Text>
             </View>
-            <Switch
-              testID="push-toggle"
-              value={pushNotif}
-              onValueChange={setPushNotif}
-              trackColor={{ true: colors.primary }}
-            />
-          </View>
-          <View
+          </TouchableOpacity>
+          <TouchableOpacity
+            testID="email-toggle"
+            onPress={() => setEmailNotif(!emailNotif)}
             style={[
-              styles.settingRow,
+              styles.optionButton,
               {
-                flexDirection: rowDirection,
+                backgroundColor: emailNotif ? colors.primary : colors.card,
+                borderColor: emailNotif ? colors.primary : colors.border,
                 direction: isRTL ? "rtl" : "ltr",
+                shadowColor: emailNotif ? colors.primary : "#000",
               },
             ]}
+            activeOpacity={0.8}
           >
             <View
               style={{
@@ -288,25 +383,70 @@ export default function SettingsScreen() {
                 gap: 16,
               }}
             >
-              <Ionicons name="mail-outline" size={20} color={colors.primary} />
-              <Text
-                style={{
-                  flex: 1,
-                  fontSize: 15,
-                  color: colors.foreground,
-                  textAlign,
-                }}
+              <View
+                style={[
+                  styles.optionIndicator,
+                  {
+                    backgroundColor: emailNotif
+                      ? colors.primaryForeground
+                      : colors.card,
+                    borderColor: emailNotif
+                      ? colors.primaryForeground
+                      : colors.mutedForeground,
+                    shadowColor: emailNotif
+                      ? colors.primaryForeground
+                      : colors.mutedForeground,
+                  },
+                ]}
               >
-                {t("emailNotifications")}
-              </Text>
+                {emailNotif && (
+                  <View
+                    style={[
+                      styles.optionDot,
+                      {
+                        backgroundColor: colors.primaryForeground,
+                        shadowColor: colors.primaryForeground,
+                      },
+                    ]}
+                  />
+                )}
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text
+                  style={{
+                    fontSize: 16,
+                    fontWeight: "600",
+                    color: emailNotif
+                      ? colors.primaryForeground
+                      : colors.foreground,
+                    textAlign,
+                    marginBottom: 2,
+                  }}
+                >
+                  {t("emailNotifications")}
+                </Text>
+                <Text
+                  style={{
+                    fontSize: 13,
+                    color: emailNotif
+                      ? colors.primaryForeground + "cc"
+                      : colors.mutedForeground,
+                    textAlign,
+                  }}
+                >
+                  {emailNotif
+                    ? "Receive email notifications"
+                    : "Email notifications disabled"}
+                </Text>
+              </View>
+              <Ionicons
+                name="mail"
+                size={22}
+                color={emailNotif ? colors.primaryForeground : colors.primary}
+                style={{ opacity: 0.8 }}
+              />
             </View>
-            <Switch
-              testID="email-toggle"
-              value={emailNotif}
-              onValueChange={setEmailNotif}
-              trackColor={{ true: colors.primary }}
-            />
-          </View>
+          </TouchableOpacity>
         </View>
 
         <View
@@ -415,5 +555,43 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     borderWidth: 1.5,
     alignItems: "center",
+  },
+  optionButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 18,
+    paddingHorizontal: 20,
+    borderRadius: 20,
+    borderWidth: 1.5,
+    gap: 16,
+    marginBottom: 8,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  optionIndicator: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2.5,
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.15,
+    shadowRadius: 2,
+    elevation: 2,
+  },
+  optionDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 1.5,
+    elevation: 1,
   },
 });

@@ -317,6 +317,7 @@ export default function DashboardScreen() {
           styles.statsRow,
           {
             flexDirection: rowDirection,
+            direction: isRTL ? "rtl" : "ltr",
             transform: [
               {
                 translateX: statsAnim.interpolate({
@@ -339,41 +340,66 @@ export default function DashboardScreen() {
               backgroundColor: colors.card,
               borderColor: colors.border,
               alignItems: alignStart,
+              direction: isRTL ? "rtl" : "ltr",
             },
           ]}
         >
           <View
-            style={[
-              styles.statIcon,
-              { backgroundColor: colors.primary + "15" },
-            ]}
+            style={{
+              flexDirection: rowDirection,
+              alignItems: "center",
+              justifyContent: "space-between",
+              width: "100%",
+              paddingHorizontal: 8,
+              direction: isRTL ? "rtl" : "ltr",
+            }}
           >
-            <Ionicons
-              name="business-outline"
-              size={24}
-              color={colors.primaryForeground}
-            />
+            <View
+              style={[
+                styles.statIcon,
+                { backgroundColor: colors.primary + "15" },
+              ]}
+            >
+              <Ionicons
+                name="business-outline"
+                size={24}
+                color={colors.primaryForeground}
+              />
+            </View>
+            <View
+              style={{
+                flexDirection: "column",
+                alignItems: alignStart,
+                flex: 1,
+                marginLeft: isRTL ? 16 : 16,
+                marginRight: isRTL ? 0 : 0,
+                direction: isRTL ? "rtl" : "ltr",
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 28,
+                  fontWeight: "700",
+                  color: colors.foreground,
+                  textAlign,
+                  writingDirection: isRTL ? "rtl" : "ltr",
+                }}
+              >
+                {unitsCount}
+              </Text>
+              <Text
+                style={{
+                  fontSize: 13,
+                  color: colors.mutedForeground,
+                  marginTop: 4,
+                  textAlign,
+                  writingDirection: isRTL ? "rtl" : "ltr",
+                }}
+              >
+                {t("units")}
+              </Text>
+            </View>
           </View>
-          <Text
-            style={{
-              fontSize: 28,
-              fontWeight: "700",
-              color: colors.foreground,
-              textAlign,
-            }}
-          >
-            {unitsCount}
-          </Text>
-          <Text
-            style={{
-              fontSize: 13,
-              color: colors.mutedForeground,
-              marginTop: 2,
-              textAlign,
-            }}
-          >
-            {t("units")}
-          </Text>
         </TouchableOpacity>
         <TouchableOpacity
           testID="stat-contracts"
@@ -384,38 +410,66 @@ export default function DashboardScreen() {
               backgroundColor: colors.accent + "08",
               borderColor: colors.accent + "15",
               alignItems: alignStart,
+              direction: isRTL ? "rtl" : "ltr",
             },
           ]}
         >
           <View
-            style={[styles.statIcon, { backgroundColor: colors.accent + "15" }]}
+            style={{
+              flexDirection: rowDirection,
+              alignItems: "center",
+              justifyContent: "space-between",
+              width: "100%",
+              paddingHorizontal: 8,
+              direction: isRTL ? "rtl" : "ltr",
+            }}
           >
-            <Ionicons
-              name="card-outline"
-              size={24}
-              color={colors.accentForeground}
-            />
+            <View
+              style={[
+                styles.statIcon,
+                { backgroundColor: colors.accent + "15" },
+              ]}
+            >
+              <Ionicons
+                name="card-outline"
+                size={24}
+                color={colors.accentForeground}
+              />
+            </View>
+            <View
+              style={{
+                flexDirection: "column",
+                alignItems: alignStart,
+                flex: 1,
+                marginLeft: isRTL ? 16 : 16,
+                marginRight: isRTL ? 0 : 0,
+                direction: isRTL ? "rtl" : "ltr",
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 28,
+                  fontWeight: "700",
+                  color: colors.foreground,
+                  textAlign,
+                  writingDirection: isRTL ? "rtl" : "ltr",
+                }}
+              >
+                {contractsCount}
+              </Text>
+              <Text
+                style={{
+                  fontSize: 13,
+                  color: colors.mutedForeground,
+                  marginTop: 4,
+                  textAlign,
+                  writingDirection: isRTL ? "rtl" : "ltr",
+                }}
+              >
+                {t("contracts")}
+              </Text>
+            </View>
           </View>
-          <Text
-            style={{
-              fontSize: 28,
-              fontWeight: "700",
-              color: colors.foreground,
-              textAlign,
-            }}
-          >
-            {contractsCount}
-          </Text>
-          <Text
-            style={{
-              fontSize: 13,
-              color: colors.mutedForeground,
-              marginTop: 2,
-              textAlign,
-            }}
-          >
-            {t("contracts")}
-          </Text>
         </TouchableOpacity>
       </Animated.View>
 
@@ -444,14 +498,18 @@ export default function DashboardScreen() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ gap: 20, flexDirection: rowDirection }}
+          contentContainerStyle={{
+            gap: 20,
+            flexDirection: rowDirection,
+            direction: isRTL ? "rtl" : "ltr",
+          }}
         >
           {quickActions.map(({ icon, label, screen }) => (
             <TouchableOpacity
               key={screen}
               testID={`quick-action-${screen.toLowerCase()}`}
               onPress={() => nav.navigate(screen)}
-              style={styles.quickAction}
+              style={[styles.quickAction, { direction: isRTL ? "rtl" : "ltr" }]}
             >
               <View
                 style={[styles.quickIcon, { backgroundColor: colors.muted }]}
@@ -463,7 +521,8 @@ export default function DashboardScreen() {
                   fontSize: 11,
                   color: colors.mutedForeground,
                   fontWeight: "500",
-                  textAlign,
+                  textAlign: "center",
+                  writingDirection: isRTL ? "rtl" : "ltr",
                 }}
               >
                 {label}
@@ -488,53 +547,79 @@ export default function DashboardScreen() {
               backgroundColor: colors.card,
               borderColor: colors.border,
               flexDirection: rowDirection,
+              direction: isRTL ? "rtl" : "ltr",
             },
           ]}
         >
           <View
-            style={[
-              styles.paymentIcon,
-              { backgroundColor: colors.accent + "15" },
-            ]}
-          >
-            <Ionicons
-              name="card-outline"
-              size={24}
-              color={colors.accentForeground}
-            />
-          </View>
-          <View style={{ flex: 1, alignItems: alignStart }}>
-            <Text
-              style={{
-                fontSize: 15,
-                fontWeight: "700",
-                color: colors.foreground,
-                textAlign,
-              }}
-            >
-              Villa 42-B
-            </Text>
-            <Text
-              style={{
-                fontSize: 13,
-                color: colors.mutedForeground,
-                marginTop: 2,
-                textAlign,
-              }}
-            >
-              {t("due")}: 2025-02-15
-            </Text>
-          </View>
-          <Text
             style={{
-              fontSize: 16,
-              fontWeight: "700",
-              color: colors.accent,
-              textAlign,
+              flexDirection: rowDirection,
+              alignItems: "center",
+              justifyContent: "space-between",
+              width: "100%",
+              paddingHorizontal: 8,
+              direction: isRTL ? "rtl" : "ltr",
             }}
           >
-            EGP 45,000
-          </Text>
+            <View
+              style={[
+                styles.paymentIcon,
+                { backgroundColor: colors.accent + "15" },
+              ]}
+            >
+              <Ionicons
+                name="card-outline"
+                size={24}
+                color={colors.accentForeground}
+              />
+            </View>
+            <View
+              style={{
+                flexDirection: "column",
+                alignItems: alignStart,
+                flex: 1,
+                marginLeft: isRTL ? 16 : 16,
+                marginRight: isRTL ? 0 : 0,
+                direction: isRTL ? "rtl" : "ltr",
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 15,
+                  fontWeight: "700",
+                  color: colors.foreground,
+                  textAlign,
+                  writingDirection: isRTL ? "rtl" : "ltr",
+                }}
+              >
+                Villa 42-B
+              </Text>
+              <Text
+                style={{
+                  fontSize: 13,
+                  color: colors.mutedForeground,
+                  marginTop: 4,
+                  textAlign,
+                  writingDirection: isRTL ? "rtl" : "ltr",
+                }}
+              >
+                {t("due")}: 2025-02-15
+              </Text>
+            </View>
+            <Text
+              style={{
+                fontSize: 16,
+                fontWeight: "700",
+                color: colors.accent,
+                textAlign,
+                writingDirection: isRTL ? "rtl" : "ltr",
+                marginLeft: isRTL ? 0 : 16,
+                marginRight: isRTL ? 16 : 0,
+              }}
+            >
+              EGP 45,000
+            </Text>
+          </View>
         </TouchableOpacity>
       </View>
 
@@ -561,6 +646,7 @@ export default function DashboardScreen() {
             justifyContent: "space-between",
             alignItems: "center",
             marginBottom: 16,
+            direction: isRTL ? "rtl" : "ltr",
           }}
         >
           <Text
@@ -580,6 +666,7 @@ export default function DashboardScreen() {
                 fontWeight: "600",
                 color: colors.accent,
                 textAlign,
+                writingDirection: isRTL ? "rtl" : "ltr",
               }}
             >
               {t("viewAll")}
