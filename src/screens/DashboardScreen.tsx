@@ -87,10 +87,12 @@ export default function DashboardScreen() {
         testID="dashboard-header"
       >
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Image
-            source={require("../../assets/user-image.jpg")}
-            style={styles.userImage}
-          />
+          <TouchableOpacity onPress={() => nav.navigate("Profile")}>
+            <Image
+              source={require("../../assets/user-image.jpg")}
+              style={styles.userImage}
+            />
+          </TouchableOpacity>
           <Text
             style={{
               fontSize: 20,
