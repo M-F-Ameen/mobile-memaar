@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Image,
+  Animated,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -31,10 +32,39 @@ export default function DashboardScreen() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<User | null>(null);
 
+  // Animation values
+  const loyaltyCardAnim = useRef(new Animated.Value(0)).current;
+  const statsAnim = useRef(new Animated.Value(0)).current;
+  const quickActionsAnim = useRef(new Animated.Value(0)).current;
+  const offersAnim = useRef(new Animated.Value(0)).current;
+
   useEffect(() => {
     api.getUser().then((data) => {
       setUser(data);
       setLoading(false);
+      // Start entrance animations
+      Animated.stagger(200, [
+        Animated.timing(loyaltyCardAnim, {
+          toValue: 1,
+          duration: 600,
+          useNativeDriver: true,
+        }),
+        Animated.timing(statsAnim, {
+          toValue: 1,
+          duration: 500,
+          useNativeDriver: true,
+        }),
+        Animated.timing(quickActionsAnim, {
+          toValue: 1,
+          duration: 400,
+          useNativeDriver: true,
+        }),
+        Animated.timing(offersAnim, {
+          toValue: 1,
+          duration: 500,
+          useNativeDriver: true,
+        }),
+      ]).start();
     });
   }, []);
 
@@ -151,8 +181,22 @@ export default function DashboardScreen() {
         </View>
       </View>
 
-      <View
-        style={[styles.loyaltyCard, { backgroundColor: colors.primary }]}
+      <Animated.View
+        style={[
+          styles.loyaltyCard,
+          { backgroundColor: colors.primary },
+          {
+            opacity: loyaltyCardAnim,
+            transform: [
+              {
+                translateY: loyaltyCardAnim.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [-20, 0],
+                }),
+              },
+            ],
+          },
+        ]}
         testID="loyalty-card"
       >
         <View
@@ -219,9 +263,25 @@ export default function DashboardScreen() {
             {user.pendingPoints} {t("pending")}
           </Text>
         </View>
-      </View>
+      </Animated.View>
 
-      <View style={styles.statsRow} testID="stat-cards">
+      <Animated.View
+        style={[
+          styles.statsRow,
+          {
+            transform: [
+              {
+                translateX: statsAnim.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [50, 0],
+                }),
+              },
+            ],
+            opacity: statsAnim,
+          },
+        ]}
+        testID="stat-cards"
+      >
         <TouchableOpacity
           testID="stat-units"
           onPress={() => nav.navigate("MainTabs", { screen: "Units" })}
@@ -300,9 +360,25 @@ export default function DashboardScreen() {
             {t("contracts")}
           </Text>
         </TouchableOpacity>
-      </View>
+      </Animated.View>
 
-      <View style={styles.section} testID="quick-actions">
+      <Animated.View
+        style={[
+          styles.section,
+          {
+            transform: [
+              {
+                scale: quickActionsAnim.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0.8, 1],
+                }),
+              },
+            ],
+            opacity: quickActionsAnim,
+          },
+        ]}
+        testID="quick-actions"
+      >
         <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
           {t("quickActions")}
         </Text>
@@ -336,7 +412,7 @@ export default function DashboardScreen() {
             </TouchableOpacity>
           ))}
         </ScrollView>
-      </View>
+      </Animated.View>
 
       <View style={styles.section} testID="next-payment">
         <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
@@ -390,7 +466,23 @@ export default function DashboardScreen() {
         </TouchableOpacity>
       </View>
 
-      <View style={styles.section} testID="active-offers">
+      <Animated.View
+        style={[
+          styles.section,
+          {
+            transform: [
+              {
+                translateY: offersAnim.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [30, 0],
+                }),
+              },
+            ],
+            opacity: offersAnim,
+          },
+        ]}
+        testID="active-offers"
+      >
         <View
           style={{
             flexDirection: "row",
@@ -515,7 +607,7 @@ export default function DashboardScreen() {
             </TouchableOpacity>
           ))}
         </ScrollView>
-      </View>
+      </Animated.View>
     </ScrollView>
   );
 }
