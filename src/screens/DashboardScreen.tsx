@@ -5,6 +5,7 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
+  Image,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -85,21 +86,19 @@ export default function DashboardScreen() {
         style={[styles.header, { paddingTop: insets.top + 20 }]}
         testID="dashboard-header"
       >
-        <View>
-          <Text
-            style={{ fontSize: 14, color: colors.accent, fontWeight: "500" }}
-          >
-            {t("welcomeBack")}
-          </Text>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Image
+            source={require("../../assets/user-image.jpg")}
+            style={styles.userImage}
+          />
           <Text
             style={{
-              fontSize: 24,
+              fontSize: 20,
               fontWeight: "700",
               color: colors.foreground,
-              marginTop: 2,
             }}
           >
-            {isRTL ? user.nameAr : user.name}
+            Welcome {(isRTL ? user.nameAr : user.name).split(" ")[0]}
           </Text>
         </View>
         <View style={{ flexDirection: "row", gap: 12 }}>
@@ -516,6 +515,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 12,
+  },
+  userImage: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
   },
   iconBtn: {
     width: 48,

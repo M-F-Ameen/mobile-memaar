@@ -71,10 +71,10 @@ export default function OnboardingScreen() {
             resizeMode="contain"
           />
         </View>
-        <Text style={[styles.title, { color: colors.foreground }]}>
+        <Text style={[styles.title, { color: "#161a22" }]}>
           {current === 0 ? "Memaar Degla" : t(slide.titleKey)}
         </Text>
-        <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
+        <Text style={[styles.subtitle, { color: "#6b7280" }]}>
           {t(slide.subtitleKey)}
         </Text>
       </View>

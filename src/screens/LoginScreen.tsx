@@ -29,10 +29,10 @@ export default function LoginScreen() {
           style={styles.logo}
           resizeMode="contain"
         />
-        <Text style={[styles.title, { color: colors.foreground }]}>
+        <Text style={[styles.title, { color: "#161a22" }]}>
           {t("welcomeBackTitle")}
         </Text>
-        <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
+        <Text style={[styles.subtitle, { color: "#6b7280" }]}>
           {t("signInSubtitle")}
         </Text>
 
