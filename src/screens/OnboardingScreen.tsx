@@ -60,7 +60,7 @@ export default function OnboardingScreen() {
       <View style={styles.center}>
         <View style={styles.logoBox}>
           <Image
-            source={require("../../assets/logo.png")}
+            source={require("../../assets/Degla icon.png")}
             style={styles.logo}
             resizeMode="contain"
           />

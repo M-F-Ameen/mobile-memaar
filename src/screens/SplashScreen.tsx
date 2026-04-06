@@ -6,8 +6,8 @@ import { APP_NAME, SPLASH_DURATION_MS } from "@/constants";
 export default function SplashScreen() {
   const nav = useNavigation<any>();
   const [text, setText] = useState("");
-  const splashDuration = __DEV__ ? 500 : SPLASH_DURATION_MS;
-  const typeInterval = __DEV__ ? 50 : 200;
+  const splashDuration = 4000;
+  const typeInterval = __DEV__ ? 200 : 600;
 
   useEffect(() => {
     let i = 0;
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: "700",
-    color: "#b89836",
+    color: "white",
     letterSpacing: 4,
   },
   cursor: { opacity: 0.5 },

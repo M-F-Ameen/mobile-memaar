@@ -213,7 +213,7 @@ export default function DashboardScreen() {
             onPress={() => nav.navigate("MainTabs", { screen: "Profile" })}
           >
             <Image
-              source={require("../../assets/user-image.jpg")}
+              source={require("../../assets/Degla icon.png")}
               style={styles.userImage}
             />
           </TouchableOpacity>

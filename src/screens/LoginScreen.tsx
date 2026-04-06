@@ -33,7 +33,7 @@ export default function LoginScreen() {
     >
       <View style={styles.inner}>
         <Image
-          source={require("../../assets/logo.png")}
+          source={require("../../assets/Degla icon.png")}
           style={styles.logo}
           resizeMode="contain"
         />
