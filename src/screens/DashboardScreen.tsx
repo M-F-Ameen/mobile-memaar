@@ -25,7 +25,7 @@ import type { RootNavigationProp } from "@/navigation/types";
 
 export default function DashboardScreen() {
   const { t, isRTL } = useLanguage();
-  const { colors } = useTheme();
+  const { colors, isDark, toggleTheme } = useTheme();
   const insets = useSafeAreaInsets();
   const nav = useNavigation<RootNavigationProp>();
   const [loading, setLoading] = useState(true);
@@ -136,6 +136,17 @@ export default function DashboardScreen() {
                 3
               </Text>
             </View>
+          </TouchableOpacity>
+          <TouchableOpacity
+            testID="theme-toggle-button"
+            onPress={toggleTheme}
+            style={[styles.iconBtn, { backgroundColor: colors.muted }]}
+          >
+            <Ionicons
+              name={isDark ? "sunny-outline" : "moon-outline"}
+              size={20}
+              color={colors.foreground}
+            />
           </TouchableOpacity>
         </View>
       </View>
