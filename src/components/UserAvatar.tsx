@@ -18,12 +18,12 @@ interface UserAvatarProps {
 const DEFAULT_USER_IMAGE = require("../../assets/user-image.jpg");
 
 export default function UserAvatar({
-  size = 32,
+  size = 40,
   onPress,
   testID,
   source = DEFAULT_USER_IMAGE,
 }: UserAvatarProps) {
-  const shellSize = size + 8;
+  const shellSize = size + 4;
   const avatar = (
     <View
       style={[
@@ -73,8 +73,8 @@ const styles = StyleSheet.create({
   },
   shellHighlight: {
     position: "absolute",
-    top: 2,
-    left: 4,
+    top: 1,
+    left: 2,
     width: "52%",
     height: "30%",
     borderRadius: 99,
@@ -83,8 +83,8 @@ const styles = StyleSheet.create({
   },
   shellShadow: {
     position: "absolute",
-    bottom: 2,
-    right: 4,
+    bottom: 1,
+    right: 2,
     width: "54%",
     height: "32%",
     borderRadius: 99,
