@@ -104,6 +104,7 @@ export default function ProfileScreen() {
           {
             paddingTop: insets.top + 16,
             flexDirection: rowDirection,
+            direction,
           },
         ]}
       >
@@ -116,7 +117,7 @@ export default function ProfileScreen() {
             testID="settings-button"
           />
         </View>
-        <View style={styles.headerCenter}>
+        <View style={[styles.headerCenter, { direction }]}>
           <Text
             style={[
               styles.headerTitle,

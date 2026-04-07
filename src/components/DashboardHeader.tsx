@@ -35,7 +35,7 @@ export default function DashboardHeader({
   onSearchPress,
   onNotificationsPress,
 }: DashboardHeaderProps) {
-  const { rowDirection, textAlign, writingDirection, badgeAlign } =
+  const { direction, rowDirection, textAlign, writingDirection, badgeAlign } =
     getRTLProps(isRTL);
 
   const profileBlock = (
@@ -89,12 +89,18 @@ export default function DashboardHeader({
         {
           paddingTop: topInset + 20,
           paddingHorizontal: horizontalPadding,
+          direction,
+          flexDirection: rowDirection,
         },
       ]}
       testID="dashboard-header"
     >
-      {isRTL ? actionsBlock : profileBlock}
-      {isRTL ? profileBlock : actionsBlock}
+      <View style={styles.headerSection}>
+        {profileBlock}
+      </View>
+      <View style={[styles.headerSection, styles.headerSectionEnd]}>
+        {actionsBlock}
+      </View>
     </View>
   );
 }
@@ -106,6 +112,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: 20,
     paddingBottom: 12,
+  },
+  headerSection: {
+    flex: 1,
+  },
+  headerSectionEnd: {
+    alignItems: "flex-end",
   },
   profileBlock: {
     flexDirection: "row",

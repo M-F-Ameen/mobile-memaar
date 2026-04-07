@@ -11,24 +11,17 @@ import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { APP_VERSION } from "@/constants";
 import { useRTL } from "@/utils/rtl";
+import ScreenHeader from "@/components/ScreenHeader";
 
 export default function SettingsScreen() {
   const { t, lang, setLang } = useLanguage();
   const { isDark, toggleTheme, colors } = useTheme();
-  const insets = useSafeAreaInsets();
   const nav = useNavigation<any>();
   const [pushNotif, setPushNotif] = useState(true);
   const [emailNotif, setEmailNotif] = useState(true);
-  const {
-    direction,
-    rowDirection,
-    textAlign,
-    backIcon,
-    chevronForwardIcon,
-  } = useRTL();
+  const { direction, rowDirection, textAlign, chevronForwardIcon } = useRTL();
 
   return (
     <View
@@ -39,33 +32,7 @@ export default function SettingsScreen() {
       }}
       testID="settings-screen"
     >
-      <View
-        style={[
-          styles.header,
-          {
-            paddingTop: insets.top + 14,
-            flexDirection: rowDirection,
-            direction,
-          },
-        ]}
-      >
-        <TouchableOpacity
-          onPress={() => nav.goBack()}
-          style={[styles.backBtn, { backgroundColor: colors.muted }]}
-        >
-          <Ionicons
-            name={backIcon}
-            size={22}
-            color={colors.foreground}
-          />
-        </TouchableOpacity>
-        <View style={{ flex: 1 }} />
-        <Text
-          style={[styles.headerTitle, { color: colors.foreground, textAlign }]}
-        >
-          {t("settings")}
-        </Text>
-      </View>
+      <ScreenHeader title={t("settings")} />
       <ScrollView
         contentContainerStyle={{
           padding: 20,
@@ -510,21 +477,6 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 20,
-    paddingBottom: 14,
-    gap: 8,
-  },
-  backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 16,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  headerTitle: { flex: 1, fontSize: 20, fontWeight: "700" },
   card: { borderRadius: 24, padding: 20, borderWidth: 1, gap: 12 },
   sectionTitle: { fontSize: 18, fontWeight: "700", marginBottom: 4 },
   langRow: {
