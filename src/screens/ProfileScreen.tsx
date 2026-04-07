@@ -5,13 +5,13 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
-  Image,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import UserAvatar from "@/components/UserAvatar";
 import { api } from "@/services/api";
 import type { User } from "@/types";
 import type { RootNavigationProp } from "@/navigation/types";
@@ -105,11 +105,7 @@ export default function ProfileScreen() {
             <View
               style={[styles.avatarInner, { backgroundColor: colors.card }]}
             >
-              <Image
-                source={require("../../assets/user-image.jpg")}
-                style={styles.avatarImage}
-                resizeMode="cover"
-              />
+              <UserAvatar size={106} testID="profile-avatar" />
             </View>
           </View>
           <TouchableOpacity
@@ -328,11 +324,6 @@ const styles = StyleSheet.create({
     borderRadius: 54,
     alignItems: "center",
     justifyContent: "center",
-  },
-  avatarImage: {
-    width: "100%",
-    height: "100%",
-    borderRadius: 54,
   },
   editBtn: {
     position: "absolute",
