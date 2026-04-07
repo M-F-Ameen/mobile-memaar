@@ -175,7 +175,6 @@ export default function DashboardScreen() {
       value: unitsCount,
       label: t("units"),
       eyebrow: t("myUnits"),
-      meta: t("active"),
       onPress: () => nav.navigate("MainTabs", { screen: "Units" }),
       backgroundColor: isDark ? "#232a36" : "#ffffff",
       borderColor: isDark ? "#313b4a" : "#dde3ec",
@@ -184,9 +183,9 @@ export default function DashboardScreen() {
       iconColor: navHomeGold,
       valueColor: colors.foreground,
       labelColor: isDark ? "#b8c0cf" : "#6a7280",
-      eyebrowColor: isDark ? "#9fa8b8" : "#7a8494",
       accentColor: navHomeGold,
-      accentSoft: isDark ? "rgba(196,165,90,0.20)" : "rgba(196,165,90,0.16)",
+      accentSoft: isDark ? "rgba(196,165,90,0.28)" : "rgba(196,165,90,0.24)",
+      metaTextColor: isDark ? "#f5e7be" : "#5a4320",
       actionBg: isDark ? "rgba(196,165,90,0.14)" : "rgba(196,165,90,0.12)",
       actionBorder: isDark ? "rgba(196,165,90,0.30)" : "rgba(196,165,90,0.22)",
       actionIconColor: navHomeGold,
@@ -200,7 +199,6 @@ export default function DashboardScreen() {
       value: contractsCount,
       label: t("contracts"),
       eyebrow: t("myContracts"),
-      meta: t("details"),
       onPress: () => nav.navigate("Contracts"),
       backgroundColor: isDark ? "#2b2418" : "#fff8ec",
       borderColor: isDark ? "#4e3f22" : "#efd8aa",
@@ -209,9 +207,9 @@ export default function DashboardScreen() {
       iconColor: navHomeGold,
       valueColor: colors.foreground,
       labelColor: isDark ? "#c8bd9e" : "#8f7a49",
-      eyebrowColor: isDark ? "#b6a988" : "#9f8752",
       accentColor: navHomeGold,
-      accentSoft: isDark ? "rgba(196,165,90,0.26)" : "rgba(196,165,90,0.20)",
+      accentSoft: isDark ? "rgba(196,165,90,0.32)" : "rgba(196,165,90,0.26)",
+      metaTextColor: isDark ? "#f7e8bf" : "#4f3a16",
       actionBg: isDark ? "rgba(196,165,90,0.16)" : "rgba(196,165,90,0.14)",
       actionBorder: isDark ? "rgba(196,165,90,0.36)" : "rgba(196,165,90,0.24)",
       actionIconColor: navHomeGold,
@@ -523,19 +521,6 @@ export default function DashboardScreen() {
                 <View style={[styles.statHeadingBlock, { alignItems: alignStart }]}>
                   <Text
                     style={[
-                      styles.statEyebrow,
-                      {
-                        color: card.eyebrowColor,
-                        textAlign,
-                        writingDirection: isRTL ? "rtl" : "ltr",
-                      },
-                    ]}
-                    numberOfLines={1}
-                  >
-                    {card.meta}
-                  </Text>
-                  <Text
-                    style={[
                       styles.statLabelModern,
                       {
                         color: card.labelColor,
@@ -626,9 +611,9 @@ export default function DashboardScreen() {
                 />
                 <Text
                   style={{
-                    fontSize: 11,
-                    fontWeight: "600",
-                    color: card.accentColor,
+                    fontSize: 12,
+                    fontWeight: "700",
+                    color: card.metaTextColor,
                     textAlign,
                     writingDirection: isRTL ? "rtl" : "ltr",
                     ...platformTextTight,
@@ -1133,15 +1118,8 @@ const styles = StyleSheet.create({
   statHeadingBlock: {
     flex: 1,
     minWidth: 0,
-    gap: 3,
+    gap: 0,
     paddingEnd: 10,
-  },
-  statEyebrow: {
-    fontSize: 10,
-    fontWeight: "600",
-    letterSpacing: 0.3,
-    textTransform: "uppercase",
-    ...platformTextTight,
   },
   statLabelModern: {
     fontSize: 14,
