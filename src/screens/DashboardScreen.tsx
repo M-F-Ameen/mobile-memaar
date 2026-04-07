@@ -41,6 +41,8 @@ export default function DashboardScreen() {
   const quickActionsAnim = useRef(new Animated.Value(0)).current;
   const offersAnim = useRef(new Animated.Value(0)).current;
   const statDotPulseAnim = useRef(new Animated.Value(0)).current;
+  const activeOffersScrollRef = useRef<ScrollView | null>(null);
+  const activeOffersOffsetRef = useRef(0);
 
   useEffect(() => {
     api.getUser().then((data) => {
@@ -102,8 +104,6 @@ export default function DashboardScreen() {
   );
   const unitsCount = useCountUp(4, 800, !loading);
   const contractsCount = useCountUp(3, 800, !loading);
-
-  if (loading || !user) return <SkeletonList count={6} />;
 
   const quickActions = [
     {
@@ -243,7 +243,7 @@ export default function DashboardScreen() {
   const rowDirection = isRTL ? "row-reverse" : "row";
   const textAlign = isRTL ? "right" : "left";
   const alignStart = isRTL ? "flex-end" : "flex-start";
-  const firstName = (isRTL ? user.nameAr : user.name).split(" ")[0];
+  const firstName = (isRTL ? user?.nameAr : user?.name)?.split(" ")[0] ?? "";
   const greeting = `${t("welcomeShort")} ${firstName}`;
   const isSmallScreen = screenWidth < 360;
   const isCompactScreen = screenWidth < 340;
@@ -321,7 +321,100 @@ export default function DashboardScreen() {
     220,
     Math.min(320, screenWidth - horizontalPadding * 2),
   );
+  const activeOffersBase = [
+    {
+      id: "1",
+      title: t("earlyPaymentBonus"),
+      badge: t("payment"),
+      icon: "flash-outline" as const,
+      bg: colors.primary,
+      textColor: loyaltyGold,
+      badgeBg: loyaltyGoldBadge,
+      sub: t("endsFeb28"),
+      highlight: "rgba(255,255,255,0.07)",
+      shade: "rgba(0,0,0,0.07)",
+      iconShell: "rgba(255,255,255,0.12)",
+      iconRim: "rgba(255,255,255,0.18)",
+      footerBg: "rgba(255,255,255,0.08)",
+      footerBorder: "rgba(255,255,255,0.14)",
+    },
+    {
+      id: "2",
+      title: t("referral2xPoints"),
+      badge: t("referral"),
+      icon: "people-outline" as const,
+      bg: "#d97706",
+      textColor: "#ffffff",
+      badgeBg: "#ffffff20",
+      sub: t("endsFeb28"),
+      highlight: "rgba(255,255,255,0.08)",
+      shade: "rgba(116, 55, 4, 0.12)",
+      iconShell: "rgba(255,255,255,0.14)",
+      iconRim: "rgba(255,255,255,0.22)",
+      footerBg: "rgba(255,255,255,0.10)",
+      footerBorder: "rgba(255,255,255,0.14)",
+    },
+    {
+      id: "3",
+      title: t("ramadanSpecial"),
+      badge: t("campaign"),
+      icon: "star-outline" as const,
+      bg: "#059669",
+      textColor: "#ffffff",
+      badgeBg: "#ffffff20",
+      sub: t("endsMar31"),
+      highlight: "rgba(255,255,255,0.08)",
+      shade: "rgba(4, 78, 58, 0.12)",
+      iconShell: "rgba(255,255,255,0.14)",
+      iconRim: "rgba(255,255,255,0.22)",
+      footerBg: "rgba(255,255,255,0.10)",
+      footerBorder: "rgba(255,255,255,0.14)",
+    },
+  ];
+  const activeOffersLoop = [
+    ...activeOffersBase,
+    ...activeOffersBase,
+    ...activeOffersBase,
+  ];
   const contentBottomPadding = Math.max(100, insets.bottom + 84);
+
+  useEffect(() => {
+    if (loading || !user) return;
+
+    const offerStep = offerCardWidth + 16;
+    const baseLoopWidth = offerStep * activeOffersBase.length;
+    const startOffset = baseLoopWidth;
+    const pixelStep = 1.2;
+
+    const initialTimer = setTimeout(() => {
+      activeOffersScrollRef.current?.scrollTo({
+        x: startOffset,
+        animated: false,
+      });
+      activeOffersOffsetRef.current = startOffset;
+    }, 0);
+
+    const intervalId = setInterval(() => {
+      let nextOffset = activeOffersOffsetRef.current + pixelStep;
+
+      if (nextOffset >= baseLoopWidth * 2) {
+        nextOffset = baseLoopWidth;
+      }
+
+      activeOffersScrollRef.current?.scrollTo({
+        x: nextOffset,
+        animated: false,
+      });
+      activeOffersOffsetRef.current = nextOffset;
+    }, 16);
+
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(intervalId);
+    };
+  }, [offerCardWidth, activeOffersBase.length, loading, user]);
+
+  if (loading || !user) return <SkeletonList count={6} />;
 
   return (
     <ScrollView
@@ -1079,62 +1172,14 @@ export default function DashboardScreen() {
           </TouchableOpacity>
         </View>
         <ScrollView
+          ref={activeOffersScrollRef}
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ gap: 16, flexDirection: rowDirection }}
         >
-          {[ 
-            {
-              id: "1",
-              title: t("earlyPaymentBonus"),
-              badge: t("payment"),
-              icon: "flash-outline" as const,
-              bg: colors.primary,
-              textColor: loyaltyGold,
-              badgeBg: loyaltyGoldBadge,
-              sub: t("endsFeb28"),
-              highlight: "rgba(255,255,255,0.07)",
-              shade: "rgba(0,0,0,0.07)",
-              iconShell: "rgba(255,255,255,0.12)",
-              iconRim: "rgba(255,255,255,0.18)",
-              footerBg: "rgba(255,255,255,0.08)",
-              footerBorder: "rgba(255,255,255,0.14)",
-            },
-            {
-              id: "2",
-              title: t("referral2xPoints"),
-              badge: t("referral"),
-              icon: "people-outline" as const,
-              bg: "#d97706",
-              textColor: "#ffffff",
-              badgeBg: "#ffffff20",
-              sub: t("endsFeb28"),
-              highlight: "rgba(255,255,255,0.08)",
-              shade: "rgba(116, 55, 4, 0.12)",
-              iconShell: "rgba(255,255,255,0.14)",
-              iconRim: "rgba(255,255,255,0.22)",
-              footerBg: "rgba(255,255,255,0.10)",
-              footerBorder: "rgba(255,255,255,0.14)",
-            },
-            {
-              id: "3",
-              title: t("ramadanSpecial"),
-              badge: t("campaign"),
-              icon: "star-outline" as const,
-              bg: "#059669",
-              textColor: "#ffffff",
-              badgeBg: "#ffffff20",
-              sub: t("endsMar31"),
-              highlight: "rgba(255,255,255,0.08)",
-              shade: "rgba(4, 78, 58, 0.12)",
-              iconShell: "rgba(255,255,255,0.14)",
-              iconRim: "rgba(255,255,255,0.22)",
-              footerBg: "rgba(255,255,255,0.10)",
-              footerBorder: "rgba(255,255,255,0.14)",
-            },
-          ].map((offer) => (
+          {activeOffersLoop.map((offer, index) => (
             <TouchableOpacity
-              key={offer.id}
+              key={`${offer.id}-${index}`}
               testID={`offer-card-${offer.id}`}
               onPress={() => nav.navigate("OfferDetail", { id: offer.id })}
               style={[
