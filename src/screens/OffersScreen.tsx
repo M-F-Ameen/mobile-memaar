@@ -112,6 +112,27 @@ export default function OffersScreen() {
             ]}
           >
             <View
+              pointerEvents="none"
+              style={[
+                styles.cardHighlight,
+                { backgroundColor: offer.textColor + "16" },
+              ]}
+            />
+            <View
+              pointerEvents="none"
+              style={[
+                styles.cardSheen,
+                { backgroundColor: offer.textColor + "10" },
+              ]}
+            />
+            <View
+              pointerEvents="none"
+              style={[
+                styles.cardEdgeShadow,
+                { backgroundColor: "rgba(0,0,0,0.12)" },
+              ]}
+            />
+            <View
               style={{
                 flexDirection: "row",
                 alignItems: "center",
@@ -271,7 +292,45 @@ export default function OffersScreen() {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 24, padding: 24, overflow: "hidden" },
+  card: {
+    borderRadius: 28,
+    padding: 24,
+    overflow: "hidden",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.18)",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 18 },
+    shadowOpacity: 0.22,
+    shadowRadius: 24,
+    elevation: 10,
+  },
+  cardHighlight: {
+    position: "absolute",
+    top: 0,
+    left: 14,
+    right: 14,
+    height: 12,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+  },
+  cardSheen: {
+    position: "absolute",
+    top: -36,
+    right: -18,
+    width: 170,
+    height: 120,
+    borderRadius: 999,
+    transform: [{ rotate: "-14deg" }],
+  },
+  cardEdgeShadow: {
+    position: "absolute",
+    left: 18,
+    right: 18,
+    bottom: 0,
+    height: 16,
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
+  },
   icon: {
     width: 48,
     height: 48,
