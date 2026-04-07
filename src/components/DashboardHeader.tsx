@@ -36,20 +36,16 @@ export default function DashboardHeader({
   onNotificationsPress,
 }: DashboardHeaderProps) {
   const {
-    rowDirection,
     textAlign,
     writingDirection,
     badgeAlign,
-  } =
-    getRTLProps(isRTL);
+  } = getRTLProps(isRTL);
 
   const profileBlock = (
     <View
       style={[
         styles.profileBlock,
-        {
-          flexDirection: rowDirection,
-        },
+        isRTL ? styles.profileBlockRtl : styles.profileBlockLtr,
       ]}
     >
       <UserAvatar onPress={onProfilePress} />
@@ -72,7 +68,12 @@ export default function DashboardHeader({
   );
 
   const actionsBlock = (
-    <View style={[styles.actionsBlock, { flexDirection: isRTL ? "row" : "row" }]}>
+    <View
+      style={[
+        styles.actionsBlock,
+        isRTL ? styles.actionsBlockRtl : styles.actionsBlockLtr,
+      ]}
+    >
       <IconActionButton
         icon="search-outline"
         onPress={onSearchPress}
@@ -101,17 +102,28 @@ export default function DashboardHeader({
         {
           paddingTop: topInset + 20,
           paddingHorizontal: horizontalPadding,
-          flexDirection: isRTL ? "row-reverse" : "row",
+          direction: "ltr",
         },
       ]}
       testID="dashboard-header"
     >
-      <View style={[styles.profileSlot, isRTL ? styles.profileSlotRtl : null]}>
-        {profileBlock}
-      </View>
-      <View style={[styles.actionsSlot, isRTL ? null : styles.actionsSlotLtr]}>
-        {actionsBlock}
-      </View>
+      {isRTL ? (
+        <>
+          <View style={[styles.actionsSlot, styles.actionsSlotRtl]}>
+            {actionsBlock}
+          </View>
+          <View style={[styles.profileSlot, styles.profileSlotRtl]}>
+            {profileBlock}
+          </View>
+        </>
+      ) : (
+        <>
+          <View style={styles.profileSlot}>{profileBlock}</View>
+          <View style={[styles.actionsSlot, styles.actionsSlotLtr]}>
+            {actionsBlock}
+          </View>
+        </>
+      )}
     </View>
   );
 }
@@ -129,21 +141,28 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   profileSlotRtl: {
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
   actionsSlot: {
     minWidth: 92,
-    alignItems: "flex-start",
     justifyContent: "center",
+  },
+  actionsSlotRtl: {
+    alignItems: "flex-start",
   },
   actionsSlotLtr: {
     alignItems: "flex-end",
   },
   profileBlock: {
-    flexDirection: "row",
     alignItems: "center",
     gap: 8,
     maxWidth: "100%",
+  },
+  profileBlockLtr: {
+    flexDirection: "row",
+  },
+  profileBlockRtl: {
+    flexDirection: "row-reverse",
   },
   greeting: {
     fontSize: 16,
@@ -152,7 +171,12 @@ const styles = StyleSheet.create({
     ...platformTextTight,
   },
   actionsBlock: {
-    flexDirection: "row",
     gap: 12,
+  },
+  actionsBlockLtr: {
+    flexDirection: "row",
+  },
+  actionsBlockRtl: {
+    flexDirection: "row-reverse",
   },
 });
