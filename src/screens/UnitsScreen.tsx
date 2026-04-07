@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
+import IconActionButton from "@/components/IconActionButton";
 import ScreenHeader from "@/components/ScreenHeader";
 import { SkeletonList } from "@/components/SkeletonCard";
 import UnitCard from "@/components/units/UnitCard";
@@ -94,7 +95,23 @@ export default function UnitsScreen() {
       }}
       testID="units-screen"
     >
-      <ScreenHeader title={t("myUnits")} showBack={false} />
+      <ScreenHeader
+        title={t("myUnits")}
+        showBack={false}
+        rightAction={
+          <IconActionButton
+            icon="notifications-outline"
+            onPress={() => nav.navigate("Notifications")}
+            iconColor={colors.foreground}
+            boxed={false}
+            testID="units-notifications-button"
+            badgeCount={3}
+            badgeBackgroundColor="#d71920"
+            badgeTextColor="#fff"
+            badgeAlign={isRTL ? "left" : "right"}
+          />
+        }
+      />
       <ScrollView
         contentContainerStyle={{
           paddingHorizontal: horizontalPadding,
