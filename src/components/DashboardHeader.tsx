@@ -39,7 +39,15 @@ export default function DashboardHeader({
     getRTLProps(isRTL);
 
   const profileBlock = (
-    <View style={[styles.profileBlock, { flexDirection: rowDirection }]}>
+    <View
+      style={[
+        styles.profileBlock,
+        {
+          flexDirection: rowDirection,
+          justifyContent: isRTL ? "flex-start" : "flex-start",
+        },
+      ]}
+    >
       <UserAvatar onPress={onProfilePress} />
       <Text
         style={[
@@ -90,15 +98,24 @@ export default function DashboardHeader({
           paddingTop: topInset + 20,
           paddingHorizontal: horizontalPadding,
           direction,
-          flexDirection: rowDirection,
         },
       ]}
       testID="dashboard-header"
     >
-      <View style={styles.headerSection}>
+      <View
+        style={[
+          styles.headerSection,
+          isRTL ? styles.headerSectionRight : styles.headerSectionLeft,
+        ]}
+      >
         {profileBlock}
       </View>
-      <View style={[styles.headerSection, styles.headerSectionEnd]}>
+      <View
+        style={[
+          styles.headerSection,
+          isRTL ? styles.headerSectionLeft : styles.headerSectionEnd,
+        ]}
+      >
         {actionsBlock}
       </View>
     </View>
@@ -115,14 +132,22 @@ const styles = StyleSheet.create({
   },
   headerSection: {
     flex: 1,
+    minWidth: 0,
   },
   headerSectionEnd: {
+    alignItems: "flex-end",
+  },
+  headerSectionLeft: {
+    alignItems: "flex-start",
+  },
+  headerSectionRight: {
     alignItems: "flex-end",
   },
   profileBlock: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
+    maxWidth: "100%",
   },
   greeting: {
     fontSize: 16,

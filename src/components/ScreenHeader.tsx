@@ -20,7 +20,29 @@ export default function ScreenHeader({
   const nav = useNavigation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { rowDirection, textAlign, writingDirection, backIcon } = useRTL();
+  const { isRTL, textAlign, writingDirection, backIcon } = useRTL();
+
+  const backButton = showBack ? (
+    <TouchableOpacity
+      testID="back-button"
+      onPress={() => nav.goBack()}
+      style={[styles.backBtn, { backgroundColor: colors.muted }]}
+    >
+      <Ionicons
+        name={backIcon}
+        size={22}
+        color={colors.foreground}
+      />
+    </TouchableOpacity>
+  ) : null;
+
+  const iconCluster =
+    backButton || rightAction ? (
+      <View style={styles.iconCluster}>
+        {rightAction}
+        {backButton}
+      </View>
+    ) : null;
 
   return (
     <View
@@ -29,34 +51,38 @@ export default function ScreenHeader({
         {
           backgroundColor: colors.background,
           paddingTop: insets.top + 14,
-          flexDirection: rowDirection,
         },
       ]}
       testID="screen-header"
     >
-      {showBack && (
-        <TouchableOpacity
-          testID="back-button"
-          onPress={() => nav.goBack()}
-          style={[styles.backBtn, { backgroundColor: colors.muted }]}
-        >
-          <Ionicons
-            name={backIcon}
-            size={22}
-            color={colors.foreground}
-          />
-        </TouchableOpacity>
+      {isRTL ? (
+        <>
+          <Text
+            style={[
+              styles.title,
+              { color: colors.foreground, textAlign, writingDirection },
+            ]}
+            numberOfLines={1}
+          >
+            {title}
+          </Text>
+          {iconCluster}
+        </>
+      ) : (
+        <>
+          {backButton}
+          <Text
+            style={[
+              styles.title,
+              { color: colors.foreground, textAlign, writingDirection },
+            ]}
+            numberOfLines={1}
+          >
+            {title}
+          </Text>
+          {rightAction && <View>{rightAction}</View>}
+        </>
       )}
-      <Text
-        style={[
-          styles.title,
-          { color: colors.foreground, textAlign, writingDirection },
-        ]}
-        numberOfLines={1}
-      >
-        {title}
-      </Text>
-      {rightAction && <View>{rightAction}</View>}
     </View>
   );
 }
@@ -75,6 +101,12 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
+  },
+  iconCluster: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    marginStart: 8,
   },
   title: { flex: 1, fontSize: 20, fontWeight: "700", textAlign: "left" },
 });

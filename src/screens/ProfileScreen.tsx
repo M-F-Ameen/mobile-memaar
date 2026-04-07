@@ -41,6 +41,9 @@ export default function ProfileScreen() {
   } = useRTL();
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
+  const profileSubtitle = isRTL
+    ? "Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø­Ø³Ø§Ø¨ ÙˆØ§Ù„ØªÙØ¶ÙŠÙ„Ø§Øª"
+    : "Manage your account and preferences";
 
   useEffect(() => {
     api.getUser().then(setUser);
@@ -80,10 +83,68 @@ export default function ProfileScreen() {
         testID: "menu-support",
       },
     ],
-    [colors.success, nav, t]
+    [colors.success, nav, t],
   );
 
   if (!user) return null;
+
+  const headerTitleBlock = (
+    <View
+      style={[
+        styles.headerCenter,
+        isRTL ? styles.headerCenterRtl : null,
+        { direction },
+      ]}
+    >
+      <Text
+        style={[
+          styles.headerTitle,
+          {
+            color: colors.foreground,
+            textAlign,
+            writingDirection,
+          },
+        ]}
+      >
+        {t("profile")}
+      </Text>
+      <Text
+        style={[
+          styles.headerSubtitle,
+          {
+            color: colors.mutedForeground,
+            textAlign,
+            writingDirection,
+          },
+        ]}
+      >
+        {profileSubtitle}
+      </Text>
+    </View>
+  );
+
+  const headerIcons = (
+    <View style={[styles.headerIcons, { flexDirection: rowDirection }]}>
+      <IconActionButton
+        icon="settings-outline"
+        onPress={() => nav.navigate("Settings")}
+        backgroundColor={colors.muted}
+        iconColor={colors.foreground}
+        testID="settings-button"
+      />
+      <IconActionButton
+        icon="notifications-outline"
+        onPress={() => nav.navigate("Notifications")}
+        iconColor={colors.foreground}
+        boxed={false}
+        testID="profile-notifications-button"
+        badgeCount={3}
+        badgeBackgroundColor="#d71920"
+        badgeTextColor="#fff"
+        badgeAlign={badgeAlign}
+      />
+    </View>
+  );
 
   return (
     <ScrollView
@@ -103,59 +164,42 @@ export default function ProfileScreen() {
           styles.header,
           {
             paddingTop: insets.top + 16,
-            flexDirection: rowDirection,
             direction,
           },
         ]}
       >
-        <View style={[styles.headerSide, { flexDirection: rowDirection }]}>
-          <IconActionButton
-            icon="settings-outline"
-            onPress={() => nav.navigate("Settings")}
-            backgroundColor={colors.muted}
-            iconColor={colors.foreground}
-            testID="settings-button"
-          />
-        </View>
-        <View style={[styles.headerCenter, { direction }]}>
-          <Text
-            style={[
-              styles.headerTitle,
-              {
-                color: colors.foreground,
-                textAlign,
-                writingDirection,
-              },
-            ]}
-          >
-            {t("profile")}
-          </Text>
-          <Text
-            style={[
-              styles.headerSubtitle,
-              {
-                color: colors.mutedForeground,
-                textAlign,
-                writingDirection,
-              },
-            ]}
-          >
-            {isRTL ? "إدارة الحساب والتفضيلات" : "Manage your account and preferences"}
-          </Text>
-        </View>
-        <View style={[styles.headerSide, { flexDirection: rowDirection }]}>
-          <IconActionButton
-            icon="notifications-outline"
-            onPress={() => nav.navigate("Notifications")}
-            iconColor={colors.foreground}
-            boxed={false}
-            testID="profile-notifications-button"
-            badgeCount={3}
-            badgeBackgroundColor="#d71920"
-            badgeTextColor="#fff"
-            badgeAlign={badgeAlign}
-          />
-        </View>
+        {isRTL ? (
+          <>
+            {headerTitleBlock}
+            {headerIcons}
+          </>
+        ) : (
+          <>
+            <View style={styles.headerSide}>
+              <IconActionButton
+                icon="settings-outline"
+                onPress={() => nav.navigate("Settings")}
+                backgroundColor={colors.muted}
+                iconColor={colors.foreground}
+                testID="settings-button"
+              />
+            </View>
+            {headerTitleBlock}
+            <View style={styles.headerSide}>
+              <IconActionButton
+                icon="notifications-outline"
+                onPress={() => nav.navigate("Notifications")}
+                iconColor={colors.foreground}
+                boxed={false}
+                testID="profile-notifications-button"
+                badgeCount={3}
+                badgeBackgroundColor="#d71920"
+                badgeTextColor="#fff"
+                badgeAlign={badgeAlign}
+              />
+            </View>
+          </>
+        )}
       </View>
 
       <View style={styles.content}>
@@ -165,7 +209,7 @@ export default function ProfileScreen() {
           isRTL={isRTL}
           title={
             isRTL
-              ? "ملف منظم وسريع للوصول إلى أهم البيانات."
+              ? "Ù…Ù„Ù Ù…Ù†Ø¸Ù… ÙˆØ³Ø±ÙŠØ¹ Ù„Ù„ÙˆØµÙˆÙ„ Ø¥Ù„Ù‰ Ø£Ù‡Ù… Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª."
               : "A polished profile hub for your most important account details."
           }
           onEdit={() => nav.navigate("EditProfile")}
@@ -215,6 +259,7 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
   header: {
+    flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     gap: 12,
@@ -228,6 +273,15 @@ const styles = StyleSheet.create({
   headerCenter: {
     flex: 1,
     gap: 4,
+  },
+  headerCenterRtl: {
+    alignItems: "flex-end",
+  },
+  headerIcons: {
+    width: 96,
+    alignItems: "center",
+    justifyContent: "flex-start",
+    gap: 12,
   },
   headerTitle: {
     fontSize: 22,
