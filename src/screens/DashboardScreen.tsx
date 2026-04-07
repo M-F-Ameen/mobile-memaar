@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+﻿import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -392,42 +392,50 @@ export default function DashboardScreen() {
             {pointsCount.toLocaleString()}
           </Text>
         </View>
-        <Text
-          style={{
-            fontSize: 14,
-            color: loyaltyGoldMuted,
-            marginTop: 4,
-            textAlign,
-            flexShrink: 1,
-          }}
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.8}
-        >
-          ≈ EGP {(user.points / POINTS_TO_EGP_RATIO).toLocaleString()}
-        </Text>
         <View
           style={[
-            styles.pendingBadge,
+            styles.loyaltyMetaRow,
             {
-              backgroundColor: loyaltyGoldSoft,
               flexDirection: rowDirection,
               alignSelf: alignStart,
             },
           ]}
         >
-          <Ionicons name="star" size={14} color={loyaltyGold} />
+          <View
+            style={[
+              styles.pendingBadge,
+              {
+                backgroundColor: loyaltyGoldSoft,
+                flexDirection: rowDirection,
+              },
+            ]}
+          >
+            <Ionicons name="star" size={14} color={loyaltyGold} />
+            <Text
+              style={{
+                fontSize: 13,
+                color: loyaltyGold,
+                fontWeight: "500",
+                textAlign,
+                flexShrink: 1,
+              }}
+              numberOfLines={1}
+            >
+              {user.pendingPoints} {t("pending")}
+            </Text>
+          </View>
           <Text
             style={{
-              fontSize: 13,
-              color: loyaltyGold,
-              fontWeight: "500",
+              fontSize: 14,
+              color: loyaltyGoldMuted,
               textAlign,
               flexShrink: 1,
             }}
             numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.8}
           >
-            {user.pendingPoints} {t("pending")}
+            ≈ EGP {(user.points / POINTS_TO_EGP_RATIO).toLocaleString()}
           </Text>
         </View>
       </Animated.View>
@@ -976,12 +984,15 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   tierBadge: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 20 },
+  loyaltyMetaRow: {
+    alignItems: "center",
+    gap: 10,
+    marginTop: 14,
+  },
   pendingBadge: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    marginTop: 16,
-    alignSelf: "flex-start",
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 12,
