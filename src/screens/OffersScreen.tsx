@@ -116,9 +116,9 @@ export default function OffersScreen() {
             </View>
             <View
               style={{
-                flexDirection: rowDirection,
+                flexDirection: "row",
                 alignItems: "center",
-                justifyContent: "flex-start",
+                justifyContent: "space-between",
                 gap: 10,
                 marginBottom: 12,
                 direction: isRTL ? "rtl" : "ltr",
@@ -130,12 +130,15 @@ export default function OffersScreen() {
                   { backgroundColor: offer.textColor + "18" },
                 ]}
               >
-                <Ionicons name={offer.icon} size={24} color={offer.textColor} />
-              </View>
+                  <Ionicons name={offer.icon} size={24} color={offer.textColor} />
+                </View>
               <View
                 style={[
                   styles.badge,
-                  { backgroundColor: offer.textColor + "18" },
+                  {
+                    backgroundColor: offer.textColor + "18",
+                    marginLeft: "auto",
+                  },
                 ]}
               >
                 <Text
