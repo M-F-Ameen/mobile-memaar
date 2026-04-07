@@ -93,7 +93,6 @@ export default function ProfileScreen() {
       style={[
         styles.headerCenter,
         isRTL ? styles.headerCenterRtl : null,
-        { direction },
       ]}
     >
       <Text
@@ -164,14 +163,13 @@ export default function ProfileScreen() {
           styles.header,
           {
             paddingTop: insets.top + 16,
-            direction,
           },
         ]}
       >
         {isRTL ? (
           <>
-            {headerTitleBlock}
             {headerIcons}
+            {headerTitleBlock}
           </>
         ) : (
           <>
@@ -276,6 +274,7 @@ const styles = StyleSheet.create({
   },
   headerCenterRtl: {
     alignItems: "flex-end",
+    alignSelf: "stretch",
   },
   headerIcons: {
     width: 96,
