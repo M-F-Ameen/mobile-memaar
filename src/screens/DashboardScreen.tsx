@@ -26,7 +26,7 @@ import type { RootNavigationProp } from "@/navigation/types";
 
 export default function DashboardScreen() {
   const { t, isRTL } = useLanguage();
-  const { colors, isDark, toggleTheme } = useTheme();
+  const { colors, isDark } = useTheme();
   const insets = useSafeAreaInsets();
   const nav = useNavigation<RootNavigationProp>();
   const [loading, setLoading] = useState(true);
@@ -124,100 +124,171 @@ export default function DashboardScreen() {
           styles.header,
           {
             paddingTop: insets.top + 20,
-            flexDirection: rowDirection,
-            direction: isRTL ? "rtl" : "ltr",
+            flexDirection: "row",
+            direction: "ltr",
           },
         ]}
         testID="dashboard-header"
       >
-        <View
-          style={{
-            flexDirection: rowDirection,
-            gap: 12,
-            direction: isRTL ? "rtl" : "ltr",
-          }}
-        >
-          <TouchableOpacity
-            testID="search-button"
-            onPress={() => nav.navigate("Search")}
-            style={[styles.iconBtn, { backgroundColor: colors.muted }]}
-          >
-            <Ionicons
-              name="search-outline"
-              size={20}
-              color={colors.foreground}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            testID="notifications-button"
-            onPress={() => nav.navigate("Notifications")}
-            style={[styles.iconBtn, { backgroundColor: colors.muted }]}
-          >
-            <Ionicons
-              name="notifications-outline"
-              size={20}
-              color={colors.foreground}
-            />
+        {isRTL ? (
+          <>
             <View
-              style={[
-                styles.badge,
-                {
-                  backgroundColor: colors.accent,
-                  right: isRTL ? undefined : 4,
-                  left: isRTL ? 4 : undefined,
-                },
-              ]}
+              style={{
+                flexDirection: rowDirection,
+                gap: 12,
+              }}
             >
+              <TouchableOpacity
+                testID="search-button"
+                onPress={() => nav.navigate("Search")}
+                style={[styles.iconBtn, { backgroundColor: colors.muted }]}
+              >
+                <Ionicons
+                  name="search-outline"
+                  size={20}
+                  color={colors.foreground}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity
+                testID="notifications-button"
+                onPress={() => nav.navigate("Notifications")}
+                style={[styles.iconBtn, { backgroundColor: colors.muted }]}
+              >
+                <Ionicons
+                  name="notifications-outline"
+                  size={20}
+                  color={colors.foreground}
+                />
+                <View
+                  style={[
+                    styles.badge,
+                    {
+                      backgroundColor: colors.accent,
+                      right: undefined,
+                      left: 4,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={{
+                      fontSize: 9,
+                      fontWeight: "700",
+                      color: colors.accentForeground,
+                    }}
+                  >
+                    3
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            </View>
+            <View
+              style={{
+                flexDirection: "row-reverse",
+                alignItems: "center",
+                gap: 8,
+              }}
+            >
+              <TouchableOpacity
+                onPress={() => nav.navigate("MainTabs", { screen: "Profile" })}
+              >
+                <Image
+                  source={require("../../assets/user-image.jpg")}
+                  style={styles.userImage}
+                />
+              </TouchableOpacity>
               <Text
                 style={{
-                  fontSize: 9,
+                  fontSize: 16,
                   fontWeight: "700",
-                  color: colors.accentForeground,
+                  color: colors.foreground,
+                  textAlign: "right",
+                  writingDirection: "rtl",
                 }}
               >
-                3
+                {`${t("welcomeBack")} ${(isRTL ? user.nameAr : user.name).split(" ")[0]}`}
               </Text>
             </View>
-          </TouchableOpacity>
-          <TouchableOpacity
-            testID="theme-toggle-button"
-            onPress={toggleTheme}
-            style={[styles.iconBtn, { backgroundColor: colors.muted }]}
-          >
-            <Ionicons
-              name={isDark ? "sunny-outline" : "moon-outline"}
-              size={20}
-              color={colors.foreground}
-            />
-          </TouchableOpacity>
-        </View>
-        <View
-          style={{
-            flexDirection: rowDirection,
-            alignItems: "center",
-            gap: 8,
-            direction: isRTL ? "rtl" : "ltr",
-          }}
-        >
-          <Text
-            style={{
-              fontSize: 20,
-              fontWeight: "700",
-              color: colors.foreground,
-              textAlign,
-            }}
-          >
-            {`${t("welcomeBack")} ${(isRTL ? user.nameAr : user.name).split(" ")[0]}`}
-          </Text>
-          <TouchableOpacity
-            onPress={() => nav.navigate("MainTabs", { screen: "Profile" })}
-          >
-            <Image
-              source={require("../../assets/Degla icon.png")}
-              style={styles.userImage}
-            />
-          </TouchableOpacity>
-        </View>
+          </>
+        ) : (
+          <>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 8,
+              }}
+            >
+              <TouchableOpacity
+                onPress={() => nav.navigate("MainTabs", { screen: "Profile" })}
+              >
+                <Image
+                  source={require("../../assets/user-image.jpg")}
+                  style={styles.userImage}
+                />
+              </TouchableOpacity>
+              <Text
+                style={{
+                  fontSize: 16,
+                  fontWeight: "700",
+                  color: colors.foreground,
+                  textAlign: "left",
+                  writingDirection: "ltr",
+                }}
+              >
+                {`${t("welcomeBack")} ${(isRTL ? user.nameAr : user.name).split(" ")[0]}`}
+              </Text>
+            </View>
+            <View
+              style={{
+                flexDirection: "row",
+                gap: 12,
+              }}
+            >
+              <TouchableOpacity
+                testID="search-button"
+                onPress={() => nav.navigate("Search")}
+                style={[styles.iconBtn, { backgroundColor: colors.muted }]}
+              >
+                <Ionicons
+                  name="search-outline"
+                  size={20}
+                  color={colors.foreground}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity
+                testID="notifications-button"
+                onPress={() => nav.navigate("Notifications")}
+                style={[styles.iconBtn, { backgroundColor: colors.muted }]}
+              >
+                <Ionicons
+                  name="notifications-outline"
+                  size={20}
+                  color={colors.foreground}
+                />
+                <View
+                  style={[
+                    styles.badge,
+                    {
+                      backgroundColor: colors.accent,
+                      right: 4,
+                      left: undefined,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={{
+                      fontSize: 9,
+                      fontWeight: "700",
+                      color: colors.accentForeground,
+                    }}
+                  >
+                    3
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            </View>
+          </>
+        )}
       </View>
 
       <Animated.View
@@ -499,7 +570,8 @@ export default function DashboardScreen() {
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{
-            gap: 20,
+            gap: 12,
+            paddingHorizontal: 20,
             flexDirection: rowDirection,
             direction: isRTL ? "rtl" : "ltr",
           }}
@@ -862,7 +934,7 @@ const styles = StyleSheet.create({
   },
   section: { paddingHorizontal: 20, marginTop: 24 },
   sectionTitle: { fontSize: 18, fontWeight: "700", marginBottom: 16 },
-  quickAction: { alignItems: "center", gap: 8, width: 60 },
+  quickAction: { alignItems: "center", gap: 8, width: 50 },
   quickIcon: {
     width: 56,
     height: 56,

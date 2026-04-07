@@ -106,7 +106,7 @@ export default function ProfileScreen() {
               style={[styles.avatarInner, { backgroundColor: colors.card }]}
             >
               <Image
-                source={require("../../assets/Degla icon.png")}
+                source={require("../../assets/user-image.jpg")}
                 style={styles.avatarImage}
                 resizeMode="cover"
               />
