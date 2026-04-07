@@ -37,10 +37,6 @@ export default function WalletStatCard({
         },
       ]}
     >
-      <View
-        pointerEvents="none"
-        style={[styles.glow, { backgroundColor: stat.surface }]}
-      />
       <View style={[styles.header, { flexDirection: rowDirection }]}>
         <View
           style={[
@@ -78,14 +74,6 @@ const styles = StyleSheet.create({
     padding: 18,
     borderWidth: 1,
     overflow: "hidden",
-  },
-  glow: {
-    position: "absolute",
-    top: -18,
-    right: -12,
-    width: 96,
-    height: 96,
-    borderRadius: 999,
   },
   header: {
     justifyContent: "space-between",
