@@ -106,6 +106,32 @@ export default function DashboardScreen() {
       screen: "Support" as const,
     },
   ];
+  const statCards = [
+    {
+      key: "units",
+      testID: "stat-units",
+      icon: "business-outline" as const,
+      value: unitsCount,
+      label: t("units"),
+      onPress: () => nav.navigate("MainTabs", { screen: "Units" }),
+      backgroundColor: colors.card,
+      borderColor: colors.border,
+      iconBackground: colors.primary + "14",
+      iconColor: colors.primary,
+    },
+    {
+      key: "contracts",
+      testID: "stat-contracts",
+      icon: "document-text-outline" as const,
+      value: contractsCount,
+      label: t("contracts"),
+      onPress: () => nav.navigate("Contracts"),
+      backgroundColor: colors.accent + "08",
+      borderColor: colors.accent + "20",
+      iconBackground: colors.accent + "16",
+      iconColor: colors.accent,
+    },
+  ];
 
   const rowDirection = isRTL ? "row-reverse" : "row";
   const textAlign = isRTL ? "right" : "left";
@@ -283,168 +309,84 @@ export default function DashboardScreen() {
         ]}
         testID="stat-cards"
       >
-        <TouchableOpacity
-          testID="stat-units"
-          onPress={() => nav.navigate("MainTabs", { screen: "Units" })}
-          style={[
-            styles.statCard,
-            {
-              backgroundColor: colors.card,
-              borderColor: colors.border,
-              alignItems: alignStart,
-              direction: isRTL ? "rtl" : "ltr",
-              borderRadius: cardRadius,
-              padding: baseCardPadding,
-              width: isCompactScreen ? "100%" : undefined,
-            },
-          ]}
-        >
-          <View
-            style={{
-              flexDirection: rowDirection,
-              alignItems: "center",
-              justifyContent: "space-between",
-              width: "100%",
-              paddingHorizontal: isSmallScreen ? 4 : 8,
-              direction: isRTL ? "rtl" : "ltr",
-            }}
+        {statCards.map((card) => (
+          <TouchableOpacity
+            key={card.key}
+            testID={card.testID}
+            onPress={card.onPress}
+            style={[
+              styles.statCardModern,
+              {
+                backgroundColor: card.backgroundColor,
+                borderColor: card.borderColor,
+                borderRadius: cardRadius,
+                padding: baseCardPadding,
+                width: isCompactScreen ? "100%" : undefined,
+                minHeight: isSmallScreen ? 124 : 136,
+                direction: isRTL ? "rtl" : "ltr",
+              },
+            ]}
           >
-            <View
-              style={[
-                styles.statIcon,
-                {
-                  backgroundColor: colors.primary + "15",
-                  width: statIconSize,
-                  height: statIconSize,
-                  borderRadius: isSmallScreen ? 14 : 16,
-                  marginBottom: 12,
-                },
-              ]}
-            >
+            <View style={[styles.statCardTop, { flexDirection: rowDirection }]}>
+              <View
+                style={[
+                  styles.statIcon,
+                  {
+                    backgroundColor: card.iconBackground,
+                    width: statIconSize,
+                    height: statIconSize,
+                    borderRadius: isSmallScreen ? 14 : 16,
+                  },
+                ]}
+              >
+                <Ionicons
+                  name={card.icon}
+                  size={isSmallScreen ? 21 : 23}
+                  color={card.iconColor}
+                />
+              </View>
               <Ionicons
-                name="business-outline"
-                size={isSmallScreen ? 22 : 24}
-                color={colors.primaryForeground}
+                name={isRTL ? "arrow-back" : "arrow-forward"}
+                size={16}
+                color={colors.mutedForeground}
               />
             </View>
             <View
               style={{
-                flexDirection: "column",
+                width: "100%",
                 alignItems: alignStart,
-                flex: 1,
-                marginStart: isSmallScreen ? 10 : 16,
-                direction: isRTL ? "rtl" : "ltr",
               }}
             >
               <Text
                 style={{
                   fontSize: statsNumberFontSize,
-                  fontWeight: "700",
+                  fontWeight: "800",
                   color: colors.foreground,
                   textAlign,
                   writingDirection: isRTL ? "rtl" : "ltr",
                 }}
                 numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.9}
               >
-                {unitsCount}
+                {card.value}
               </Text>
               <Text
                 style={{
-                  fontSize: 13,
+                  fontSize: isSmallScreen ? 12 : 13,
                   color: colors.mutedForeground,
                   marginTop: 4,
                   textAlign,
                   writingDirection: isRTL ? "rtl" : "ltr",
-                  flexShrink: 1,
                 }}
                 numberOfLines={1}
+                ellipsizeMode="tail"
               >
-                {t("units")}
+                {card.label}
               </Text>
             </View>
-          </View>
-        </TouchableOpacity>
-        <TouchableOpacity
-          testID="stat-contracts"
-          onPress={() => nav.navigate("Contracts")}
-          style={[
-            styles.statCard,
-            {
-              backgroundColor: colors.accent + "08",
-              borderColor: colors.accent + "15",
-              alignItems: alignStart,
-              direction: isRTL ? "rtl" : "ltr",
-              borderRadius: cardRadius,
-              padding: baseCardPadding,
-              width: isCompactScreen ? "100%" : undefined,
-            },
-          ]}
-        >
-          <View
-            style={{
-              flexDirection: rowDirection,
-              alignItems: "center",
-              justifyContent: "space-between",
-              width: "100%",
-              paddingHorizontal: isSmallScreen ? 4 : 8,
-              direction: isRTL ? "rtl" : "ltr",
-            }}
-          >
-            <View
-              style={[
-                styles.statIcon,
-                {
-                  backgroundColor: colors.accent + "15",
-                  width: statIconSize,
-                  height: statIconSize,
-                  borderRadius: isSmallScreen ? 14 : 16,
-                  marginBottom: 12,
-                },
-              ]}
-            >
-              <Ionicons
-                name="card-outline"
-                size={isSmallScreen ? 22 : 24}
-                color={colors.accentForeground}
-              />
-            </View>
-            <View
-              style={{
-                flexDirection: "column",
-                alignItems: alignStart,
-                flex: 1,
-                marginStart: isSmallScreen ? 10 : 16,
-                direction: isRTL ? "rtl" : "ltr",
-              }}
-            >
-              <Text
-                style={{
-                  fontSize: statsNumberFontSize,
-                  fontWeight: "700",
-                  color: colors.foreground,
-                  textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
-                }}
-                numberOfLines={1}
-              >
-                {contractsCount}
-              </Text>
-              <Text
-                style={{
-                  fontSize: 13,
-                  color: colors.mutedForeground,
-                  marginTop: 4,
-                  textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
-                  flexShrink: 1,
-                }}
-                numberOfLines={1}
-              >
-                {t("contracts")}
-              </Text>
-            </View>
-          </View>
-        </TouchableOpacity>
+          </TouchableOpacity>
+        ))}
       </Animated.View>
 
       <Animated.View
@@ -860,7 +802,20 @@ const styles = StyleSheet.create({
   statsRow: {
     flexDirection: "row",
   },
-  statCard: { flex: 1, borderWidth: 1 },
+  statCardModern: {
+    flex: 1,
+    borderWidth: 1,
+    justifyContent: "space-between",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 10,
+    elevation: 2,
+  },
+  statCardTop: {
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
   statIcon: {
     alignItems: "center",
     justifyContent: "center",
