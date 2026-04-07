@@ -37,11 +37,6 @@ export default function ContractCard({
         },
       ]}
     >
-      <View
-        pointerEvents="none"
-        style={[styles.glow, { backgroundColor: colors.primary + "10" }]}
-      />
-
       <View style={[styles.headerRow, { flexDirection: rowDirection }]}>
         <View style={[styles.headerStart, { flexDirection: rowDirection }]}>
           <View
@@ -150,14 +145,16 @@ const styles = StyleSheet.create({
     gap: 16,
     borderWidth: 1,
     overflow: "hidden",
-  },
-  glow: {
-    position: "absolute",
-    top: -24,
-    right: -10,
-    width: 120,
-    height: 120,
-    borderRadius: 999,
+    shadowColor: "#0f172a",
+    shadowOffset: {
+      width: 0,
+      height: 12,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 22,
+    elevation: 7,
+    borderTopWidth: 1,
+    borderTopColor: "rgba(255,255,255,0.55)",
   },
   headerRow: {
     justifyContent: "space-between",
