@@ -22,6 +22,7 @@ import {
   COUNT_UP_DURATION_MS,
   POINTS_TO_EGP_RATIO,
 } from "@/constants";
+import { HOME_GOLD } from "@/constants/homeGold";
 import type { User } from "@/types";
 import type { RootNavigationProp } from "@/navigation/types";
 
@@ -204,6 +205,22 @@ export default function DashboardScreen() {
   const isSmallScreen = screenWidth < 360;
   const isCompactScreen = screenWidth < 340;
   const isLargeScreen = screenWidth >= 430;
+  const homepageGold = isDark ? HOME_GOLD.highlight : HOME_GOLD.base;
+  const homepageGoldStrong = isDark ? HOME_GOLD.base : HOME_GOLD.deep;
+  const homepageGoldSoft = isDark
+    ? "rgba(244,209,136,0.22)"
+    : "rgba(207,145,71,0.16)";
+  const homepageGoldText = HOME_GOLD.shadow;
+  const loyaltyGold = isDark ? HOME_GOLD.glow : HOME_GOLD.highlight;
+  const loyaltyGoldMuted = isDark
+    ? "rgba(240,216,169,0.78)"
+    : "rgba(244,209,136,0.80)";
+  const loyaltyGoldSoft = isDark
+    ? "rgba(240,216,169,0.18)"
+    : "rgba(244,209,136,0.18)";
+  const loyaltyGoldBadge = isDark
+    ? "rgba(240,216,169,0.24)"
+    : "rgba(244,209,136,0.25)";
   const horizontalPadding = isSmallScreen ? 14 : isLargeScreen ? 24 : 20;
   const sectionMarginTop = isSmallScreen ? 20 : 24;
   const cardRadius = isSmallScreen ? 20 : 24;
@@ -246,6 +263,8 @@ export default function DashboardScreen() {
         colors={colors}
         greeting={greeting}
         notificationCount={3}
+        notificationBadgeColor="#d71920"
+        notificationBadgeTextColor="#ffffff"
         horizontalPadding={horizontalPadding}
         greetingMaxWidth={screenWidth * (isSmallScreen ? 0.42 : 0.5)}
         onProfilePress={() => nav.navigate("MainTabs", { screen: "Profile" })}
@@ -286,7 +305,7 @@ export default function DashboardScreen() {
           <Text
             style={{
               fontSize: 14,
-              color: colors.primaryForeground,
+              color: loyaltyGold,
               fontWeight: "500",
               textAlign,
               flexShrink: 1,
@@ -295,12 +314,12 @@ export default function DashboardScreen() {
           >
             {t("loyaltyPoints")}
           </Text>
-          <View style={[styles.tierBadge, { backgroundColor: colors.accent }]}>
+          <View style={[styles.tierBadge, { backgroundColor: homepageGold }]}>
             <Text
               style={{
                 fontSize: 11,
                 fontWeight: "700",
-                color: colors.accentForeground,
+                color: homepageGoldText,
               }}
             >
               {user.tier}
@@ -361,7 +380,7 @@ export default function DashboardScreen() {
             style={{
               fontSize: pointsFontSize,
               fontWeight: "800",
-              color: colors.primaryForeground,
+              color: loyaltyGold,
               textAlign,
               letterSpacing: 0.4,
               ...platformTextTight,
@@ -376,7 +395,7 @@ export default function DashboardScreen() {
         <Text
           style={{
             fontSize: 14,
-            color: colors.primaryForeground + "80",
+            color: loyaltyGoldMuted,
             marginTop: 4,
             textAlign,
             flexShrink: 1,
@@ -391,17 +410,17 @@ export default function DashboardScreen() {
           style={[
             styles.pendingBadge,
             {
-              backgroundColor: colors.primaryForeground + "18",
+              backgroundColor: loyaltyGoldSoft,
               flexDirection: rowDirection,
               alignSelf: alignStart,
             },
           ]}
         >
-          <Ionicons name="star" size={14} color={colors.primaryForeground} />
+          <Ionicons name="star" size={14} color={loyaltyGold} />
           <Text
             style={{
               fontSize: 13,
-              color: colors.primaryForeground,
+              color: loyaltyGold,
               fontWeight: "500",
               textAlign,
               flexShrink: 1,
@@ -686,7 +705,7 @@ export default function DashboardScreen() {
               style={[
                 styles.paymentIcon,
                 {
-                  backgroundColor: colors.accent + "15",
+                  backgroundColor: homepageGoldSoft,
                   width: statIconSize,
                   height: statIconSize,
                   borderRadius: isSmallScreen ? 14 : 16,
@@ -696,7 +715,7 @@ export default function DashboardScreen() {
               <Ionicons
                 name="card-outline"
                 size={isSmallScreen ? 22 : 24}
-                color={colors.accentForeground}
+                color={homepageGoldStrong}
               />
             </View>
             <View
@@ -739,7 +758,7 @@ export default function DashboardScreen() {
               style={{
                 fontSize: isSmallScreen ? 14 : 16,
                 fontWeight: "700",
-                color: colors.accent,
+                color: homepageGoldStrong,
                 textAlign,
                 writingDirection: isRTL ? "rtl" : "ltr",
                 marginLeft: isRTL ? 0 : 8,
@@ -806,7 +825,7 @@ export default function DashboardScreen() {
               style={{
                 fontSize: 13,
                 fontWeight: "600",
-                color: colors.accent,
+                color: homepageGoldStrong,
                 textAlign,
                 writingDirection: isRTL ? "rtl" : "ltr",
               }}
@@ -828,8 +847,8 @@ export default function DashboardScreen() {
               badge: t("payment"),
               icon: "flash-outline" as const,
               bg: colors.primary,
-              textColor: colors.primaryForeground,
-              badgeBg: colors.primaryForeground + "25",
+              textColor: loyaltyGold,
+              badgeBg: loyaltyGoldBadge,
               sub: t("endsFeb28"),
             },
             {

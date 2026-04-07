@@ -11,6 +11,8 @@ interface DashboardHeaderProps {
   colors: ThemeColors;
   greeting: string;
   notificationCount: number;
+  notificationBadgeColor?: string;
+  notificationBadgeTextColor?: string;
   horizontalPadding?: number;
   greetingMaxWidth?: number;
   onProfilePress: () => void;
@@ -24,6 +26,8 @@ export default function DashboardHeader({
   colors,
   greeting,
   notificationCount,
+  notificationBadgeColor,
+  notificationBadgeTextColor,
   horizontalPadding = 20,
   greetingMaxWidth,
   onProfilePress,
@@ -69,8 +73,8 @@ export default function DashboardHeader({
         iconColor={colors.foreground}
         testID="notifications-button"
         badgeCount={notificationCount}
-        badgeBackgroundColor={colors.accent}
-        badgeTextColor={colors.accentForeground}
+        badgeBackgroundColor={notificationBadgeColor ?? colors.accent}
+        badgeTextColor={notificationBadgeTextColor ?? colors.accentForeground}
         badgeAlign={isRTL ? "left" : "right"}
       />
     </View>

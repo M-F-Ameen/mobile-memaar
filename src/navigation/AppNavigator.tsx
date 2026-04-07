@@ -17,10 +17,12 @@ import LoginScreen from "@/screens/LoginScreen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
-const TAB_ACCENT_COLOR = "#df1010";
+const GOLD_ACCENT_BASE = "#CF9147";
+const GOLD_ACCENT_HIGHLIGHT = "#F4D188";
 
 interface CenterTabBarButtonProps extends BottomTabBarButtonProps {
   isDark: boolean;
+  accentColor: string;
 }
 
 function CenterTabBarButton({
@@ -36,6 +38,7 @@ function CenterTabBarButton({
   disabled,
   hitSlop,
   isDark,
+  accentColor,
 }: CenterTabBarButtonProps) {
   const isActive = Boolean(accessibilityState?.selected);
 
@@ -65,7 +68,7 @@ function CenterTabBarButton({
                 ? "#1f252f"
                 : "#f2f2f3",
             borderColor: isActive
-              ? TAB_ACCENT_COLOR
+              ? accentColor
               : isDark
                 ? "#3a4453"
                 : "#dcdde0",
@@ -79,9 +82,10 @@ function CenterTabBarButton({
 }
 
 function MainTabs() {
-  const { colors, isDark } = useTheme();
+  const { isDark } = useTheme();
   const { t } = useLanguage();
   const insets = useSafeAreaInsets();
+  const accentColor = isDark ? GOLD_ACCENT_HIGHLIGHT : GOLD_ACCENT_BASE;
 
   return (
     <Tab.Navigator
@@ -95,16 +99,28 @@ function MainTabs() {
           paddingBottom: Math.max(insets.bottom, 8),
           height: 76 + insets.bottom,
         },
-        tabBarActiveTintColor: TAB_ACCENT_COLOR,
+        tabBarActiveTintColor: accentColor,
         tabBarInactiveTintColor: isDark ? "#c9ced6" : "#1f242b",
         tabBarLabelStyle: route.name === "Profile" ? styles.hiddenLabel : styles.tabLabel,
         tabBarIconStyle: route.name === "Profile" ? styles.centerIcon : styles.tabIcon,
         tabBarItemStyle: route.name === "Profile" ? styles.centerItem : styles.tabItem,
         tabBarButton:
           route.name === "Profile"
-            ? (props) => <CenterTabBarButton {...props} isDark={isDark} />
+            ? (props) => (
+                <CenterTabBarButton
+                  {...props}
+                  isDark={isDark}
+                  accentColor={accentColor}
+                />
+              )
             : undefined,
         tabBarIcon: ({ color, focused }) => {
+          const iconColor =
+            route.name === "Offers"
+              ? focused
+                ? "#d71920"
+                : "#b94a50"
+              : color;
           const icons: Record<
             keyof MainTabParamList,
             { active: keyof typeof Ionicons.glyphMap; inactive: keyof typeof Ionicons.glyphMap }
@@ -112,14 +128,14 @@ function MainTabs() {
             Dashboard: { active: "home", inactive: "home-outline" },
             Offers: { active: "flame", inactive: "flame-outline" },
             Profile: { active: "person", inactive: "person-outline" },
-            Wallet: { active: "mail", inactive: "mail-outline" },
+            Wallet: { active: "wallet", inactive: "wallet-outline" },
             Units: { active: "menu", inactive: "menu-outline" },
           };
           return (
             <Ionicons
               name={focused ? icons[route.name].active : icons[route.name].inactive}
               size={route.name === "Profile" ? 28 : 23}
-              color={color}
+              color={iconColor}
             />
           );
         },
