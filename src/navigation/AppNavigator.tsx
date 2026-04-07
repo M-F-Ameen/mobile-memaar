@@ -61,9 +61,9 @@ function MainTabs() {
         options={{ tabBarLabel: t("units") }}
       />
       <Tab.Screen
-        name="Wallet"
-        getComponent={() => require("@/screens/WalletScreen").default}
-        options={{ tabBarLabel: t("wallet") }}
+        name="Profile"
+        getComponent={() => require("@/screens/ProfileScreen").default}
+        options={{ tabBarLabel: t("profile") }}
       />
       <Tab.Screen
         name="Offers"
@@ -71,9 +71,9 @@ function MainTabs() {
         options={{ tabBarLabel: t("offers") }}
       />
       <Tab.Screen
-        name="Profile"
-        getComponent={() => require("@/screens/ProfileScreen").default}
-        options={{ tabBarLabel: t("profile") }}
+        name="Wallet"
+        getComponent={() => require("@/screens/WalletScreen").default}
+        options={{ tabBarLabel: t("wallet") }}
       />
     </Tab.Navigator>
   );
