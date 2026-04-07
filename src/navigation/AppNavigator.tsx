@@ -2,10 +2,13 @@ import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
+import type { BottomTabBarButtonProps } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "@/context/ThemeContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { getShadow } from "@/utils/platformStyles";
 import type { RootStackParamList, MainTabParamList } from "./types";
 
 import SplashScreen from "@/screens/SplashScreen";
@@ -14,9 +17,69 @@ import LoginScreen from "@/screens/LoginScreen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
+const TAB_ACCENT_COLOR = "#df1010";
+
+interface CenterTabBarButtonProps extends BottomTabBarButtonProps {
+  isDark: boolean;
+}
+
+function CenterTabBarButton({
+  children,
+  style,
+  accessibilityState,
+  accessibilityRole,
+  accessibilityLabel,
+  testID,
+  onPress,
+  onLongPress,
+  onLayout,
+  disabled,
+  hitSlop,
+  isDark,
+}: CenterTabBarButtonProps) {
+  const isActive = Boolean(accessibilityState?.selected);
+
+  return (
+    <TouchableOpacity
+      onPress={onPress ?? undefined}
+      onLongPress={onLongPress ?? undefined}
+      onLayout={onLayout}
+      hitSlop={hitSlop}
+      disabled={disabled ?? undefined}
+      testID={testID}
+      accessibilityRole={accessibilityRole}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={accessibilityState}
+      style={[styles.centerButtonTouchable, style]}
+      activeOpacity={0.9}
+    >
+      <View
+        style={[
+          styles.centerButtonSurface,
+          {
+            backgroundColor: isActive
+              ? isDark
+                ? "#2a2f38"
+                : "#f6f6f7"
+              : isDark
+                ? "#1f252f"
+                : "#f2f2f3",
+            borderColor: isActive
+              ? TAB_ACCENT_COLOR
+              : isDark
+                ? "#3a4453"
+                : "#dcdde0",
+          },
+        ]}
+      >
+        {children}
+      </View>
+    </TouchableOpacity>
+  );
+}
 
 function MainTabs() {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { t } = useLanguage();
   const insets = useSafeAreaInsets();
 
@@ -24,29 +87,41 @@ function MainTabs() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
+        tabBarHideOnKeyboard: true,
         tabBarStyle: {
-          backgroundColor: colors.card,
-          borderTopColor: colors.border,
-          borderTopWidth: 0.5,
-          paddingTop: 6,
-          paddingBottom: insets.bottom + 8,
-          height: 65 + insets.bottom,
+          ...styles.tabBar,
+          backgroundColor: isDark ? "#1a1f27" : "#f5f5f6",
+          borderTopColor: isDark ? "#2d3542" : "#dfdfe2",
+          paddingBottom: Math.max(insets.bottom, 8),
+          height: 76 + insets.bottom,
         },
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.mutedForeground,
-        tabBarLabelStyle: { fontSize: 10, fontWeight: "600" },
-        tabBarIcon: ({ color }) => {
+        tabBarActiveTintColor: TAB_ACCENT_COLOR,
+        tabBarInactiveTintColor: isDark ? "#c9ced6" : "#1f242b",
+        tabBarLabelStyle: route.name === "Profile" ? styles.hiddenLabel : styles.tabLabel,
+        tabBarIconStyle: route.name === "Profile" ? styles.centerIcon : styles.tabIcon,
+        tabBarItemStyle: route.name === "Profile" ? styles.centerItem : styles.tabItem,
+        tabBarButton:
+          route.name === "Profile"
+            ? (props) => <CenterTabBarButton {...props} isDark={isDark} />
+            : undefined,
+        tabBarIcon: ({ color, focused }) => {
           const icons: Record<
             keyof MainTabParamList,
-            keyof typeof Ionicons.glyphMap
+            { active: keyof typeof Ionicons.glyphMap; inactive: keyof typeof Ionicons.glyphMap }
           > = {
-            Dashboard: "home-outline",
-            Units: "business-outline",
-            Wallet: "wallet-outline",
-            Offers: "pricetag-outline",
-            Profile: "person-outline",
+            Dashboard: { active: "home", inactive: "home-outline" },
+            Offers: { active: "flame", inactive: "flame-outline" },
+            Profile: { active: "person", inactive: "person-outline" },
+            Wallet: { active: "mail", inactive: "mail-outline" },
+            Units: { active: "menu", inactive: "menu-outline" },
           };
-          return <Ionicons name={icons[route.name]} size={22} color={color} />;
+          return (
+            <Ionicons
+              name={focused ? icons[route.name].active : icons[route.name].inactive}
+              size={route.name === "Profile" ? 28 : 23}
+              color={color}
+            />
+          );
         },
       })}
     >
@@ -56,24 +131,24 @@ function MainTabs() {
         options={{ tabBarLabel: t("home") }}
       />
       <Tab.Screen
-        name="Units"
-        getComponent={() => require("@/screens/UnitsScreen").default}
-        options={{ tabBarLabel: t("units") }}
-      />
-      <Tab.Screen
-        name="Profile"
-        getComponent={() => require("@/screens/ProfileScreen").default}
-        options={{ tabBarLabel: t("profile") }}
-      />
-      <Tab.Screen
         name="Offers"
         getComponent={() => require("@/screens/OffersScreen").default}
         options={{ tabBarLabel: t("offers") }}
       />
       <Tab.Screen
+        name="Profile"
+        getComponent={() => require("@/screens/ProfileScreen").default}
+        options={{ tabBarLabel: "" }}
+      />
+      <Tab.Screen
         name="Wallet"
         getComponent={() => require("@/screens/WalletScreen").default}
         options={{ tabBarLabel: t("wallet") }}
+      />
+      <Tab.Screen
+        name="Units"
+        getComponent={() => require("@/screens/UnitsScreen").default}
+        options={{ tabBarLabel: t("units") }}
       />
     </Tab.Navigator>
   );
@@ -165,3 +240,49 @@ export default function AppNavigator() {
     </NavigationContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  tabBar: {
+    borderTopWidth: 1,
+    paddingTop: 9,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    ...getShadow("raised"),
+  },
+  tabItem: {
+    paddingTop: 2,
+  },
+  centerItem: {
+    marginTop: -24,
+    paddingBottom: 4,
+  },
+  tabIcon: {
+    marginBottom: 2,
+  },
+  centerIcon: {
+    marginBottom: 0,
+  },
+  tabLabel: {
+    fontSize: 12,
+    fontWeight: "500",
+  },
+  hiddenLabel: {
+    height: 0,
+    margin: 0,
+    padding: 0,
+    fontSize: 0,
+  },
+  centerButtonTouchable: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  centerButtonSurface: {
+    width: 66,
+    height: 66,
+    borderRadius: 33,
+    borderWidth: 4,
+    alignItems: "center",
+    justifyContent: "center",
+    ...getShadow("card"),
+  },
+});
