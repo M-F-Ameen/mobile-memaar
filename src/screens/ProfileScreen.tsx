@@ -42,7 +42,7 @@ export default function ProfileScreen() {
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
   const profileSubtitle = isRTL
-    ? "Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø­Ø³Ø§Ø¨ ÙˆØ§Ù„ØªÙØ¶ÙŠÙ„Ø§Øª"
+    ? "إدارة الحساب والتفضيلات"
     : "Manage your account and preferences";
 
   useEffect(() => {
@@ -209,7 +209,7 @@ export default function ProfileScreen() {
           isRTL={isRTL}
           title={
             isRTL
-              ? "Ù…Ù„Ù Ù…Ù†Ø¸Ù… ÙˆØ³Ø±ÙŠØ¹ Ù„Ù„ÙˆØµÙˆÙ„ Ø¥Ù„Ù‰ Ø£Ù‡Ù… Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª."
+              ? "ملف منظم وسريع للوصول إلى أهم البيانات."
               : "A polished profile hub for your most important account details."
           }
           onEdit={() => nav.navigate("EditProfile")}
