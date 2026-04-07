@@ -270,6 +270,32 @@ export default function DashboardScreen() {
   const pointsGoldShine = isDark
     ? "rgba(244,209,136,0.34)"
     : "rgba(207,145,71,0.30)";
+  const paymentCardSurface = isDark ? "#1f2530" : "#ffffff";
+  const paymentCardBorder = isDark ? "#2f3847" : "#dde3ec";
+  const paymentCardHighlight = isDark
+    ? "rgba(255,255,255,0.06)"
+    : "rgba(255,255,255,0.9)";
+  const paymentCardShade = isDark
+    ? "rgba(0,0,0,0.22)"
+    : "rgba(29,45,74,0.08)";
+  const paymentDateBadgeBg = isDark
+    ? "rgba(196,165,90,0.14)"
+    : "rgba(196,165,90,0.12)";
+  const paymentDateBadgeBorder = isDark
+    ? "rgba(196,165,90,0.28)"
+    : "rgba(196,165,90,0.22)";
+  const paymentIconShell = isDark ? "#243042" : "#f9fbff";
+  const paymentIconShellBorder = isDark ? "#384559" : "#dde5f0";
+  const paymentIconInner = isDark ? "rgba(196,165,90,0.18)" : "rgba(196,165,90,0.16)";
+  const paymentIconInnerBorder = isDark
+    ? "rgba(196,165,90,0.34)"
+    : "rgba(196,165,90,0.26)";
+  const paymentIconGloss = isDark
+    ? "rgba(255,255,255,0.10)"
+    : "rgba(255,255,255,0.88)";
+  const paymentIconShade = isDark
+    ? "rgba(0,0,0,0.30)"
+    : "rgba(86,64,25,0.16)";
   const horizontalPadding = isSmallScreen ? 14 : isLargeScreen ? 24 : 20;
   const sectionMarginTop = isSmallScreen ? 20 : 24;
   const cardRadius = isSmallScreen ? 20 : 24;
@@ -833,8 +859,8 @@ export default function DashboardScreen() {
           style={[
             styles.paymentCard,
             {
-              backgroundColor: colors.card,
-              borderColor: colors.border,
+              backgroundColor: paymentCardSurface,
+              borderColor: paymentCardBorder,
               flexDirection: rowDirection,
               direction: isRTL ? "rtl" : "ltr",
               borderRadius: cardRadius,
@@ -842,6 +868,17 @@ export default function DashboardScreen() {
             },
           ]}
         >
+          <View
+            pointerEvents="none"
+            style={[
+              styles.paymentCardHighlight,
+              { backgroundColor: paymentCardHighlight },
+            ]}
+          />
+          <View
+            pointerEvents="none"
+            style={[styles.paymentCardShade, { backgroundColor: paymentCardShade }]}
+          />
           <View
             style={{
               flexDirection: rowDirection,
@@ -857,18 +894,43 @@ export default function DashboardScreen() {
               style={[
                 styles.paymentIcon,
                 {
-                  backgroundColor: homepageGoldSoft,
+                  backgroundColor: paymentIconShell,
+                  borderColor: paymentIconShellBorder,
                   width: statIconSize,
                   height: statIconSize,
                   borderRadius: isSmallScreen ? 14 : 16,
                 },
               ]}
             >
-              <Ionicons
-                name="card-outline"
-                size={isSmallScreen ? 22 : 24}
-                color={homepageGoldStrong}
-              />
+              <View
+                style={[
+                  styles.paymentIconInner,
+                  {
+                    backgroundColor: paymentIconInner,
+                    borderColor: paymentIconInnerBorder,
+                  },
+                ]}
+              >
+                <View
+                  pointerEvents="none"
+                  style={[
+                    styles.paymentIconGloss,
+                    { backgroundColor: paymentIconGloss },
+                  ]}
+                />
+                <View
+                  pointerEvents="none"
+                  style={[
+                    styles.paymentIconShade,
+                    { backgroundColor: paymentIconShade },
+                  ]}
+                />
+                <Ionicons
+                  name="card-outline"
+                  size={isSmallScreen ? 22 : 24}
+                  color={homepageGoldStrong}
+                />
+              </View>
             </View>
             <View
               style={{
@@ -892,37 +954,66 @@ export default function DashboardScreen() {
               >
                 Villa 42-B
               </Text>
+              <View
+                style={[
+                  styles.paymentDueBadge,
+                  {
+                    backgroundColor: paymentDateBadgeBg,
+                    borderColor: paymentDateBadgeBorder,
+                    flexDirection: rowDirection,
+                  },
+                ]}
+              >
+                <Ionicons name="calendar-outline" size={12} color={homepageGoldStrong} />
+                <Text
+                  style={{
+                    fontSize: 12,
+                    color: colors.mutedForeground,
+                    textAlign,
+                    writingDirection: isRTL ? "rtl" : "ltr",
+                    flexShrink: 1,
+                    ...platformTextTight,
+                  }}
+                  numberOfLines={1}
+                >
+                  {t("due")}: 2025-02-15
+                </Text>
+              </View>
+            </View>
+            <View style={{ alignItems: alignStart }}>
               <Text
                 style={{
-                  fontSize: 13,
+                  fontSize: 11,
+                  fontWeight: "600",
                   color: colors.mutedForeground,
-                  marginTop: 4,
                   textAlign,
                   writingDirection: isRTL ? "rtl" : "ltr",
-                  flexShrink: 1,
+                  textTransform: "uppercase",
+                  letterSpacing: 0.4,
+                  ...platformTextTight,
                 }}
                 numberOfLines={1}
               >
-                {t("due")}: 2025-02-15
+                Amount
+              </Text>
+              <Text
+                style={{
+                  fontSize: isSmallScreen ? 18 : 20,
+                  fontWeight: "800",
+                  color: homepageGoldStrong,
+                  textAlign,
+                  writingDirection: isRTL ? "rtl" : "ltr",
+                  marginTop: 4,
+                  flexShrink: 1,
+                  ...platformTextTight,
+                }}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.85}
+              >
+                EGP 45,000
               </Text>
             </View>
-            <Text
-              style={{
-                fontSize: isSmallScreen ? 14 : 16,
-                fontWeight: "700",
-                color: homepageGoldStrong,
-                textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
-                marginLeft: isRTL ? 0 : 8,
-                marginRight: isRTL ? 8 : 0,
-                flexShrink: 1,
-              }}
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              minimumFontScale={0.85}
-            >
-              EGP 45,000
-            </Text>
           </View>
         </TouchableOpacity>
       </View>
@@ -1327,10 +1418,69 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
+    overflow: "hidden",
+    position: "relative",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.14,
+    shadowRadius: 18,
+    elevation: 6,
+  },
+  paymentCardHighlight: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: "42%",
+  },
+  paymentCardShade: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: "34%",
   },
   paymentIcon: {
+    borderWidth: 1,
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
+    ...getShadow("icon"),
+  },
+  paymentIconInner: {
+    width: "74%",
+    height: "74%",
+    borderRadius: 14,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
+  },
+  paymentIconGloss: {
+    position: "absolute",
+    top: 2,
+    left: 4,
+    right: 4,
+    height: "34%",
+    borderRadius: 10,
+  },
+  paymentIconShade: {
+    position: "absolute",
+    left: 3,
+    right: 3,
+    bottom: 3,
+    height: "30%",
+    borderRadius: 10,
+  },
+  paymentDueBadge: {
+    marginTop: 8,
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    borderWidth: 1,
+    alignSelf: "flex-start",
   },
   offerCard: { overflow: "hidden" },
   offerIcon: {
