@@ -8,8 +8,9 @@ type IconName = keyof typeof Ionicons.glyphMap;
 interface IconActionButtonProps {
   icon: IconName;
   onPress: () => void;
-  backgroundColor: string;
+  backgroundColor?: string;
   iconColor: string;
+  boxed?: boolean;
   testID?: string;
   badgeCount?: number;
   badgeBackgroundColor?: string;
@@ -20,8 +21,9 @@ interface IconActionButtonProps {
 export default function IconActionButton({
   icon,
   onPress,
-  backgroundColor,
+  backgroundColor = "transparent",
   iconColor,
+  boxed = true,
   testID,
   badgeCount,
   badgeBackgroundColor = "#000",
@@ -32,7 +34,11 @@ export default function IconActionButton({
     <TouchableOpacity
       onPress={onPress}
       testID={testID}
-      style={[styles.button, { backgroundColor }]}
+      style={[
+        styles.buttonBase,
+        boxed ? styles.buttonBoxed : styles.buttonPlain,
+        { backgroundColor },
+      ]}
     >
       <Ionicons name={icon} size={20} color={iconColor} />
       {(badgeCount ?? 0) > 0 && (
@@ -56,17 +62,23 @@ export default function IconActionButton({
 }
 
 const styles = StyleSheet.create({
-  button: {
+  buttonBase: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  buttonBoxed: {
     width: 48,
     height: 48,
     borderRadius: 16,
-    alignItems: "center",
-    justifyContent: "center",
     ...getShadow("icon"),
+  },
+  buttonPlain: {
+    width: 40,
+    height: 40,
   },
   badge: {
     position: "absolute",
-    top: 4,
+    top: -2,
     width: 18,
     height: 18,
     borderRadius: 9,

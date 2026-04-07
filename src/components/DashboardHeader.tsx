@@ -62,15 +62,15 @@ export default function DashboardHeader({
       <IconActionButton
         icon="search-outline"
         onPress={onSearchPress}
-        backgroundColor={colors.muted}
         iconColor={colors.foreground}
+        boxed={false}
         testID="search-button"
       />
       <IconActionButton
         icon="notifications-outline"
         onPress={onNotificationsPress}
-        backgroundColor={colors.muted}
         iconColor={colors.foreground}
+        boxed={false}
         testID="notifications-button"
         badgeCount={notificationCount}
         badgeBackgroundColor={notificationBadgeColor ?? colors.accent}
