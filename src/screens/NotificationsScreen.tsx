@@ -1,51 +1,89 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
   Alert,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  useWindowDimensions,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import NotificationCard from "@/components/notifications/NotificationCard";
+import NotificationsFilterTabs from "@/components/notifications/NotificationsFilterTabs";
+import ScreenHeader from "@/components/ScreenHeader";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
-import ScreenHeader from "@/components/ScreenHeader";
 import type { Notification } from "@/types";
-
-const iconMap: Record<string, keyof typeof Ionicons.glyphMap> = {
-  Star: "star-outline",
-  CreditCard: "card-outline",
-  Gift: "gift-outline",
-  TrendingUp: "trending-up-outline",
-};
 
 export default function NotificationsScreen() {
   const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
+  const { width } = useWindowDimensions();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [filter, setFilter] = useState<"all" | "unread">("all");
+
   const rowDirection = isRTL ? "row-reverse" : "row";
   const textAlign = isRTL ? "right" : "left";
+  const isCompact = width < 380;
+  const horizontalPadding = isCompact ? 16 : 20;
 
   useEffect(() => {
     api.getNotifications().then(setNotifications);
   }, []);
 
-  const filtered =
-    filter === "unread" ? notifications.filter((n) => !n.read) : notifications;
-  const unreadCount = notifications.filter((n) => !n.read).length;
-  const markAllRead = () =>
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-  const markRead = (id: number) =>
+  const unreadCount = notifications.filter((notification) => !notification.read).length;
+  const filteredNotifications =
+    filter === "unread"
+      ? notifications.filter((notification) => !notification.read)
+      : notifications;
+
+  const latestTimeLabel = filteredNotifications[0]
+    ? isRTL
+      ? filteredNotifications[0].timeAr
+      : filteredNotifications[0].time
+    : null;
+
+  const summaryTitle = isRTL ? "مركز الإشعارات" : "Notification Center";
+  const summarySubtitle = isRTL
+    ? "تابع آخر التنبيهات والعروض والتحديثات المهمة في مكان منظم."
+    : "Keep track of important alerts, offers, and updates in one organized place.";
+
+  const markAllRead = () => {
+    setNotifications((prev) => prev.map((notification) => ({ ...notification, read: true })));
+  };
+
+  const markRead = (id: number) => {
     setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: true } : n)),
+      prev.map((notification) =>
+        notification.id === id ? { ...notification, read: true } : notification
+      )
     );
-  const deleteNotif = (id: number) => {
-    setNotifications((prev) => prev.filter((n) => n.id !== id));
+  };
+
+  const deleteNotification = (id: number) => {
+    setNotifications((prev) => prev.filter((notification) => notification.id !== id));
     Alert.alert(t("notificationDeleted"));
   };
+
+  const heroStats = useMemo(
+    () => [
+      {
+        key: "all",
+        label: t("allNotifications"),
+        value: notifications.length,
+        tone: colors.primary,
+      },
+      {
+        key: "unread",
+        label: t("unreadNotifications"),
+        value: unreadCount,
+        tone: colors.destructive,
+      },
+    ],
+    [colors.destructive, colors.primary, notifications.length, t, unreadCount]
+  );
 
   return (
     <View
@@ -62,229 +100,315 @@ export default function NotificationsScreen() {
           <TouchableOpacity
             testID="mark-all-read"
             onPress={markAllRead}
-            style={[styles.iconBtn, { backgroundColor: colors.muted }]}
+            style={[styles.headerAction, { backgroundColor: colors.muted }]}
           >
             <Ionicons
               name="checkmark-done-outline"
-              size={22}
+              size={20}
               color={colors.primary}
             />
           </TouchableOpacity>
         }
       />
-      <View
-        style={[
-          styles.tabs,
-          { backgroundColor: colors.muted, flexDirection: rowDirection },
-        ]}
+
+      <ScrollView
+        contentContainerStyle={{
+          paddingHorizontal: horizontalPadding,
+          paddingBottom: 100,
+          gap: 16,
+        }}
       >
-        {(["all", "unread"] as const).map((f) => (
-          <TouchableOpacity
-            key={f}
-            testID={`filter-${f}`}
-            onPress={() => setFilter(f)}
-            style={[
-              styles.tab,
-              { flexDirection: rowDirection },
-              filter === f && { backgroundColor: colors.card },
-            ]}
+        <View
+          style={[
+            styles.heroCard,
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+            },
+          ]}
+        >
+          <View
+            pointerEvents="none"
+            style={[styles.heroGlow, { backgroundColor: colors.primary + "10" }]}
+          />
+          <View
+            style={[styles.heroTopRow, { flexDirection: rowDirection }]}
           >
-            <Text
-              style={{
-                fontSize: 14,
-                fontWeight: "600",
-                color:
-                  filter === f ? colors.foreground : colors.mutedForeground,
-                textAlign,
-              }}
-            >
-              {f === "all" ? t("allNotifications") : t("unreadNotifications")}
-            </Text>
-            {f === "unread" && unreadCount > 0 && (
-              <View
+            <View style={styles.heroCopy}>
+              <Text
                 style={[
-                  styles.unreadBadge,
-                  { backgroundColor: colors.destructive },
+                  styles.heroTitle,
+                  {
+                    color: colors.foreground,
+                    textAlign,
+                    writingDirection: isRTL ? "rtl" : "ltr",
+                  },
                 ]}
               >
+                {summaryTitle}
+              </Text>
+              <Text
+                style={[
+                  styles.heroSubtitle,
+                  {
+                    color: colors.mutedForeground,
+                    textAlign,
+                    writingDirection: isRTL ? "rtl" : "ltr",
+                  },
+                ]}
+              >
+                {summarySubtitle}
+              </Text>
+            </View>
+            <View
+              style={[
+                styles.heroIconShell,
+                { backgroundColor: colors.primary + "14" },
+              ]}
+            >
+              <Ionicons
+                name="notifications-outline"
+                size={22}
+                color={colors.primary}
+              />
+            </View>
+          </View>
+
+          <View style={[styles.heroStatsRow, { flexDirection: rowDirection }]}>
+            {heroStats.map((item) => (
+              <View
+                key={item.key}
+                style={[
+                  styles.heroStatCard,
+                  {
+                    backgroundColor: colors.muted,
+                    borderColor: colors.border,
+                  },
+                ]}
+              >
+                <Text style={[styles.heroStatValue, { color: item.tone }]}>
+                  {item.value}
+                </Text>
                 <Text
-                  style={{ fontSize: 10, fontWeight: "700", color: "#fff", textAlign }}
+                  style={[
+                    styles.heroStatLabel,
+                    {
+                      color: colors.mutedForeground,
+                      textAlign,
+                      writingDirection: isRTL ? "rtl" : "ltr",
+                    },
+                  ]}
                 >
-                  {unreadCount}
+                  {item.label}
                 </Text>
               </View>
-            )}
-          </TouchableOpacity>
-        ))}
-      </View>
-      <ScrollView
-        contentContainerStyle={{ padding: 20, gap: 16, paddingBottom: 100 }}
-      >
-        {filtered.length === 0 ? (
-          <View style={{ alignItems: "center", paddingTop: 60 }}>
-            <Ionicons
-              name="notifications-off-outline"
-              size={64}
-              color={colors.mutedForeground + "40"}
-            />
-            <Text style={{ color: colors.mutedForeground, marginTop: 16, textAlign }}>
-              {t("noNotifications")}
-            </Text>
+            ))}
           </View>
-        ) : (
-          filtered.map((n) => (
-            <TouchableOpacity
-              key={n.id}
-              testID={`notification-item-${n.id}`}
-              onPress={() => markRead(n.id)}
+
+          {latestTimeLabel && (
+            <View
               style={[
-                styles.card,
+                styles.heroFooterChip,
                 {
-                  backgroundColor: colors.card,
-                  borderColor: colors.border,
+                  backgroundColor: colors.primary + "10",
+                  alignSelf: isRTL ? "flex-end" : "flex-start",
                   flexDirection: rowDirection,
                 },
               ]}
             >
-              <View style={{ position: "relative" }}>
-                <View
-                  style={[
-                    styles.nIcon,
-                    { backgroundColor: colors.primary + "15" },
-                  ]}
-                >
-                  <Ionicons
-                    name={iconMap[n.icon] || "star-outline"}
-                    size={24}
-                    color={colors.primaryForeground}
-                  />
-                </View>
-                {!n.read && (
-                  <View
-                    style={[
-                      styles.unreadDot,
-                      {
-                        backgroundColor: colors.info,
-                        left: isRTL ? undefined : -2,
-                        right: isRTL ? -2 : undefined,
-                      },
-                    ]}
-                  />
-                )}
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text
-                  style={{
-                    fontSize: 15,
-                    fontWeight: "700",
-                    color: colors.foreground,
-                    textAlign,
-                  }}
-                >
-                  {t(n.title)}
-                </Text>
-                <Text
-                  style={{
-                    fontSize: 13,
-                    color: colors.mutedForeground,
-                    marginTop: 4,
-                    textAlign,
-                  }}
-                >
-                  {isRTL ? n.bodyAr : n.body}
-                </Text>
-                <Text
-                  style={{
-                    fontSize: 11,
-                    color: colors.mutedForeground + "99",
-                    marginTop: 6,
-                    textAlign,
-                  }}
-                >
-                  {isRTL ? n.timeAr : n.time}
-                </Text>
-              </View>
-              <TouchableOpacity
-                testID={`delete-notification-${n.id}`}
-                onPress={() => deleteNotif(n.id)}
+              <Ionicons name="time-outline" size={14} color={colors.primary} />
+              <Text
                 style={[
-                  styles.deleteBtn,
-                  { backgroundColor: colors.destructive + "10" },
+                  styles.heroFooterText,
+                  {
+                    color: colors.primary,
+                    textAlign,
+                    writingDirection: isRTL ? "rtl" : "ltr",
+                  },
                 ]}
               >
-                <Ionicons
-                  name="trash-outline"
-                  size={18}
-                  color={colors.destructive}
-                />
-              </TouchableOpacity>
-            </TouchableOpacity>
+                {isRTL ? `آخر تحديث ${latestTimeLabel}` : `Latest update ${latestTimeLabel}`}
+              </Text>
+            </View>
+          )}
+        </View>
+
+        <NotificationsFilterTabs
+          activeFilter={filter}
+          unreadCount={unreadCount}
+          isRTL={isRTL}
+          colors={colors}
+          allLabel={t("allNotifications")}
+          unreadLabel={t("unreadNotifications")}
+          onChange={setFilter}
+        />
+
+        {filteredNotifications.length === 0 ? (
+          <View
+            style={[
+              styles.emptyState,
+              {
+                backgroundColor: colors.card,
+                borderColor: colors.border,
+              },
+            ]}
+          >
+            <View
+              style={[
+                styles.emptyIconShell,
+                { backgroundColor: colors.muted },
+              ]}
+            >
+              <Ionicons
+                name="notifications-off-outline"
+                size={36}
+                color={colors.mutedForeground}
+              />
+            </View>
+            <Text
+              style={[
+                styles.emptyTitle,
+                {
+                  color: colors.foreground,
+                  textAlign,
+                  writingDirection: isRTL ? "rtl" : "ltr",
+                },
+              ]}
+            >
+              {t("noNotifications")}
+            </Text>
+            <Text
+              style={[
+                styles.emptySubtitle,
+                {
+                  color: colors.mutedForeground,
+                  textAlign,
+                  writingDirection: isRTL ? "rtl" : "ltr",
+                },
+              ]}
+            >
+              {isRTL
+                ? "سنظهر لك هنا كل التحديثات المهمة بمجرد وصولها."
+                : "Important updates will appear here as soon as they arrive."}
+            </Text>
+          </View>
+        ) : (
+          filteredNotifications.map((notification) => (
+            <NotificationCard
+              key={notification.id}
+              notification={{ ...notification, title: t(notification.title) }}
+              colors={colors}
+              isRTL={isRTL}
+              onPress={() => markRead(notification.id)}
+              onDelete={() => deleteNotification(notification.id)}
+            />
           ))
         )}
       </ScrollView>
     </View>
   );
 }
+
 const styles = StyleSheet.create({
-  iconBtn: {
+  headerAction: {
     width: 40,
     height: 40,
     borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
   },
-  tabs: {
-    flexDirection: "row",
-    marginHorizontal: 20,
-    borderRadius: 16,
-    padding: 6,
-    marginTop: 8,
-    marginBottom: 8,
+  heroCard: {
+    marginTop: 6,
+    borderRadius: 26,
+    padding: 18,
+    borderWidth: 1,
+    overflow: "hidden",
+    gap: 16,
   },
-  tab: {
+  heroGlow: {
+    position: "absolute",
+    top: -28,
+    right: -12,
+    width: 140,
+    height: 140,
+    borderRadius: 999,
+  },
+  heroTopRow: {
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    gap: 14,
+  },
+  heroCopy: {
     flex: 1,
-    paddingVertical: 10,
-    borderRadius: 12,
+    gap: 6,
+  },
+  heroTitle: {
+    fontSize: 20,
+    fontWeight: "800",
+  },
+  heroSubtitle: {
+    fontSize: 13,
+    lineHeight: 20,
+  },
+  heroIconShell: {
+    width: 48,
+    height: 48,
+    borderRadius: 16,
     alignItems: "center",
-    flexDirection: "row",
+    justifyContent: "center",
+  },
+  heroStatsRow: {
+    gap: 10,
+  },
+  heroStatCard: {
+    flex: 1,
+    minHeight: 82,
+    borderRadius: 18,
+    borderWidth: 1,
+    padding: 14,
     justifyContent: "center",
     gap: 6,
   },
-  unreadBadge: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    alignItems: "center",
-    justifyContent: "center",
+  heroStatValue: {
+    fontSize: 24,
+    fontWeight: "800",
   },
-  card: {
-    flexDirection: "row",
-    alignItems: "flex-start",
+  heroStatLabel: {
+    fontSize: 12,
+    fontWeight: "600",
+  },
+  heroFooterChip: {
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 999,
+  },
+  heroFooterText: {
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  emptyState: {
+    alignItems: "center",
+    paddingHorizontal: 24,
+    paddingVertical: 36,
     borderRadius: 24,
-    padding: 20,
-    gap: 16,
     borderWidth: 1,
+    gap: 12,
   },
-  nIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: 16,
+  emptyIconShell: {
+    width: 72,
+    height: 72,
+    borderRadius: 24,
     alignItems: "center",
     justifyContent: "center",
   },
-  unreadDot: {
-    position: "absolute",
-    top: -2,
-    left: -2,
-    width: 12,
-    height: 12,
-    borderRadius: 6,
+  emptyTitle: {
+    fontSize: 18,
+    fontWeight: "700",
   },
-  deleteBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 16,
-    alignItems: "center",
-    justifyContent: "center",
+  emptySubtitle: {
+    fontSize: 13,
+    lineHeight: 20,
   },
 });
