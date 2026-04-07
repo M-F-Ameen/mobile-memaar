@@ -208,9 +208,6 @@ export default function DashboardScreen() {
       accentColor: navHomeGold,
       accentSoft: isDark ? "rgba(196,165,90,0.28)" : "rgba(196,165,90,0.24)",
       metaTextColor: isDark ? "#f5e7be" : "#5a4320",
-      actionBg: isDark ? "rgba(196,165,90,0.14)" : "rgba(196,165,90,0.12)",
-      actionBorder: isDark ? "rgba(196,165,90,0.30)" : "rgba(196,165,90,0.22)",
-      actionIconColor: navHomeGold,
       highlight: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.85)",
       shade: isDark ? "rgba(0,0,0,0.30)" : "rgba(24,39,65,0.08)",
       glow: isDark ? "rgba(196,165,90,0.12)" : "rgba(196,165,90,0.10)",
@@ -234,9 +231,6 @@ export default function DashboardScreen() {
       accentColor: navHomeGold,
       accentSoft: isDark ? "rgba(196,165,90,0.32)" : "rgba(196,165,90,0.26)",
       metaTextColor: isDark ? "#f7e8bf" : "#4f3a16",
-      actionBg: isDark ? "rgba(196,165,90,0.16)" : "rgba(196,165,90,0.14)",
-      actionBorder: isDark ? "rgba(196,165,90,0.36)" : "rgba(196,165,90,0.24)",
-      actionIconColor: navHomeGold,
       highlight: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.88)",
       shade: isDark ? "rgba(0,0,0,0.34)" : "rgba(106,76,24,0.12)",
       glow: isDark ? "rgba(196,165,90,0.14)" : "rgba(196,165,90,0.12)",
@@ -555,6 +549,51 @@ export default function DashboardScreen() {
                 ]}
               >
                 <View style={[styles.statIconGroup, { flexDirection: rowDirection }]}>
+                  <View style={styles.statNumberTopWrap}>
+                    <Text
+                      style={[
+                        styles.statNumberTopShadow,
+                        {
+                          textAlign,
+                          writingDirection: isRTL ? "rtl" : "ltr",
+                        },
+                      ]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.9}
+                    >
+                      {card.value}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.statNumberTopHighlight,
+                        {
+                          textAlign,
+                          writingDirection: isRTL ? "rtl" : "ltr",
+                        },
+                      ]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.9}
+                    >
+                      {card.value}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.statNumberTop,
+                        {
+                          color: card.valueColor,
+                          textAlign,
+                          writingDirection: isRTL ? "rtl" : "ltr",
+                        },
+                      ]}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.9}
+                    >
+                      {card.value}
+                    </Text>
+                  </View>
                   <View
                     style={[
                       styles.statIcon,
@@ -587,37 +626,6 @@ export default function DashboardScreen() {
                       color={card.iconColor}
                     />
                   </View>
-                  <View
-                    style={[
-                      styles.statActionButton,
-                      {
-                        width: isSmallScreen ? 34 : 36,
-                        height: isSmallScreen ? 34 : 36,
-                        backgroundColor: card.actionBg,
-                        borderColor: card.actionBorder,
-                      },
-                    ]}
-                  >
-                    <View
-                      pointerEvents="none"
-                      style={[
-                        styles.statSurfaceGloss,
-                        { backgroundColor: card.iconGloss },
-                      ]}
-                    />
-                    <View
-                      pointerEvents="none"
-                      style={[
-                        styles.statSurfaceShade,
-                        { backgroundColor: card.iconShade },
-                      ]}
-                    />
-                    <Ionicons
-                      name={isRTL ? "arrow-back" : "arrow-forward"}
-                      size={16}
-                      color={card.actionIconColor}
-                    />
-                  </View>
                 </View>
               </View>
               <View
@@ -629,21 +637,6 @@ export default function DashboardScreen() {
                   },
                 ]}
               >
-                <Text
-                  style={{
-                    fontSize: statsNumberFontSize,
-                    fontWeight: "800",
-                    color: card.valueColor,
-                    textAlign,
-                    writingDirection: isRTL ? "rtl" : "ltr",
-                    ...platformTextTight,
-                  }}
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                  minimumFontScale={0.9}
-                >
-                  {card.value}
-                </Text>
               </View>
               <View
                 style={[
@@ -1200,23 +1193,53 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   statCardHeader: {
-    justifyContent: "flex-end",
+    justifyContent: "space-between",
     alignItems: "center",
   },
   statCardBottom: {
     justifyContent: "flex-start",
     alignItems: "center",
+    minHeight: 0,
   },
   statIconGroup: {
     alignItems: "center",
     gap: 12,
   },
-  statActionButton: {
-    borderRadius: 999,
-    alignItems: "center",
+  statNumberTopWrap: {
+    minWidth: 52,
+    minHeight: 46,
     justifyContent: "center",
-    borderWidth: 1,
-    overflow: "hidden",
+    position: "relative",
+  },
+  statNumberTop: {
+    fontSize: 42,
+    fontWeight: "800",
+    minWidth: 28,
+    letterSpacing: 0.3,
+    textShadowColor: "rgba(0,0,0,0.18)",
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
+    ...platformTextTight,
+  },
+  statNumberTopShadow: {
+    position: "absolute",
+    fontSize: 42,
+    fontWeight: "800",
+    minWidth: 28,
+    letterSpacing: 0.3,
+    color: "rgba(44, 30, 10, 0.42)",
+    transform: [{ translateX: 0.8 }, { translateY: 2 }],
+    ...platformTextTight,
+  },
+  statNumberTopHighlight: {
+    position: "absolute",
+    fontSize: 42,
+    fontWeight: "800",
+    minWidth: 28,
+    letterSpacing: 0.3,
+    color: "rgba(255,255,255,0.42)",
+    transform: [{ translateX: -0.5 }, { translateY: -1 }],
+    ...platformTextTight,
   },
   statIcon: {
     borderWidth: 1,
