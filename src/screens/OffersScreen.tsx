@@ -1,18 +1,194 @@
 import React, { useEffect, useRef } from "react";
 import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
   Animated,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
+import IconActionButton from "@/components/IconActionButton";
+import ScreenHeader from "@/components/ScreenHeader";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
-import ScreenHeader from "@/components/ScreenHeader";
-import IconActionButton from "@/components/IconActionButton";
+
+type OfferDefinition = {
+  id: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  title: string;
+  description: string;
+  badge: string;
+  backgroundColor: string;
+  textColor: string;
+  discount: string;
+  endLabel: string;
+};
+
+type OfferCardProps = {
+  offer: OfferDefinition;
+  isRTL: boolean;
+  clockSpin: Animated.AnimatedInterpolation<string | number>;
+  onPress: () => void;
+};
+
+const NOTIFICATION_BADGE_COUNT = 3;
+const CLOCK_ROTATION_DURATION_MS = 2200;
+
+function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
+  const rowDirection = isRTL ? "row-reverse" : "row";
+  const textAlign = isRTL ? "right" : "left";
+
+  return (
+    <TouchableOpacity
+      onPress={onPress}
+      style={[
+        styles.card,
+        {
+          backgroundColor: offer.backgroundColor,
+          direction: isRTL ? "rtl" : "ltr",
+        },
+      ]}
+    >
+      <View
+        pointerEvents="none"
+        style={[
+          styles.cardHighlight,
+          { backgroundColor: offer.textColor + "16" },
+        ]}
+      />
+      <View
+        pointerEvents="none"
+        style={[styles.cardSheen, { backgroundColor: offer.textColor + "10" }]}
+      />
+      <View
+        pointerEvents="none"
+        style={[styles.cardEdgeShadow, { backgroundColor: "rgba(0,0,0,0.12)" }]}
+      />
+
+      <View
+        style={[
+          styles.cardHeaderRow,
+          { direction: isRTL ? "rtl" : "ltr" },
+        ]}
+      >
+        <View style={[styles.cardHeaderStart, { flexDirection: rowDirection }]}>
+          <View
+            style={[
+              styles.icon,
+              { backgroundColor: offer.textColor + "18" },
+            ]}
+          >
+            <Ionicons name={offer.icon} size={24} color={offer.textColor} />
+          </View>
+          <View
+            style={[
+              styles.discountBadge,
+              { backgroundColor: offer.textColor + "25" },
+            ]}
+          >
+            <Text style={[styles.discountText, { color: offer.textColor }]}>
+              {offer.discount}
+            </Text>
+          </View>
+        </View>
+
+        <View
+          style={[
+            styles.badge,
+            {
+              backgroundColor: offer.textColor + "18",
+              marginLeft: "auto",
+            },
+          ]}
+        >
+          <Text style={[styles.badgeText, { color: offer.textColor }]}>
+            {offer.badge}
+          </Text>
+        </View>
+      </View>
+
+      <Text
+        style={[
+          styles.offerTitle,
+          {
+            color: offer.textColor,
+            textAlign,
+            writingDirection: isRTL ? "rtl" : "ltr",
+          },
+        ]}
+      >
+        {offer.title}
+      </Text>
+
+      <Text
+        style={[
+          styles.offerDescription,
+          {
+            color: offer.textColor + "d6",
+            textAlign,
+            writingDirection: isRTL ? "rtl" : "ltr",
+          },
+        ]}
+      >
+        {offer.description}
+      </Text>
+
+      <View
+        style={[
+          styles.cardFooterRow,
+          {
+            flexDirection: rowDirection,
+            direction: isRTL ? "rtl" : "ltr",
+          },
+        ]}
+      >
+        <View style={[styles.offerMetaRow, { flexDirection: rowDirection }]}>
+          <Animated.View style={{ transform: [{ rotate: clockSpin }] }}>
+            <Ionicons
+              name="time-outline"
+              size={22}
+              color={offer.textColor + "99"}
+            />
+          </Animated.View>
+          <Text
+            style={[
+              styles.offerMetaText,
+              {
+                color: offer.textColor + "b8",
+                textAlign,
+                writingDirection: isRTL ? "rtl" : "ltr",
+              },
+            ]}
+          >
+            {offer.endLabel}
+          </Text>
+        </View>
+
+        <View style={[styles.offerMetaRow, { flexDirection: rowDirection, gap: 4 }]}>
+          <Text
+            style={[
+              styles.offerLinkText,
+              {
+                color: offer.textColor,
+                textAlign,
+                writingDirection: isRTL ? "rtl" : "ltr",
+              },
+            ]}
+          >
+            {isRTL ? "التفاصيل" : "Details"}
+          </Text>
+          <Ionicons
+            name={isRTL ? "arrow-back" : "arrow-forward"}
+            size={14}
+            color={offer.textColor}
+          />
+        </View>
+      </View>
+    </TouchableOpacity>
+  );
+}
 
 export default function OffersScreen() {
   const { t, isRTL } = useLanguage();
@@ -20,15 +196,11 @@ export default function OffersScreen() {
   const nav = useNavigation<any>();
   const clockRotation = useRef(new Animated.Value(0)).current;
 
-  // RTL/LTR layout helpers
-  const textAlign = isRTL ? "right" : "left";
-  const rowDirection = isRTL ? "row-reverse" : "row";
-
   useEffect(() => {
     const rotationLoop = Animated.loop(
       Animated.timing(clockRotation, {
         toValue: 1,
-        duration: 2200,
+        duration: CLOCK_ROTATION_DURATION_MS,
         useNativeDriver: true,
       })
     );
@@ -46,39 +218,39 @@ export default function OffersScreen() {
     outputRange: ["0deg", "360deg"],
   });
 
-  const offers = [
+  const offers: OfferDefinition[] = [
     {
       id: "1",
-      icon: "flash-outline" as const,
+      icon: "flash-outline",
       title: t("earlyPaymentBonus"),
-      desc: t("earlyPaymentDesc"),
+      description: t("earlyPaymentDesc"),
       badge: t("payment"),
-      bg: colors.primary,
+      backgroundColor: colors.primary,
       textColor: colors.primaryForeground,
       discount: "2x",
-      end: "Feb 28",
+      endLabel: t("endsFeb28"),
     },
     {
       id: "2",
-      icon: "people-outline" as const,
+      icon: "people-outline",
       title: t("referralDoublePoints"),
-      desc: t("referralDoubleDesc"),
+      description: t("referralDoubleDesc"),
       badge: t("referral"),
-      bg: "#d97706",
+      backgroundColor: "#d97706",
       textColor: "#fff",
       discount: "2x",
-      end: "Feb 28",
+      endLabel: t("endsFeb28"),
     },
     {
       id: "3",
-      icon: "star-outline" as const,
+      icon: "star-outline",
       title: t("ramadanSpecial"),
-      desc: t("ramadanDesc"),
+      description: t("ramadanDesc"),
       badge: t("campaign"),
-      bg: "#059669",
+      backgroundColor: "#059669",
       textColor: "#fff",
       discount: "15%",
-      end: "Mar 31",
+      endLabel: t("endsMar31"),
     },
   ];
 
@@ -101,13 +273,14 @@ export default function OffersScreen() {
             iconColor={colors.foreground}
             boxed={false}
             testID="offers-notifications-button"
-            badgeCount={3}
+            badgeCount={NOTIFICATION_BADGE_COUNT}
             badgeBackgroundColor="#d71920"
             badgeTextColor="#fff"
             badgeAlign={isRTL ? "left" : "right"}
           />
         }
       />
+
       <ScrollView
         contentContainerStyle={{
           padding: 20,
@@ -117,191 +290,13 @@ export default function OffersScreen() {
         }}
       >
         {offers.map((offer) => (
-          <TouchableOpacity
+          <OfferCard
             key={offer.id}
+            offer={offer}
+            isRTL={isRTL}
+            clockSpin={clockSpin}
             onPress={() => nav.navigate("OfferDetail", { id: offer.id })}
-            style={[
-              styles.card,
-              {
-                backgroundColor: offer.bg,
-                direction: isRTL ? "rtl" : "ltr",
-              },
-            ]}
-          >
-            <View
-              pointerEvents="none"
-              style={[
-                styles.cardHighlight,
-                { backgroundColor: offer.textColor + "16" },
-              ]}
-            />
-            <View
-              pointerEvents="none"
-              style={[
-                styles.cardSheen,
-                { backgroundColor: offer.textColor + "10" },
-              ]}
-            />
-            <View
-              pointerEvents="none"
-              style={[
-                styles.cardEdgeShadow,
-                { backgroundColor: "rgba(0,0,0,0.12)" },
-              ]}
-            />
-            <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 10,
-                marginBottom: 12,
-                direction: isRTL ? "rtl" : "ltr",
-              }}
-            >
-              <View
-                style={{
-                  flexDirection: rowDirection,
-                  alignItems: "center",
-                  gap: 10,
-                }}
-              >
-                <View
-                  style={[
-                    styles.icon,
-                    { backgroundColor: offer.textColor + "18" },
-                  ]}
-                >
-                  <Ionicons name={offer.icon} size={24} color={offer.textColor} />
-                </View>
-                <View
-                  style={[
-                    styles.discountBadge,
-                    { backgroundColor: offer.textColor + "25" },
-                  ]}
-                >
-                  <Text
-                    style={{
-                      fontSize: 16,
-                      fontWeight: "700",
-                      color: offer.textColor,
-                      textAlign: "center",
-                    }}
-                  >
-                    {offer.discount}
-                  </Text>
-                </View>
-              </View>
-              <View
-                style={[
-                  styles.badge,
-                  {
-                    backgroundColor: offer.textColor + "18",
-                    marginLeft: "auto",
-                  },
-                ]}
-              >
-                <Text
-                  style={{
-                    fontSize: 11,
-                    fontWeight: "600",
-                    color: offer.textColor,
-                    textAlign: "center",
-                  }}
-                >
-                  {offer.badge}
-                </Text>
-              </View>
-            </View>
-            <Text
-              style={{
-                fontSize: 20,
-                fontWeight: "700",
-                color: offer.textColor,
-                textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
-              }}
-            >
-              {offer.title}
-            </Text>
-            <Text
-              style={{
-                fontSize: 13,
-                color: offer.textColor + "aa",
-                marginTop: 8,
-                lineHeight: 20,
-                textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
-              }}
-            >
-              {offer.desc}
-            </Text>
-            <View
-              style={{
-                flexDirection: rowDirection,
-                justifyContent: "space-between",
-                alignItems: "center",
-                marginTop: 16,
-                direction: isRTL ? "rtl" : "ltr",
-              }}
-            >
-              <View
-                style={{
-                  flexDirection: rowDirection,
-                  alignItems: "center",
-                  gap: 6,
-                  direction: isRTL ? "rtl" : "ltr",
-                }}
-              >
-                <Animated.View
-                  style={{
-                    transform: [{ rotate: clockSpin }],
-                  }}
-                >
-                  <Ionicons
-                    name="time-outline"
-                    size={22}
-                    color={offer.textColor + "99"}
-                  />
-                </Animated.View>
-                <Text
-                  style={{
-                    fontSize: 12,
-                    color: offer.textColor + "99",
-                    textAlign,
-                    writingDirection: isRTL ? "rtl" : "ltr",
-                  }}
-                >
-                  {isRTL ? `ينتهي ${offer.end}` : `Ends ${offer.end}`}
-                </Text>
-              </View>
-              <View
-                style={{
-                  flexDirection: rowDirection,
-                  alignItems: "center",
-                  gap: 4,
-                  direction: isRTL ? "rtl" : "ltr",
-                }}
-              >
-                <Text
-                  style={{
-                    fontSize: 13,
-                    fontWeight: "600",
-                    color: offer.textColor,
-                    textAlign,
-                    writingDirection: isRTL ? "rtl" : "ltr",
-                  }}
-                >
-                  {isRTL ? "التفاصيل" : "Details"}
-                </Text>
-                <Ionicons
-                  name={isRTL ? "arrow-back" : "arrow-forward"}
-                  size={14}
-                  color={offer.textColor}
-                />
-              </View>
-            </View>
-          </TouchableOpacity>
+          />
         ))}
       </ScrollView>
     </View>
@@ -348,6 +343,22 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 28,
     borderBottomRightRadius: 28,
   },
+  cardHeaderRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 10,
+    marginBottom: 12,
+  },
+  cardHeaderStart: {
+    alignItems: "center",
+    gap: 10,
+  },
+  cardFooterRow: {
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 16,
+  },
   icon: {
     width: 48,
     height: 48,
@@ -355,10 +366,45 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  badge: { paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20 },
+  badge: {
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 20,
+  },
+  badgeText: {
+    fontSize: 11,
+    fontWeight: "700",
+    letterSpacing: 0.4,
+    textAlign: "center",
+  },
   discountBadge: {
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
+  },
+  discountText: {
+    fontSize: 16,
+    fontWeight: "700",
+    textAlign: "center",
+  },
+  offerTitle: {
+    fontSize: 20,
+    fontWeight: "700",
+  },
+  offerDescription: {
+    marginTop: 8,
+    fontSize: 13,
+    lineHeight: 20,
+  },
+  offerMetaRow: {
+    alignItems: "center",
+    gap: 6,
+  },
+  offerMetaText: {
+    fontSize: 12,
+  },
+  offerLinkText: {
+    fontSize: 13,
+    fontWeight: "600",
   },
 });
