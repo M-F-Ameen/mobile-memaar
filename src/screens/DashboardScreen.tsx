@@ -17,6 +17,7 @@ import { api } from "@/services/api";
 import { useCountUp } from "@/hooks/useCountUp";
 import { SkeletonList } from "@/components/SkeletonCard";
 import DashboardHeader from "@/components/DashboardHeader";
+import { getShadow, platformTextTight } from "@/utils/platformStyles";
 import {
   COUNT_UP_DURATION_MS,
   POINTS_TO_EGP_RATIO,
@@ -176,6 +177,8 @@ export default function DashboardScreen() {
       borderColor: colors.border,
       iconBackground: colors.primary + "14",
       iconColor: colors.primary,
+      valueColor: colors.foreground,
+      labelColor: colors.mutedForeground,
     },
     {
       key: "contracts",
@@ -184,10 +187,12 @@ export default function DashboardScreen() {
       value: contractsCount,
       label: t("contracts"),
       onPress: () => nav.navigate("Contracts"),
-      backgroundColor: colors.accent + "08",
-      borderColor: colors.accent + "20",
-      iconBackground: colors.accent + "16",
-      iconColor: colors.accent,
+      backgroundColor: isDark ? "#2b2418" : "#fff8ec",
+      borderColor: isDark ? "#4e3f22" : "#efd8aa",
+      iconBackground: isDark ? "#3a301d" : "#f8e6c2",
+      iconColor: isDark ? "#efc66f" : "#8a6212",
+      valueColor: colors.foreground,
+      labelColor: colors.mutedForeground,
     },
   ];
 
@@ -309,6 +314,7 @@ export default function DashboardScreen() {
             color: colors.primaryForeground,
             marginTop: 8,
             textAlign,
+            ...platformTextTight,
           }}
           numberOfLines={1}
           adjustsFontSizeToFit
@@ -424,15 +430,17 @@ export default function DashboardScreen() {
               style={{
                 width: "100%",
                 alignItems: alignStart,
+                minWidth: 0,
               }}
             >
               <Text
                 style={{
                   fontSize: statsNumberFontSize,
                   fontWeight: "800",
-                  color: colors.foreground,
+                  color: card.valueColor,
                   textAlign,
                   writingDirection: isRTL ? "rtl" : "ltr",
+                  ...platformTextTight,
                 }}
                 numberOfLines={1}
                 adjustsFontSizeToFit
@@ -443,10 +451,11 @@ export default function DashboardScreen() {
               <Text
                 style={{
                   fontSize: isSmallScreen ? 12 : 13,
-                  color: colors.mutedForeground,
+                  color: card.labelColor,
                   marginTop: 4,
                   textAlign,
                   writingDirection: isRTL ? "rtl" : "ltr",
+                  ...platformTextTight,
                 }}
                 numberOfLines={1}
                 ellipsizeMode="tail"
@@ -568,6 +577,7 @@ export default function DashboardScreen() {
                     lineHeight: isSmallScreen ? 13 : 14,
                     minHeight: isSmallScreen ? 24 : 28,
                     opacity: 0.9,
+                    ...platformTextTight,
                   }}
                   numberOfLines={2}
                 >
@@ -909,15 +919,13 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     justifyContent: "space-between",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 2,
+    overflow: "hidden",
+    ...getShadow("card"),
   },
   statCardTop: {
     justifyContent: "space-between",
     alignItems: "center",
+    marginBottom: 10,
   },
   statIcon: {
     alignItems: "center",
@@ -931,11 +939,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     position: "relative",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.18,
-    shadowRadius: 10,
-    elevation: 4,
+    ...getShadow("icon"),
   },
   quickIconHighlight: {
     position: "absolute",

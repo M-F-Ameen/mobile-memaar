@@ -1,6 +1,7 @@
 import React from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { getShadow, platformTextTight } from "@/utils/platformStyles";
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -61,6 +62,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
+    ...getShadow("icon"),
   },
   badge: {
     position: "absolute",
@@ -74,5 +76,6 @@ const styles = StyleSheet.create({
   badgeText: {
     fontSize: 9,
     fontWeight: "700",
+    ...platformTextTight,
   },
 });

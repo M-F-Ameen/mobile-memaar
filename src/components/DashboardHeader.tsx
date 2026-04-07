@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import type { ThemeColors } from "@/constants/theme";
 import IconActionButton from "@/components/IconActionButton";
 import UserAvatar from "@/components/UserAvatar";
+import { platformTextTight } from "@/utils/platformStyles";
 
 interface DashboardHeaderProps {
   isRTL: boolean;
@@ -109,6 +110,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "700",
     flexShrink: 1,
+    ...platformTextTight,
   },
   actionsBlock: {
     flexDirection: "row",
