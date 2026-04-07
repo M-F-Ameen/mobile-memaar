@@ -166,6 +166,7 @@ export default function DashboardScreen() {
       shellBorder: isDark ? "#30394a" : "#dfe6ef",
     },
   };
+  const navHomeGold = "rgb(196, 165, 90)";
   const statCards = [
     {
       key: "units",
@@ -173,13 +174,24 @@ export default function DashboardScreen() {
       icon: "business-outline" as const,
       value: unitsCount,
       label: t("units"),
+      eyebrow: t("myUnits"),
+      meta: t("active"),
       onPress: () => nav.navigate("MainTabs", { screen: "Units" }),
-      backgroundColor: colors.card,
-      borderColor: colors.border,
-      iconBackground: colors.primary + "14",
-      iconColor: colors.primary,
+      backgroundColor: isDark ? "#232a36" : "#ffffff",
+      borderColor: isDark ? "#313b4a" : "#dde3ec",
+      iconBackground: isDark ? "rgba(196,165,90,0.16)" : "rgba(196,165,90,0.14)",
+      iconBorderColor: isDark ? "rgba(196,165,90,0.36)" : "rgba(196,165,90,0.26)",
+      iconColor: navHomeGold,
       valueColor: colors.foreground,
-      labelColor: colors.mutedForeground,
+      labelColor: isDark ? "#b8c0cf" : "#6a7280",
+      eyebrowColor: isDark ? "#9fa8b8" : "#7a8494",
+      accentColor: navHomeGold,
+      accentSoft: isDark ? "rgba(196,165,90,0.20)" : "rgba(196,165,90,0.16)",
+      actionBg: isDark ? "rgba(196,165,90,0.14)" : "rgba(196,165,90,0.12)",
+      actionBorder: isDark ? "rgba(196,165,90,0.30)" : "rgba(196,165,90,0.22)",
+      actionIconColor: navHomeGold,
+      highlight: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.85)",
+      shade: isDark ? "rgba(0,0,0,0.30)" : "rgba(24,39,65,0.08)",
     },
     {
       key: "contracts",
@@ -187,13 +199,24 @@ export default function DashboardScreen() {
       icon: "document-text-outline" as const,
       value: contractsCount,
       label: t("contracts"),
+      eyebrow: t("myContracts"),
+      meta: t("details"),
       onPress: () => nav.navigate("Contracts"),
       backgroundColor: isDark ? "#2b2418" : "#fff8ec",
       borderColor: isDark ? "#4e3f22" : "#efd8aa",
-      iconBackground: isDark ? "#3a301d" : "#f8e6c2",
-      iconColor: isDark ? "#efc66f" : "#8a6212",
+      iconBackground: isDark ? "rgba(196,165,90,0.22)" : "rgba(196,165,90,0.18)",
+      iconBorderColor: isDark ? "rgba(196,165,90,0.40)" : "rgba(196,165,90,0.30)",
+      iconColor: navHomeGold,
       valueColor: colors.foreground,
-      labelColor: colors.mutedForeground,
+      labelColor: isDark ? "#c8bd9e" : "#8f7a49",
+      eyebrowColor: isDark ? "#b6a988" : "#9f8752",
+      accentColor: navHomeGold,
+      accentSoft: isDark ? "rgba(196,165,90,0.26)" : "rgba(196,165,90,0.20)",
+      actionBg: isDark ? "rgba(196,165,90,0.16)" : "rgba(196,165,90,0.14)",
+      actionBorder: isDark ? "rgba(196,165,90,0.36)" : "rgba(196,165,90,0.24)",
+      actionIconColor: navHomeGold,
+      highlight: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.88)",
+      shade: isDark ? "rgba(0,0,0,0.34)" : "rgba(106,76,24,0.12)",
     },
   ];
 
@@ -205,22 +228,28 @@ export default function DashboardScreen() {
   const isSmallScreen = screenWidth < 360;
   const isCompactScreen = screenWidth < 340;
   const isLargeScreen = screenWidth >= 430;
-  const homepageGold = isDark ? HOME_GOLD.highlight : HOME_GOLD.base;
+  const homepageGold = navHomeGold;
   const homepageGoldStrong = isDark ? HOME_GOLD.base : HOME_GOLD.deep;
   const homepageGoldSoft = isDark
     ? "rgba(244,209,136,0.22)"
     : "rgba(207,145,71,0.16)";
   const homepageGoldText = HOME_GOLD.shadow;
-  const loyaltyGold = isDark ? HOME_GOLD.glow : HOME_GOLD.highlight;
+  const loyaltyGold = navHomeGold;
   const loyaltyGoldMuted = isDark
-    ? "rgba(240,216,169,0.78)"
-    : "rgba(244,209,136,0.80)";
+    ? "rgba(244,209,136,0.84)"
+    : "rgba(207,145,71,0.84)";
   const loyaltyGoldSoft = isDark
-    ? "rgba(240,216,169,0.18)"
-    : "rgba(244,209,136,0.18)";
+    ? "rgba(244,209,136,0.18)"
+    : "rgba(207,145,71,0.18)";
   const loyaltyGoldBadge = isDark
-    ? "rgba(240,216,169,0.24)"
-    : "rgba(244,209,136,0.25)";
+    ? "rgba(244,209,136,0.24)"
+    : "rgba(207,145,71,0.24)";
+  const pointsGoldShadow = isDark
+    ? "rgba(98,16,0,0.56)"
+    : "rgba(98,16,0,0.42)";
+  const pointsGoldShine = isDark
+    ? "rgba(244,209,136,0.34)"
+    : "rgba(207,145,71,0.30)";
   const horizontalPadding = isSmallScreen ? 14 : isLargeScreen ? 24 : 20;
   const sectionMarginTop = isSmallScreen ? 20 : 24;
   const cardRadius = isSmallScreen ? 20 : 24;
@@ -340,9 +369,7 @@ export default function DashboardScreen() {
               top: 0,
               fontSize: pointsFontSize,
               fontWeight: "800",
-              color: isDark
-                ? "rgba(0,0,0,0.48)"
-                : "rgba(13,24,44,0.38)",
+              color: pointsGoldShadow,
               textAlign,
               letterSpacing: 0.4,
               transform: [{ translateY: 2 }],
@@ -362,9 +389,7 @@ export default function DashboardScreen() {
               top: 0,
               fontSize: pointsFontSize,
               fontWeight: "800",
-              color: isDark
-                ? "rgba(255,255,255,0.28)"
-                : "rgba(255,255,255,0.58)",
+              color: pointsGoldShine,
               textAlign,
               letterSpacing: 0.4,
               transform: [{ translateY: -1 }],
@@ -480,66 +505,139 @@ export default function DashboardScreen() {
               },
             ]}
           >
-            <View style={[styles.statCardTop, { flexDirection: rowDirection }]}>
+            <View
+              pointerEvents="none"
+              style={[styles.statCardHighlight, { backgroundColor: card.highlight }]}
+            />
+            <View
+              pointerEvents="none"
+              style={[styles.statCardShade, { backgroundColor: card.shade }]}
+            />
+            <View style={styles.statCardContent}>
               <View
                 style={[
-                  styles.statIcon,
+                  styles.statCardHeader,
+                  { flexDirection: rowDirection, marginBottom: isSmallScreen ? 8 : 10 },
+                ]}
+              >
+                <View style={[styles.statHeadingBlock, { alignItems: alignStart }]}>
+                  <Text
+                    style={[
+                      styles.statEyebrow,
+                      {
+                        color: card.eyebrowColor,
+                        textAlign,
+                        writingDirection: isRTL ? "rtl" : "ltr",
+                      },
+                    ]}
+                    numberOfLines={1}
+                  >
+                    {card.meta}
+                  </Text>
+                  <Text
+                    style={[
+                      styles.statLabelModern,
+                      {
+                        color: card.labelColor,
+                        textAlign,
+                        writingDirection: isRTL ? "rtl" : "ltr",
+                      },
+                    ]}
+                    numberOfLines={1}
+                  >
+                    {card.label}
+                  </Text>
+                </View>
+                <View style={[styles.statIconGroup, { flexDirection: rowDirection }]}>
+                  <View
+                    style={[
+                      styles.statIcon,
+                      {
+                        backgroundColor: card.iconBackground,
+                        borderColor: card.iconBorderColor,
+                        width: statIconSize,
+                        height: statIconSize,
+                        borderRadius: isSmallScreen ? 14 : 16,
+                      },
+                    ]}
+                  >
+                    <Ionicons
+                      name={card.icon}
+                      size={isSmallScreen ? 21 : 23}
+                      color={card.iconColor}
+                    />
+                  </View>
+                  <View
+                    style={[
+                      styles.statActionButton,
+                      {
+                        width: isSmallScreen ? 34 : 36,
+                        height: isSmallScreen ? 34 : 36,
+                        backgroundColor: card.actionBg,
+                        borderColor: card.actionBorder,
+                      },
+                    ]}
+                  >
+                    <Ionicons
+                      name={isRTL ? "arrow-back" : "arrow-forward"}
+                      size={16}
+                      color={card.actionIconColor}
+                    />
+                  </View>
+                </View>
+              </View>
+              <View
+                style={[
+                  styles.statCardBottom,
                   {
-                    backgroundColor: card.iconBackground,
-                    width: statIconSize,
-                    height: statIconSize,
-                    borderRadius: isSmallScreen ? 14 : 16,
+                    flexDirection: rowDirection,
+                    marginTop: 2,
                   },
                 ]}
               >
-                <Ionicons
-                  name={card.icon}
-                  size={isSmallScreen ? 21 : 23}
-                  color={card.iconColor}
-                />
+                <Text
+                  style={{
+                    fontSize: statsNumberFontSize,
+                    fontWeight: "800",
+                    color: card.valueColor,
+                    textAlign,
+                    writingDirection: isRTL ? "rtl" : "ltr",
+                    ...platformTextTight,
+                  }}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.9}
+                >
+                  {card.value}
+                </Text>
               </View>
-              <Ionicons
-                name={isRTL ? "arrow-back" : "arrow-forward"}
-                size={16}
-                color={colors.mutedForeground}
-              />
-            </View>
-            <View
-              style={{
-                width: "100%",
-                alignItems: alignStart,
-                minWidth: 0,
-              }}
-            >
-              <Text
-                style={{
-                  fontSize: statsNumberFontSize,
-                  fontWeight: "800",
-                  color: card.valueColor,
-                  textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
-                  ...platformTextTight,
-                }}
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                minimumFontScale={0.9}
+              <View
+                style={[
+                  styles.statMetaChip,
+                  {
+                    alignSelf: alignStart,
+                    backgroundColor: card.accentSoft,
+                    flexDirection: rowDirection,
+                  },
+                ]}
               >
-                {card.value}
-              </Text>
-              <Text
-                style={{
-                  fontSize: isSmallScreen ? 12 : 13,
-                  color: card.labelColor,
-                  marginTop: 4,
-                  textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
-                  ...platformTextTight,
-                }}
-                numberOfLines={1}
-                ellipsizeMode="tail"
-              >
-                {card.label}
-              </Text>
+                <View
+                  style={[styles.statMetaDot, { backgroundColor: card.accentColor }]}
+                />
+                <Text
+                  style={{
+                    fontSize: 11,
+                    fontWeight: "600",
+                    color: card.accentColor,
+                    textAlign,
+                    writingDirection: isRTL ? "rtl" : "ltr",
+                    ...platformTextTight,
+                  }}
+                  numberOfLines={1}
+                >
+                  {card.eyebrow}
+                </Text>
+              </View>
             </View>
           </TouchableOpacity>
         ))}
@@ -1003,18 +1101,84 @@ const styles = StyleSheet.create({
   statCardModern: {
     flex: 1,
     borderWidth: 1,
-    justifyContent: "space-between",
+    justifyContent: "flex-start",
     overflow: "hidden",
+    position: "relative",
+    gap: 8,
     ...getShadow("card"),
   },
-  statCardTop: {
+  statCardHighlight: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: "48%",
+  },
+  statCardShade: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: "36%",
+  },
+  statCardContent: {
+    flex: 1,
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  statCardHeader: {
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 10,
   },
-  statIcon: {
+  statHeadingBlock: {
+    flex: 1,
+    minWidth: 0,
+    gap: 3,
+    paddingEnd: 10,
+  },
+  statEyebrow: {
+    fontSize: 10,
+    fontWeight: "600",
+    letterSpacing: 0.3,
+    textTransform: "uppercase",
+    ...platformTextTight,
+  },
+  statLabelModern: {
+    fontSize: 14,
+    fontWeight: "700",
+    ...platformTextTight,
+  },
+  statCardBottom: {
+    justifyContent: "flex-start",
+    alignItems: "center",
+  },
+  statIconGroup: {
+    alignItems: "center",
+    gap: 8,
+  },
+  statActionButton: {
+    borderRadius: 999,
     alignItems: "center",
     justifyContent: "center",
+    borderWidth: 1,
+  },
+  statIcon: {
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  statMetaChip: {
+    marginTop: 4,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    alignItems: "center",
+    gap: 6,
+  },
+  statMetaDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
   },
   section: {},
   sectionTitle: { fontWeight: "700", marginBottom: 16 },

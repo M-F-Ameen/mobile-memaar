@@ -17,8 +17,8 @@ import LoginScreen from "@/screens/LoginScreen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
-const GOLD_ACCENT_BASE = "#CF9147";
-const GOLD_ACCENT_HIGHLIGHT = "#F4D188";
+const GOLD_ACCENT_BASE = "rgb(196, 165, 90)";
+const GOLD_ACCENT_HIGHLIGHT = "rgb(196, 165, 90)";
 
 interface CenterTabBarButtonProps extends BottomTabBarButtonProps {
   isDark: boolean;
