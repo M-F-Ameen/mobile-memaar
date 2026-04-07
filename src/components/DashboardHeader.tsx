@@ -10,6 +10,8 @@ interface DashboardHeaderProps {
   colors: ThemeColors;
   greeting: string;
   notificationCount: number;
+  horizontalPadding?: number;
+  greetingMaxWidth?: number;
   onProfilePress: () => void;
   onSearchPress: () => void;
   onNotificationsPress: () => void;
@@ -21,6 +23,8 @@ export default function DashboardHeader({
   colors,
   greeting,
   notificationCount,
+  horizontalPadding = 20,
+  greetingMaxWidth,
   onProfilePress,
   onSearchPress,
   onNotificationsPress,
@@ -37,8 +41,11 @@ export default function DashboardHeader({
             color: colors.foreground,
             textAlign: isRTL ? "right" : "left",
             writingDirection: isRTL ? "rtl" : "ltr",
+            maxWidth: greetingMaxWidth,
           },
         ]}
+        numberOfLines={1}
+        ellipsizeMode="tail"
       >
         {greeting}
       </Text>
@@ -74,6 +81,7 @@ export default function DashboardHeader({
         styles.container,
         {
           paddingTop: topInset + 20,
+          paddingHorizontal: horizontalPadding,
         },
       ]}
       testID="dashboard-header"
@@ -100,6 +108,7 @@ const styles = StyleSheet.create({
   greeting: {
     fontSize: 16,
     fontWeight: "700",
+    flexShrink: 1,
   },
   actionsBlock: {
     flexDirection: "row",

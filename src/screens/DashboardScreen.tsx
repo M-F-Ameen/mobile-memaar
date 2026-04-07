@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Animated,
+  useWindowDimensions,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -27,6 +28,7 @@ export default function DashboardScreen() {
   const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const { width: screenWidth } = useWindowDimensions();
   const nav = useNavigation<RootNavigationProp>();
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<User | null>(null);
@@ -110,6 +112,24 @@ export default function DashboardScreen() {
   const alignStart = isRTL ? "flex-end" : "flex-start";
   const firstName = (isRTL ? user.nameAr : user.name).split(" ")[0];
   const greeting = `${t("welcomeBack")} ${firstName}`;
+  const isSmallScreen = screenWidth < 360;
+  const isCompactScreen = screenWidth < 340;
+  const isLargeScreen = screenWidth >= 430;
+  const horizontalPadding = isSmallScreen ? 14 : isLargeScreen ? 24 : 20;
+  const sectionMarginTop = isSmallScreen ? 20 : 24;
+  const cardRadius = isSmallScreen ? 20 : 24;
+  const baseCardPadding = isSmallScreen ? 16 : 20;
+  const sectionTitleSize = isSmallScreen ? 16 : 18;
+  const pointsFontSize = isSmallScreen ? 34 : isLargeScreen ? 46 : 44;
+  const statsNumberFontSize = isSmallScreen ? 24 : 28;
+  const statIconSize = isSmallScreen ? 50 : 56;
+  const quickActionWidth = isSmallScreen ? 68 : 74;
+  const quickIconSize = isSmallScreen ? 50 : 56;
+  const offerCardWidth = Math.max(
+    220,
+    Math.min(320, screenWidth - horizontalPadding * 2),
+  );
+  const contentBottomPadding = Math.max(100, insets.bottom + 84);
 
   return (
     <ScrollView
@@ -117,7 +137,7 @@ export default function DashboardScreen() {
         backgroundColor: colors.background,
         direction: isRTL ? "rtl" : "ltr",
       }}
-      contentContainerStyle={{ paddingBottom: 100 }}
+      contentContainerStyle={{ paddingBottom: contentBottomPadding }}
       testID="dashboard-screen"
     >
       <DashboardHeader
@@ -126,6 +146,8 @@ export default function DashboardScreen() {
         colors={colors}
         greeting={greeting}
         notificationCount={3}
+        horizontalPadding={horizontalPadding}
+        greetingMaxWidth={screenWidth * (isSmallScreen ? 0.42 : 0.5)}
         onProfilePress={() => nav.navigate("MainTabs", { screen: "Profile" })}
         onSearchPress={() => nav.navigate("Search")}
         onNotificationsPress={() => nav.navigate("Notifications")}
@@ -134,7 +156,12 @@ export default function DashboardScreen() {
       <Animated.View
         style={[
           styles.loyaltyCard,
-          { backgroundColor: colors.primary },
+          {
+            backgroundColor: colors.primary,
+            marginHorizontal: horizontalPadding,
+            borderRadius: cardRadius,
+            padding: isSmallScreen ? 18 : 24,
+          },
           {
             opacity: loyaltyCardAnim,
             transform: [
@@ -162,7 +189,9 @@ export default function DashboardScreen() {
               color: colors.primaryForeground,
               fontWeight: "500",
               textAlign,
+              flexShrink: 1,
             }}
+            numberOfLines={1}
           >
             {t("loyaltyPoints")}
           </Text>
@@ -180,22 +209,29 @@ export default function DashboardScreen() {
         </View>
         <Text
           style={{
-            fontSize: 44,
+            fontSize: pointsFontSize,
             fontWeight: "700",
             color: colors.primaryForeground,
             marginTop: 8,
             textAlign,
           }}
-        >
-          {pointsCount.toLocaleString()}
-        </Text>
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.75}
+          >
+            {pointsCount.toLocaleString()}
+          </Text>
         <Text
           style={{
             fontSize: 14,
             color: colors.primaryForeground + "80",
             marginTop: 4,
             textAlign,
+            flexShrink: 1,
           }}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.8}
         >
           ≈ EGP {(user.points / POINTS_TO_EGP_RATIO).toLocaleString()}
         </Text>
@@ -216,7 +252,9 @@ export default function DashboardScreen() {
               color: colors.primaryForeground,
               fontWeight: "500",
               textAlign,
+              flexShrink: 1,
             }}
+            numberOfLines={1}
           >
             {user.pendingPoints} {t("pending")}
           </Text>
@@ -227,8 +265,11 @@ export default function DashboardScreen() {
         style={[
           styles.statsRow,
           {
-            flexDirection: rowDirection,
+            flexDirection: isCompactScreen ? "column" : rowDirection,
             direction: isRTL ? "rtl" : "ltr",
+            gap: isSmallScreen ? 12 : 16,
+            paddingHorizontal: horizontalPadding,
+            marginTop: sectionMarginTop - 4,
             transform: [
               {
                 translateX: statsAnim.interpolate({
@@ -252,6 +293,9 @@ export default function DashboardScreen() {
               borderColor: colors.border,
               alignItems: alignStart,
               direction: isRTL ? "rtl" : "ltr",
+              borderRadius: cardRadius,
+              padding: baseCardPadding,
+              width: isCompactScreen ? "100%" : undefined,
             },
           ]}
         >
@@ -261,19 +305,25 @@ export default function DashboardScreen() {
               alignItems: "center",
               justifyContent: "space-between",
               width: "100%",
-              paddingHorizontal: 8,
+              paddingHorizontal: isSmallScreen ? 4 : 8,
               direction: isRTL ? "rtl" : "ltr",
             }}
           >
             <View
               style={[
                 styles.statIcon,
-                { backgroundColor: colors.primary + "15" },
+                {
+                  backgroundColor: colors.primary + "15",
+                  width: statIconSize,
+                  height: statIconSize,
+                  borderRadius: isSmallScreen ? 14 : 16,
+                  marginBottom: 12,
+                },
               ]}
             >
               <Ionicons
                 name="business-outline"
-                size={24}
+                size={isSmallScreen ? 22 : 24}
                 color={colors.primaryForeground}
               />
             </View>
@@ -282,19 +332,19 @@ export default function DashboardScreen() {
                 flexDirection: "column",
                 alignItems: alignStart,
                 flex: 1,
-                marginLeft: isRTL ? 16 : 16,
-                marginRight: isRTL ? 0 : 0,
+                marginStart: isSmallScreen ? 10 : 16,
                 direction: isRTL ? "rtl" : "ltr",
               }}
             >
               <Text
                 style={{
-                  fontSize: 28,
+                  fontSize: statsNumberFontSize,
                   fontWeight: "700",
                   color: colors.foreground,
                   textAlign,
                   writingDirection: isRTL ? "rtl" : "ltr",
                 }}
+                numberOfLines={1}
               >
                 {unitsCount}
               </Text>
@@ -305,7 +355,9 @@ export default function DashboardScreen() {
                   marginTop: 4,
                   textAlign,
                   writingDirection: isRTL ? "rtl" : "ltr",
+                  flexShrink: 1,
                 }}
+                numberOfLines={1}
               >
                 {t("units")}
               </Text>
@@ -322,6 +374,9 @@ export default function DashboardScreen() {
               borderColor: colors.accent + "15",
               alignItems: alignStart,
               direction: isRTL ? "rtl" : "ltr",
+              borderRadius: cardRadius,
+              padding: baseCardPadding,
+              width: isCompactScreen ? "100%" : undefined,
             },
           ]}
         >
@@ -331,19 +386,25 @@ export default function DashboardScreen() {
               alignItems: "center",
               justifyContent: "space-between",
               width: "100%",
-              paddingHorizontal: 8,
+              paddingHorizontal: isSmallScreen ? 4 : 8,
               direction: isRTL ? "rtl" : "ltr",
             }}
           >
             <View
               style={[
                 styles.statIcon,
-                { backgroundColor: colors.accent + "15" },
+                {
+                  backgroundColor: colors.accent + "15",
+                  width: statIconSize,
+                  height: statIconSize,
+                  borderRadius: isSmallScreen ? 14 : 16,
+                  marginBottom: 12,
+                },
               ]}
             >
               <Ionicons
                 name="card-outline"
-                size={24}
+                size={isSmallScreen ? 22 : 24}
                 color={colors.accentForeground}
               />
             </View>
@@ -352,19 +413,19 @@ export default function DashboardScreen() {
                 flexDirection: "column",
                 alignItems: alignStart,
                 flex: 1,
-                marginLeft: isRTL ? 16 : 16,
-                marginRight: isRTL ? 0 : 0,
+                marginStart: isSmallScreen ? 10 : 16,
                 direction: isRTL ? "rtl" : "ltr",
               }}
             >
               <Text
                 style={{
-                  fontSize: 28,
+                  fontSize: statsNumberFontSize,
                   fontWeight: "700",
                   color: colors.foreground,
                   textAlign,
                   writingDirection: isRTL ? "rtl" : "ltr",
                 }}
+                numberOfLines={1}
               >
                 {contractsCount}
               </Text>
@@ -375,7 +436,9 @@ export default function DashboardScreen() {
                   marginTop: 4,
                   textAlign,
                   writingDirection: isRTL ? "rtl" : "ltr",
+                  flexShrink: 1,
                 }}
+                numberOfLines={1}
               >
                 {t("contracts")}
               </Text>
@@ -388,6 +451,8 @@ export default function DashboardScreen() {
         style={[
           styles.section,
           {
+            paddingHorizontal: horizontalPadding,
+            marginTop: sectionMarginTop,
             transform: [
               {
                 scale: quickActionsAnim.interpolate({
@@ -402,7 +467,11 @@ export default function DashboardScreen() {
         testID="quick-actions"
       >
         <Text
-          style={[styles.sectionTitle, { color: colors.foreground, textAlign }]}
+          style={[
+            styles.sectionTitle,
+            { color: colors.foreground, textAlign, fontSize: sectionTitleSize },
+          ]}
+          numberOfLines={1}
         >
           {t("quickActions")}
         </Text>
@@ -410,8 +479,8 @@ export default function DashboardScreen() {
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{
-            gap: 12,
-            paddingHorizontal: 20,
+            gap: isSmallScreen ? 10 : 12,
+            paddingHorizontal: 2,
             flexDirection: rowDirection,
             direction: isRTL ? "rtl" : "ltr",
           }}
@@ -421,12 +490,30 @@ export default function DashboardScreen() {
               key={screen}
               testID={`quick-action-${screen.toLowerCase()}`}
               onPress={() => nav.navigate(screen)}
-              style={[styles.quickAction, { direction: isRTL ? "rtl" : "ltr" }]}
+              style={[
+                styles.quickAction,
+                {
+                  direction: isRTL ? "rtl" : "ltr",
+                  width: quickActionWidth,
+                },
+              ]}
             >
               <View
-                style={[styles.quickIcon, { backgroundColor: colors.muted }]}
+                style={[
+                  styles.quickIcon,
+                  {
+                    backgroundColor: colors.muted,
+                    width: quickIconSize,
+                    height: quickIconSize,
+                    borderRadius: isSmallScreen ? 14 : 16,
+                  },
+                ]}
               >
-                <Ionicons name={icon} size={24} color={colors.primary} />
+                <Ionicons
+                  name={icon}
+                  size={isSmallScreen ? 22 : 24}
+                  color={colors.primary}
+                />
               </View>
               <Text
                 style={{
@@ -435,7 +522,10 @@ export default function DashboardScreen() {
                   fontWeight: "500",
                   textAlign: "center",
                   writingDirection: isRTL ? "rtl" : "ltr",
+                  lineHeight: 14,
+                  minHeight: 28,
                 }}
+                numberOfLines={2}
               >
                 {label}
               </Text>
@@ -444,9 +534,19 @@ export default function DashboardScreen() {
         </ScrollView>
       </Animated.View>
 
-      <View style={styles.section} testID="next-payment">
+      <View
+        style={[
+          styles.section,
+          { paddingHorizontal: horizontalPadding, marginTop: sectionMarginTop },
+        ]}
+        testID="next-payment"
+      >
         <Text
-          style={[styles.sectionTitle, { color: colors.foreground, textAlign }]}
+          style={[
+            styles.sectionTitle,
+            { color: colors.foreground, textAlign, fontSize: sectionTitleSize },
+          ]}
+          numberOfLines={1}
         >
           {t("nextPaymentDue")}
         </Text>
@@ -460,6 +560,8 @@ export default function DashboardScreen() {
               borderColor: colors.border,
               flexDirection: rowDirection,
               direction: isRTL ? "rtl" : "ltr",
+              borderRadius: cardRadius,
+              padding: baseCardPadding,
             },
           ]}
         >
@@ -469,19 +571,25 @@ export default function DashboardScreen() {
               alignItems: "center",
               justifyContent: "space-between",
               width: "100%",
-              paddingHorizontal: 8,
+              paddingHorizontal: isSmallScreen ? 4 : 8,
               direction: isRTL ? "rtl" : "ltr",
+              gap: isSmallScreen ? 8 : 12,
             }}
           >
             <View
               style={[
                 styles.paymentIcon,
-                { backgroundColor: colors.accent + "15" },
+                {
+                  backgroundColor: colors.accent + "15",
+                  width: statIconSize,
+                  height: statIconSize,
+                  borderRadius: isSmallScreen ? 14 : 16,
+                },
               ]}
             >
               <Ionicons
                 name="card-outline"
-                size={24}
+                size={isSmallScreen ? 22 : 24}
                 color={colors.accentForeground}
               />
             </View>
@@ -490,19 +598,20 @@ export default function DashboardScreen() {
                 flexDirection: "column",
                 alignItems: alignStart,
                 flex: 1,
-                marginLeft: isRTL ? 16 : 16,
-                marginRight: isRTL ? 0 : 0,
+                marginStart: isSmallScreen ? 8 : 12,
                 direction: isRTL ? "rtl" : "ltr",
               }}
             >
               <Text
                 style={{
-                  fontSize: 15,
+                  fontSize: isSmallScreen ? 14 : 15,
                   fontWeight: "700",
                   color: colors.foreground,
                   textAlign,
                   writingDirection: isRTL ? "rtl" : "ltr",
+                  flexShrink: 1,
                 }}
+                numberOfLines={1}
               >
                 Villa 42-B
               </Text>
@@ -513,21 +622,27 @@ export default function DashboardScreen() {
                   marginTop: 4,
                   textAlign,
                   writingDirection: isRTL ? "rtl" : "ltr",
+                  flexShrink: 1,
                 }}
+                numberOfLines={1}
               >
                 {t("due")}: 2025-02-15
               </Text>
             </View>
             <Text
               style={{
-                fontSize: 16,
+                fontSize: isSmallScreen ? 14 : 16,
                 fontWeight: "700",
                 color: colors.accent,
                 textAlign,
                 writingDirection: isRTL ? "rtl" : "ltr",
-                marginLeft: isRTL ? 0 : 16,
-                marginRight: isRTL ? 16 : 0,
+                marginLeft: isRTL ? 0 : 8,
+                marginRight: isRTL ? 8 : 0,
+                flexShrink: 1,
               }}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.85}
             >
               EGP 45,000
             </Text>
@@ -539,6 +654,8 @@ export default function DashboardScreen() {
         style={[
           styles.section,
           {
+            paddingHorizontal: horizontalPadding,
+            marginTop: sectionMarginTop,
             transform: [
               {
                 translateY: offersAnim.interpolate({
@@ -564,8 +681,15 @@ export default function DashboardScreen() {
           <Text
             style={[
               styles.sectionTitle,
-              { color: colors.foreground, marginBottom: 0, textAlign },
+              {
+                color: colors.foreground,
+                marginBottom: 0,
+                textAlign,
+                fontSize: sectionTitleSize,
+                flexShrink: 1,
+              },
             ]}
+            numberOfLines={1}
           >
             {t("activeOffers")}
           </Text>
@@ -580,6 +704,7 @@ export default function DashboardScreen() {
                 textAlign,
                 writingDirection: isRTL ? "rtl" : "ltr",
               }}
+              numberOfLines={1}
             >
               {t("viewAll")}
             </Text>
@@ -629,6 +754,9 @@ export default function DashboardScreen() {
               style={[
                 styles.offerCard,
                 {
+                  width: offerCardWidth,
+                  borderRadius: cardRadius,
+                  padding: isSmallScreen ? 18 : 24,
                   backgroundColor: offer.bg,
                   direction: isRTL ? "rtl" : "ltr",
                 },
@@ -674,6 +802,7 @@ export default function DashboardScreen() {
                         color: offer.textColor,
                         textAlign,
                       }}
+                      numberOfLines={1}
                     >
                       {offer.badge}
                     </Text>
@@ -682,11 +811,13 @@ export default function DashboardScreen() {
               </View>
               <Text
                 style={{
-                  fontSize: 17,
+                  fontSize: isSmallScreen ? 16 : 17,
                   fontWeight: "700",
                   color: offer.textColor,
                   textAlign,
+                  flexShrink: 1,
                 }}
+                numberOfLines={2}
               >
                 {offer.title}
               </Text>
@@ -696,7 +827,9 @@ export default function DashboardScreen() {
                   color: offer.textColor + "80",
                   marginTop: 6,
                   textAlign,
+                  flexShrink: 1,
                 }}
+                numberOfLines={1}
               >
                 {offer.sub}
               </Text>
@@ -710,10 +843,7 @@ export default function DashboardScreen() {
 
 const styles = StyleSheet.create({
   loyaltyCard: {
-    marginHorizontal: 20,
     marginTop: 8,
-    borderRadius: 24,
-    padding: 24,
     overflow: "hidden",
   },
   tierBadge: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 20 },
@@ -729,45 +859,29 @@ const styles = StyleSheet.create({
   },
   statsRow: {
     flexDirection: "row",
-    gap: 16,
-    paddingHorizontal: 20,
-    marginTop: 20,
   },
-  statCard: { flex: 1, borderRadius: 24, padding: 20, borderWidth: 1 },
+  statCard: { flex: 1, borderWidth: 1 },
   statIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 16,
   },
-  section: { paddingHorizontal: 20, marginTop: 24 },
-  sectionTitle: { fontSize: 18, fontWeight: "700", marginBottom: 16 },
-  quickAction: { alignItems: "center", gap: 8, width: 50 },
+  section: {},
+  sectionTitle: { fontWeight: "700", marginBottom: 16 },
+  quickAction: { alignItems: "center", gap: 8 },
   quickIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
   },
   paymentCard: {
     flexDirection: "row",
     alignItems: "center",
-    borderRadius: 24,
-    padding: 20,
-    gap: 16,
     borderWidth: 1,
   },
   paymentIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
   },
-  offerCard: { width: 280, borderRadius: 24, padding: 24, overflow: "hidden" },
+  offerCard: { overflow: "hidden" },
   offerIcon: {
     width: 40,
     height: 40,
