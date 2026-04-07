@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import {
   View,
   Text,
   ScrollView,
   TouchableOpacity,
   StyleSheet,
+  Animated,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -16,10 +17,33 @@ export default function OffersScreen() {
   const { t, isRTL } = useLanguage();
   const { colors } = useTheme();
   const nav = useNavigation<any>();
+  const clockRotation = useRef(new Animated.Value(0)).current;
 
   // RTL/LTR layout helpers
   const textAlign = isRTL ? "right" : "left";
   const rowDirection = isRTL ? "row-reverse" : "row";
+
+  useEffect(() => {
+    const rotationLoop = Animated.loop(
+      Animated.timing(clockRotation, {
+        toValue: 1,
+        duration: 2200,
+        useNativeDriver: true,
+      })
+    );
+
+    rotationLoop.start();
+
+    return () => {
+      rotationLoop.stop();
+      clockRotation.setValue(0);
+    };
+  }, [clockRotation]);
+
+  const clockSpin = clockRotation.interpolate({
+    inputRange: [0, 1],
+    outputRange: ["0deg", "360deg"],
+  });
 
   const offers = [
     {
@@ -191,11 +215,17 @@ export default function OffersScreen() {
                   direction: isRTL ? "rtl" : "ltr",
                 }}
               >
-                <Ionicons
-                  name="time-outline"
-                  size={14}
-                  color={offer.textColor + "99"}
-                />
+                <Animated.View
+                  style={{
+                    transform: [{ rotate: clockSpin }],
+                  }}
+                >
+                  <Ionicons
+                    name="time-outline"
+                    size={14}
+                    color={offer.textColor + "99"}
+                  />
+                </Animated.View>
                 <Text
                   style={{
                     fontSize: 12,
