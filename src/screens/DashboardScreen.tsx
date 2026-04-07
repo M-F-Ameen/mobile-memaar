@@ -26,7 +26,7 @@ import type { RootNavigationProp } from "@/navigation/types";
 
 export default function DashboardScreen() {
   const { t, isRTL } = useLanguage();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const insets = useSafeAreaInsets();
   const { width: screenWidth } = useWindowDimensions();
   const nav = useNavigation<RootNavigationProp>();
@@ -106,6 +106,64 @@ export default function DashboardScreen() {
       screen: "Support" as const,
     },
   ];
+  const quickActionPalette: Record<
+    (typeof quickActions)[number]["screen"],
+    {
+      inner: string;
+      rim: string;
+      icon: string;
+      highlight: string;
+      shadow: string;
+      shell: string;
+      shellBorder: string;
+    }
+  > = {
+    Installments: {
+      inner: isDark ? "#1e2745" : "#edf2ff",
+      rim: isDark ? "#3a4a78" : "#c8d5ff",
+      icon: "#4d6fd6",
+      highlight: isDark ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.95)",
+      shadow: isDark ? "rgba(0,0,0,0.55)" : "rgba(98,119,178,0.35)",
+      shell: isDark ? "#232a36" : "#f8fafc",
+      shellBorder: isDark ? "#30394a" : "#dfe6ef",
+    },
+    Referral: {
+      inner: isDark ? "#1b2f28" : "#ecf9f1",
+      rim: isDark ? "#345a4c" : "#c8ead6",
+      icon: "#2f9b65",
+      highlight: isDark ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.95)",
+      shadow: isDark ? "rgba(0,0,0,0.55)" : "rgba(74,138,102,0.32)",
+      shell: isDark ? "#232a36" : "#f8fafc",
+      shellBorder: isDark ? "#30394a" : "#dfe6ef",
+    },
+    Redemption: {
+      inner: isDark ? "#342919" : "#fff4e6",
+      rim: isDark ? "#5f4928" : "#f2d6b0",
+      icon: "#c07a19",
+      highlight: isDark ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.92)",
+      shadow: isDark ? "rgba(0,0,0,0.58)" : "rgba(170,122,55,0.34)",
+      shell: isDark ? "#232a36" : "#f8fafc",
+      shellBorder: isDark ? "#30394a" : "#dfe6ef",
+    },
+    Documents: {
+      inner: isDark ? "#2a2039" : "#f4efff",
+      rim: isDark ? "#4b3f64" : "#ddcdfc",
+      icon: "#7a4bcc",
+      highlight: isDark ? "rgba(255,255,255,0.15)" : "rgba(255,255,255,0.95)",
+      shadow: isDark ? "rgba(0,0,0,0.58)" : "rgba(124,92,182,0.33)",
+      shell: isDark ? "#232a36" : "#f8fafc",
+      shellBorder: isDark ? "#30394a" : "#dfe6ef",
+    },
+    Support: {
+      inner: isDark ? "#182e35" : "#e9f8fb",
+      rim: isDark ? "#2f4f59" : "#c7e7ee",
+      icon: "#1c93a8",
+      highlight: isDark ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.95)",
+      shadow: isDark ? "rgba(0,0,0,0.56)" : "rgba(67,132,145,0.33)",
+      shell: isDark ? "#232a36" : "#f8fafc",
+      shellBorder: isDark ? "#30394a" : "#dfe6ef",
+    },
+  };
   const statCards = [
     {
       key: "units",
@@ -149,8 +207,19 @@ export default function DashboardScreen() {
   const pointsFontSize = isSmallScreen ? 34 : isLargeScreen ? 46 : 44;
   const statsNumberFontSize = isSmallScreen ? 24 : 28;
   const statIconSize = isSmallScreen ? 50 : 56;
-  const quickActionWidth = isSmallScreen ? 68 : 74;
-  const quickIconSize = isSmallScreen ? 50 : 56;
+  const quickActionGap = isSmallScreen ? 8 : 10;
+  const quickActionSectionWidth = screenWidth - horizontalPadding * 2;
+  const quickActionWidth = Math.floor(
+    (quickActionSectionWidth - quickActionGap * 4) / 5,
+  );
+  const quickActionShellSize = Math.max(
+    40,
+    Math.min(52, quickActionWidth - (isSmallScreen ? 10 : 12)),
+  );
+  const quickActionInnerSize = Math.max(
+    30,
+    quickActionShellSize - (isSmallScreen ? 10 : 8),
+  );
   const offerCardWidth = Math.max(
     220,
     Math.min(320, screenWidth - horizontalPadding * 2),
@@ -417,63 +486,97 @@ export default function DashboardScreen() {
         >
           {t("quickActions")}
         </Text>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{
-            gap: isSmallScreen ? 10 : 12,
-            paddingHorizontal: 2,
+        <View
+          style={{
+            gap: quickActionGap,
             flexDirection: rowDirection,
             direction: isRTL ? "rtl" : "ltr",
           }}
         >
-          {quickActions.map(({ icon, label, screen }) => (
-            <TouchableOpacity
-              key={screen}
-              testID={`quick-action-${screen.toLowerCase()}`}
-              onPress={() => nav.navigate(screen)}
-              style={[
-                styles.quickAction,
-                {
-                  direction: isRTL ? "rtl" : "ltr",
-                  width: quickActionWidth,
-                },
-              ]}
-            >
-              <View
+          {quickActions.map(({ icon, label, screen }) => {
+            const palette = quickActionPalette[screen];
+            const shellSize = quickActionShellSize;
+            const innerSize = quickActionInnerSize;
+
+            return (
+              <TouchableOpacity
+                key={screen}
+                testID={`quick-action-${screen.toLowerCase()}`}
+                onPress={() => nav.navigate(screen)}
                 style={[
-                  styles.quickIcon,
+                  styles.quickAction,
                   {
-                    backgroundColor: colors.muted,
-                    width: quickIconSize,
-                    height: quickIconSize,
-                    borderRadius: isSmallScreen ? 14 : 16,
+                    direction: isRTL ? "rtl" : "ltr",
+                    width: quickActionWidth,
                   },
                 ]}
               >
-                <Ionicons
-                  name={icon}
-                  size={isSmallScreen ? 22 : 24}
-                  color={colors.primary}
-                />
-              </View>
-              <Text
-                style={{
-                  fontSize: 11,
-                  color: colors.mutedForeground,
-                  fontWeight: "500",
-                  textAlign: "center",
-                  writingDirection: isRTL ? "rtl" : "ltr",
-                  lineHeight: 14,
-                  minHeight: 28,
-                }}
-                numberOfLines={2}
-              >
-                {label}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </ScrollView>
+                <View
+                  style={[
+                    styles.quickIconShell,
+                    {
+                      backgroundColor: palette.shell,
+                      borderColor: palette.shellBorder,
+                      width: shellSize,
+                      height: shellSize,
+                      borderRadius: shellSize / 2,
+                    },
+                  ]}
+                >
+                  <View
+                    style={[
+                      styles.quickIconHighlight,
+                      {
+                        backgroundColor: palette.highlight,
+                      },
+                    ]}
+                  />
+                  <View
+                    style={[
+                      styles.quickIconShadow,
+                      {
+                        backgroundColor: palette.shadow,
+                      },
+                    ]}
+                  />
+                  <View
+                    style={[
+                      styles.quickIconInner,
+                      {
+                        backgroundColor: palette.inner,
+                        borderColor: palette.rim,
+                        width: innerSize,
+                        height: innerSize,
+                        borderRadius: innerSize / 2,
+                      },
+                    ]}
+                  >
+                    <Ionicons
+                      name={icon}
+                      size={isSmallScreen ? 22 : 24}
+                      color={palette.icon}
+                    />
+                  </View>
+                </View>
+                <Text
+                  style={{
+                    fontSize: isSmallScreen ? 11 : 12,
+                    color: colors.foreground,
+                    fontWeight: "600",
+                    textAlign: "center",
+                    writingDirection: isRTL ? "rtl" : "ltr",
+                    lineHeight: isSmallScreen ? 13 : 14,
+                    minHeight: isSmallScreen ? 24 : 28,
+                    opacity: 0.9,
+                  }}
+                  numberOfLines={2}
+                >
+                  {label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
       </Animated.View>
 
       <View
@@ -823,7 +926,37 @@ const styles = StyleSheet.create({
   section: {},
   sectionTitle: { fontWeight: "700", marginBottom: 16 },
   quickAction: { alignItems: "center", gap: 8 },
-  quickIcon: {
+  quickIconShell: {
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    position: "relative",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.18,
+    shadowRadius: 10,
+    elevation: 4,
+  },
+  quickIconHighlight: {
+    position: "absolute",
+    top: 4,
+    left: 5,
+    width: "56%",
+    height: "34%",
+    borderRadius: 99,
+    opacity: 0.95,
+  },
+  quickIconShadow: {
+    position: "absolute",
+    bottom: 4,
+    right: 5,
+    width: "58%",
+    height: "36%",
+    borderRadius: 99,
+    opacity: 0.42,
+  },
+  quickIconInner: {
+    borderWidth: 1,
     alignItems: "center",
     justifyContent: "center",
   },
