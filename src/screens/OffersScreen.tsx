@@ -222,7 +222,7 @@ export default function OffersScreen() {
                 >
                   <Ionicons
                     name="time-outline"
-                    size={14}
+                    size={22}
                     color={offer.textColor + "99"}
                   />
                 </Animated.View>
