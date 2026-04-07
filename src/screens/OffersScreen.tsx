@@ -18,9 +18,8 @@ export default function OffersScreen() {
   const nav = useNavigation<any>();
 
   // RTL/LTR layout helpers
-  const rowDirection = isRTL ? "row-reverse" : "row";
   const textAlign = isRTL ? "right" : "left";
-  const alignStart = isRTL ? "flex-end" : "flex-start";
+  const rowDirection = isRTL ? "row-reverse" : "row";
 
   const offers = [
     {
@@ -90,32 +89,6 @@ export default function OffersScreen() {
           >
             <View
               style={{
-                position: "absolute",
-                top: 16,
-                right: isRTL ? 16 : undefined,
-                left: isRTL ? undefined : 16,
-              }}
-            >
-              <View
-                style={[
-                  styles.discountBadge,
-                  { backgroundColor: offer.textColor + "25" },
-                ]}
-              >
-                <Text
-                  style={{
-                    fontSize: 16,
-                    fontWeight: "700",
-                    color: offer.textColor,
-                    textAlign: "center",
-                  }}
-                >
-                  {offer.discount}
-                </Text>
-              </View>
-            </View>
-            <View
-              style={{
                 flexDirection: "row",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -125,13 +98,38 @@ export default function OffersScreen() {
               }}
             >
               <View
-                style={[
-                  styles.icon,
-                  { backgroundColor: offer.textColor + "18" },
-                ]}
+                style={{
+                  flexDirection: rowDirection,
+                  alignItems: "center",
+                  gap: 10,
+                }}
               >
+                <View
+                  style={[
+                    styles.icon,
+                    { backgroundColor: offer.textColor + "18" },
+                  ]}
+                >
                   <Ionicons name={offer.icon} size={24} color={offer.textColor} />
                 </View>
+                <View
+                  style={[
+                    styles.discountBadge,
+                    { backgroundColor: offer.textColor + "25" },
+                  ]}
+                >
+                  <Text
+                    style={{
+                      fontSize: 16,
+                      fontWeight: "700",
+                      color: offer.textColor,
+                      textAlign: "center",
+                    }}
+                  >
+                    {offer.discount}
+                  </Text>
+                </View>
+              </View>
               <View
                 style={[
                   styles.badge,
@@ -159,8 +157,6 @@ export default function OffersScreen() {
                 fontWeight: "700",
                 color: offer.textColor,
                 textAlign,
-                paddingRight: isRTL ? 0 : 60,
-                paddingLeft: isRTL ? 60 : 0,
                 writingDirection: isRTL ? "rtl" : "ltr",
               }}
             >
