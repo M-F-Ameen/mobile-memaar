@@ -128,10 +128,6 @@ export default function UnitsScreen() {
             },
           ]}
         >
-          <View
-            pointerEvents="none"
-            style={[styles.heroGlow, { backgroundColor: colors.primary + "10" }]}
-          />
           <View style={[styles.heroTopRow, { flexDirection: rowDirection }]}>
             <View style={styles.heroCopy}>
               <Text
@@ -226,14 +222,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     overflow: "hidden",
     gap: 16,
-  },
-  heroGlow: {
-    position: "absolute",
-    top: -30,
-    right: -12,
-    width: 140,
-    height: 140,
-    borderRadius: 999,
   },
   heroTopRow: {
     justifyContent: "space-between",

@@ -38,11 +38,6 @@ export default function UnitCard({
         },
       ]}
     >
-      <View
-        pointerEvents="none"
-        style={[styles.glow, { backgroundColor: colors.primary + "10" }]}
-      />
-
       <View style={[styles.headerRow, { flexDirection: rowDirection }]}>
         <View style={[styles.headerStart, { flexDirection: rowDirection }]}>
           <View
@@ -207,14 +202,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     gap: 16,
     overflow: "hidden",
-  },
-  glow: {
-    position: "absolute",
-    top: -24,
-    right: -10,
-    width: 120,
-    height: 120,
-    borderRadius: 999,
   },
   headerRow: {
     justifyContent: "space-between",
