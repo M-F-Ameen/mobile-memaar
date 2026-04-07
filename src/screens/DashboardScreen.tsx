@@ -273,11 +273,11 @@ export default function DashboardScreen() {
   const paymentCardSurface = isDark ? "#1f2530" : "#ffffff";
   const paymentCardBorder = isDark ? "#2f3847" : "#dde3ec";
   const paymentCardHighlight = isDark
-    ? "rgba(255,255,255,0.06)"
-    : "rgba(255,255,255,0.9)";
+    ? "rgba(255,255,255,0.035)"
+    : "rgba(255,255,255,0.42)";
   const paymentCardShade = isDark
-    ? "rgba(0,0,0,0.22)"
-    : "rgba(29,45,74,0.08)";
+    ? "rgba(0,0,0,0.16)"
+    : "rgba(29,45,74,0.045)";
   const paymentDateBadgeBg = isDark
     ? "rgba(196,165,90,0.14)"
     : "rgba(196,165,90,0.12)";
@@ -1093,8 +1093,8 @@ export default function DashboardScreen() {
               textColor: loyaltyGold,
               badgeBg: loyaltyGoldBadge,
               sub: t("endsFeb28"),
-              highlight: "rgba(255,255,255,0.16)",
-              shade: "rgba(0,0,0,0.14)",
+              highlight: "rgba(255,255,255,0.07)",
+              shade: "rgba(0,0,0,0.07)",
               iconShell: "rgba(255,255,255,0.12)",
               iconRim: "rgba(255,255,255,0.18)",
               footerBg: "rgba(255,255,255,0.08)",
@@ -1109,8 +1109,8 @@ export default function DashboardScreen() {
               textColor: "#ffffff",
               badgeBg: "#ffffff20",
               sub: t("endsFeb28"),
-              highlight: "rgba(255,255,255,0.18)",
-              shade: "rgba(116, 55, 4, 0.24)",
+              highlight: "rgba(255,255,255,0.08)",
+              shade: "rgba(116, 55, 4, 0.12)",
               iconShell: "rgba(255,255,255,0.14)",
               iconRim: "rgba(255,255,255,0.22)",
               footerBg: "rgba(255,255,255,0.10)",
@@ -1125,8 +1125,8 @@ export default function DashboardScreen() {
               textColor: "#ffffff",
               badgeBg: "#ffffff20",
               sub: t("endsMar31"),
-              highlight: "rgba(255,255,255,0.18)",
-              shade: "rgba(4, 78, 58, 0.26)",
+              highlight: "rgba(255,255,255,0.08)",
+              shade: "rgba(4, 78, 58, 0.12)",
               iconShell: "rgba(255,255,255,0.14)",
               iconRim: "rgba(255,255,255,0.22)",
               footerBg: "rgba(255,255,255,0.10)",
@@ -1564,14 +1564,14 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    height: "42%",
+    height: "24%",
   },
   paymentCardShade: {
     position: "absolute",
     left: 0,
     right: 0,
     bottom: 0,
-    height: "34%",
+    height: "20%",
   },
   paymentIcon: {
     borderWidth: 1,
@@ -1631,14 +1631,14 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    height: "44%",
+    height: "24%",
   },
   offerCardShade: {
     position: "absolute",
     left: 0,
     right: 0,
     bottom: 0,
-    height: "34%",
+    height: "20%",
   },
   offerIcon: {
     width: 40,
