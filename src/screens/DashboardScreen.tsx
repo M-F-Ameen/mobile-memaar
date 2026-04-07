@@ -213,6 +213,10 @@ export default function DashboardScreen() {
       actionIconColor: navHomeGold,
       highlight: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.85)",
       shade: isDark ? "rgba(0,0,0,0.30)" : "rgba(24,39,65,0.08)",
+      glow: isDark ? "rgba(196,165,90,0.12)" : "rgba(196,165,90,0.10)",
+      rim: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.94)",
+      iconGloss: isDark ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.85)",
+      iconShade: isDark ? "rgba(0,0,0,0.32)" : "rgba(79,58,22,0.14)",
     },
     {
       key: "contracts",
@@ -235,6 +239,10 @@ export default function DashboardScreen() {
       actionIconColor: navHomeGold,
       highlight: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.88)",
       shade: isDark ? "rgba(0,0,0,0.34)" : "rgba(106,76,24,0.12)",
+      glow: isDark ? "rgba(196,165,90,0.14)" : "rgba(196,165,90,0.12)",
+      rim: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.96)",
+      iconGloss: isDark ? "rgba(255,255,255,0.11)" : "rgba(255,255,255,0.88)",
+      iconShade: isDark ? "rgba(0,0,0,0.34)" : "rgba(92,67,20,0.16)",
     },
   ];
 
@@ -525,6 +533,14 @@ export default function DashboardScreen() {
           >
             <View
               pointerEvents="none"
+              style={[styles.statCardGlow, { backgroundColor: card.glow }]}
+            />
+            <View
+              pointerEvents="none"
+              style={[styles.statCardRim, { backgroundColor: card.rim }]}
+            />
+            <View
+              pointerEvents="none"
               style={[styles.statCardHighlight, { backgroundColor: card.highlight }]}
             />
             <View
@@ -551,6 +567,20 @@ export default function DashboardScreen() {
                       },
                     ]}
                   >
+                    <View
+                      pointerEvents="none"
+                      style={[
+                        styles.statSurfaceGloss,
+                        { backgroundColor: card.iconGloss },
+                      ]}
+                    />
+                    <View
+                      pointerEvents="none"
+                      style={[
+                        styles.statSurfaceShade,
+                        { backgroundColor: card.iconShade },
+                      ]}
+                    />
                     <Ionicons
                       name={card.icon}
                       size={isSmallScreen ? 21 : 23}
@@ -568,6 +598,20 @@ export default function DashboardScreen() {
                       },
                     ]}
                   >
+                    <View
+                      pointerEvents="none"
+                      style={[
+                        styles.statSurfaceGloss,
+                        { backgroundColor: card.iconGloss },
+                      ]}
+                    />
+                    <View
+                      pointerEvents="none"
+                      style={[
+                        styles.statSurfaceShade,
+                        { backgroundColor: card.iconShade },
+                      ]}
+                    />
                     <Ionicons
                       name={isRTL ? "arrow-back" : "arrow-forward"}
                       size={16}
@@ -1114,7 +1158,27 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     position: "relative",
     gap: 8,
-    ...getShadow("card"),
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.18,
+    shadowRadius: 18,
+    elevation: 7,
+  },
+  statCardGlow: {
+    position: "absolute",
+    top: -18,
+    right: -10,
+    width: 110,
+    height: 110,
+    borderRadius: 999,
+  },
+  statCardRim: {
+    position: "absolute",
+    top: 1,
+    left: 1,
+    right: 1,
+    height: 2,
+    opacity: 0.95,
   },
   statCardHighlight: {
     position: "absolute",
@@ -1152,11 +1216,29 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
+    overflow: "hidden",
   },
   statIcon: {
     borderWidth: 1,
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
+  },
+  statSurfaceGloss: {
+    position: "absolute",
+    top: 2,
+    left: 3,
+    right: 3,
+    height: "34%",
+    borderRadius: 999,
+  },
+  statSurfaceShade: {
+    position: "absolute",
+    left: 2,
+    right: 2,
+    bottom: 2,
+    height: "32%",
+    borderRadius: 999,
   },
   statMetaChip: {
     marginTop: 4,
