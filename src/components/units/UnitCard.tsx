@@ -202,6 +202,16 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     gap: 16,
     overflow: "hidden",
+    shadowColor: "#0f172a",
+    shadowOffset: {
+      width: 0,
+      height: 12,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 22,
+    elevation: 7,
+    borderTopWidth: 1,
+    borderTopColor: "rgba(255,255,255,0.55)",
   },
   headerRow: {
     justifyContent: "space-between",
