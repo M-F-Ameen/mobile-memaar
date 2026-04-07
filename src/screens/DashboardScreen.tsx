@@ -1083,7 +1083,7 @@ export default function DashboardScreen() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ gap: 16, flexDirection: rowDirection }}
         >
-          {[
+          {[ 
             {
               id: "1",
               title: t("earlyPaymentBonus"),
@@ -1093,6 +1093,12 @@ export default function DashboardScreen() {
               textColor: loyaltyGold,
               badgeBg: loyaltyGoldBadge,
               sub: t("endsFeb28"),
+              highlight: "rgba(255,255,255,0.16)",
+              shade: "rgba(0,0,0,0.14)",
+              iconShell: "rgba(255,255,255,0.12)",
+              iconRim: "rgba(255,255,255,0.18)",
+              footerBg: "rgba(255,255,255,0.08)",
+              footerBorder: "rgba(255,255,255,0.14)",
             },
             {
               id: "2",
@@ -1103,6 +1109,12 @@ export default function DashboardScreen() {
               textColor: "#ffffff",
               badgeBg: "#ffffff20",
               sub: t("endsFeb28"),
+              highlight: "rgba(255,255,255,0.18)",
+              shade: "rgba(116, 55, 4, 0.24)",
+              iconShell: "rgba(255,255,255,0.14)",
+              iconRim: "rgba(255,255,255,0.22)",
+              footerBg: "rgba(255,255,255,0.10)",
+              footerBorder: "rgba(255,255,255,0.14)",
             },
             {
               id: "3",
@@ -1113,6 +1125,12 @@ export default function DashboardScreen() {
               textColor: "#ffffff",
               badgeBg: "#ffffff20",
               sub: t("endsMar31"),
+              highlight: "rgba(255,255,255,0.18)",
+              shade: "rgba(4, 78, 58, 0.26)",
+              iconShell: "rgba(255,255,255,0.14)",
+              iconRim: "rgba(255,255,255,0.22)",
+              footerBg: "rgba(255,255,255,0.10)",
+              footerBorder: "rgba(255,255,255,0.14)",
             },
           ].map((offer) => (
             <TouchableOpacity
@@ -1124,33 +1142,61 @@ export default function DashboardScreen() {
                 {
                   width: offerCardWidth,
                   borderRadius: cardRadius,
-                  padding: isSmallScreen ? 18 : 24,
+                  padding: isSmallScreen ? 18 : 20,
                   backgroundColor: offer.bg,
+                  borderColor: offer.footerBorder,
                   direction: isRTL ? "rtl" : "ltr",
                 },
               ]}
             >
               <View
+                pointerEvents="none"
+                style={[
+                  styles.offerCardHighlight,
+                  { backgroundColor: offer.highlight },
+                ]}
+              />
+              <View
+                pointerEvents="none"
+                style={[
+                  styles.offerCardShade,
+                  { backgroundColor: offer.shade },
+                ]}
+              />
+              <View
                 style={{
                   flexDirection: rowDirection,
-                  alignItems: "center",
+                  alignItems: "flex-start",
                   justifyContent: "space-between",
-                  marginBottom: 12,
+                  marginBottom: 14,
+                  gap: 12,
                 }}
               >
                 <View
                   style={{
                     flexDirection: rowDirection,
                     alignItems: "center",
-                    gap: 8,
+                    gap: 10,
+                    flexShrink: 1,
                   }}
                 >
                   <View
                     style={[
                       styles.offerIcon,
-                      { backgroundColor: offer.badgeBg },
+                      {
+                        backgroundColor: offer.iconShell,
+                        borderColor: offer.iconRim,
+                      },
                     ]}
                   >
+                    <View
+                      pointerEvents="none"
+                      style={styles.offerIconGloss}
+                    />
+                    <View
+                      pointerEvents="none"
+                      style={styles.offerIconShade}
+                    />
                     <Ionicons
                       name={offer.icon}
                       size={20}
@@ -1166,9 +1212,11 @@ export default function DashboardScreen() {
                     <Text
                       style={{
                         fontSize: 11,
-                        fontWeight: "600",
+                        fontWeight: "700",
                         color: offer.textColor,
                         textAlign,
+                        textTransform: "uppercase",
+                        letterSpacing: 0.3,
                       }}
                       numberOfLines={1}
                     >
@@ -1176,14 +1224,43 @@ export default function DashboardScreen() {
                     </Text>
                   </View>
                 </View>
+                <View
+                  style={[
+                    styles.offerPill,
+                    {
+                      backgroundColor: offer.footerBg,
+                      borderColor: offer.footerBorder,
+                    },
+                  ]}
+                >
+                  <Ionicons
+                    name="sparkles-outline"
+                    size={12}
+                    color={offer.textColor}
+                  />
+                  <Text
+                    style={{
+                      fontSize: 11,
+                      fontWeight: "700",
+                      color: offer.textColor,
+                      textAlign,
+                      ...platformTextTight,
+                    }}
+                    numberOfLines={1}
+                  >
+                    Live
+                  </Text>
+                </View>
               </View>
               <Text
                 style={{
-                  fontSize: isSmallScreen ? 16 : 17,
-                  fontWeight: "700",
+                  fontSize: isSmallScreen ? 16 : 18,
+                  fontWeight: "800",
                   color: offer.textColor,
                   textAlign,
                   flexShrink: 1,
+                  lineHeight: isSmallScreen ? 22 : 24,
+                  ...platformTextTight,
                 }}
                 numberOfLines={2}
               >
@@ -1192,15 +1269,71 @@ export default function DashboardScreen() {
               <Text
                 style={{
                   fontSize: 12,
-                  color: offer.textColor + "80",
-                  marginTop: 6,
+                  color: offer.textColor + "CC",
+                  marginTop: 8,
                   textAlign,
                   flexShrink: 1,
+                  lineHeight: 18,
                 }}
-                numberOfLines={1}
+                numberOfLines={2}
               >
                 {offer.sub}
               </Text>
+              <View
+                style={[
+                  styles.offerFooter,
+                  {
+                    backgroundColor: offer.footerBg,
+                    borderColor: offer.footerBorder,
+                  },
+                ]}
+              >
+                <View
+                  style={{
+                    flexDirection: rowDirection,
+                    alignItems: "center",
+                    gap: 6,
+                    flexShrink: 1,
+                  }}
+                >
+                  <Ionicons
+                    name="time-outline"
+                    size={14}
+                    color={offer.textColor}
+                  />
+                  <Text
+                    style={{
+                      fontSize: 11,
+                      fontWeight: "600",
+                      color: offer.textColor,
+                      textAlign,
+                      ...platformTextTight,
+                    }}
+                    numberOfLines={1}
+                  >
+                    Limited-time offer
+                  </Text>
+                </View>
+                <View
+                  style={[
+                    styles.offerActionChip,
+                    { backgroundColor: offer.badgeBg },
+                  ]}
+                >
+                  <Text
+                    style={{
+                      fontSize: 11,
+                      fontWeight: "700",
+                      color: offer.textColor,
+                      textAlign,
+                      ...platformTextTight,
+                    }}
+                    numberOfLines={1}
+                  >
+                    Explore
+                  </Text>
+                </View>
+              </View>
             </TouchableOpacity>
           ))}
         </ScrollView>
@@ -1482,13 +1615,91 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignSelf: "flex-start",
   },
-  offerCard: { overflow: "hidden" },
+  offerCard: {
+    overflow: "hidden",
+    position: "relative",
+    borderWidth: 1,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.18,
+    shadowRadius: 18,
+    elevation: 8,
+    gap: 0,
+  },
+  offerCardHighlight: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: "44%",
+  },
+  offerCardShade: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: "34%",
+  },
   offerIcon: {
     width: 40,
     height: 40,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
+    borderWidth: 1,
+    overflow: "hidden",
   },
-  offerBadge: { paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20 },
+  offerIconGloss: {
+    position: "absolute",
+    top: 2,
+    left: 3,
+    right: 3,
+    height: "36%",
+    borderRadius: 999,
+    backgroundColor: "rgba(255,255,255,0.22)",
+  },
+  offerIconShade: {
+    position: "absolute",
+    left: 3,
+    right: 3,
+    bottom: 3,
+    height: "28%",
+    borderRadius: 999,
+    backgroundColor: "rgba(0,0,0,0.12)",
+  },
+  offerBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.12)",
+  },
+  offerPill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: 999,
+    borderWidth: 1,
+  },
+  offerFooter: {
+    marginTop: 14,
+    borderRadius: 14,
+    borderWidth: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 10,
+  },
+  offerActionChip: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    minWidth: 70,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });
