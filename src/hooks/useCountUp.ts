@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 export function useCountUp(target: number, duration = 1200, startOnMount = true) {
   const [count, setCount] = useState(0);
   const startTime = useRef<number>(0);
-  const rafId = useRef<number>();
+  const rafId = useRef<number | null>(null);
 
   useEffect(() => {
     if (!startOnMount) return;
@@ -16,7 +16,9 @@ export function useCountUp(target: number, duration = 1200, startOnMount = true)
       if (progress < 1) rafId.current = requestAnimationFrame(animate);
     };
     rafId.current = requestAnimationFrame(animate);
-    return () => { if (rafId.current) cancelAnimationFrame(rafId.current); };
+    return () => {
+      if (rafId.current !== null) cancelAnimationFrame(rafId.current);
+    };
   }, [target, duration, startOnMount]);
 
   return count;

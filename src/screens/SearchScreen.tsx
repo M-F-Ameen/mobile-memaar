@@ -15,9 +15,10 @@ import { api } from "@/services/api";
 import ScreenHeader from "@/components/ScreenHeader";
 import type { Unit, Contract, Document } from "@/types";
 import type { RootNavigationProp } from "@/navigation/types";
+import { useRTL } from "@/utils/rtl";
 
 export default function SearchScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const nav = useNavigation<RootNavigationProp>();
   const [query, setQuery] = useState("");
@@ -26,8 +27,14 @@ export default function SearchScreen() {
     contracts: Contract[];
     docs: Document[];
   } | null>(null);
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const {
+    isRTL,
+    direction,
+    rowDirection,
+    textAlign,
+    writingDirection,
+    alignStart,
+  } = useRTL();
 
   const handleSearch = useCallback((text: string) => {
     setQuery(text);
@@ -49,7 +56,7 @@ export default function SearchScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="search-screen"
     >
@@ -77,7 +84,10 @@ export default function SearchScreen() {
             placeholder={t("searchPlaceholder")}
             placeholderTextColor={colors.mutedForeground}
             autoFocus
-            style={[styles.input, { color: colors.foreground, textAlign }]}
+            style={[
+              styles.input,
+              { color: colors.foreground, textAlign, writingDirection },
+            ]}
           />
           {query ? (
             <TouchableOpacity
@@ -132,7 +142,7 @@ export default function SearchScreen() {
               color={colors.primary}
             />
             <View
-              style={{ flex: 1, alignItems: isRTL ? "flex-end" : "flex-start" }}
+              style={{ flex: 1, alignItems: alignStart }}
             >
               <Text
                 style={{
@@ -140,6 +150,7 @@ export default function SearchScreen() {
                   fontWeight: "500",
                   color: colors.foreground,
                   textAlign,
+                  writingDirection,
                 }}
               >
                 {u.code}
@@ -149,6 +160,7 @@ export default function SearchScreen() {
                   fontSize: 12,
                   color: colors.mutedForeground,
                   textAlign,
+                  writingDirection,
                 }}
               >
                 {isRTL ? u.projectAr : u.project}
@@ -169,7 +181,7 @@ export default function SearchScreen() {
               color={colors.primary}
             />
             <View
-              style={{ flex: 1, alignItems: isRTL ? "flex-end" : "flex-start" }}
+              style={{ flex: 1, alignItems: alignStart }}
             >
               <Text
                 style={{
@@ -177,6 +189,7 @@ export default function SearchScreen() {
                   fontWeight: "500",
                   color: colors.foreground,
                   textAlign,
+                  writingDirection,
                 }}
               >
                 {c.number}

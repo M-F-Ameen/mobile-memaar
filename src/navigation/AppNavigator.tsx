@@ -6,9 +6,10 @@ import { StyleSheet, TouchableOpacity, View } from "react-native";
 import type { BottomTabBarButtonProps } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useTheme } from "@/context/ThemeContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { useTheme } from "@/context/ThemeContext";
 import { getShadow } from "@/utils/platformStyles";
+import { useRTL } from "@/utils/rtl";
 import type { RootStackParamList, MainTabParamList } from "./types";
 
 import SplashScreen from "@/screens/SplashScreen";
@@ -172,15 +173,15 @@ function MainTabs() {
 
 export default function AppNavigator() {
   const { colors } = useTheme();
-  const { isRTL } = useLanguage();
+  const { direction, stackAnimation } = useRTL();
 
   return (
-    <NavigationContainer direction={isRTL ? "rtl" : "ltr"}>
+    <NavigationContainer direction={direction}>
       <Stack.Navigator
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: colors.background },
-          animation: "slide_from_right",
+          animation: stackAnimation,
         }}
       >
         <Stack.Screen name="Splash" component={SplashScreen} />

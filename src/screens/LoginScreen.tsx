@@ -11,14 +11,15 @@ import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
+import { useRTL } from "@/utils/rtl";
 
 export default function LoginScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const nav = useNavigation<any>();
   const [showPassword, setShowPassword] = useState(false);
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { direction, rowDirection, textAlign, writingDirection, alignEnd } =
+    useRTL();
 
   return (
     <View
@@ -26,7 +27,7 @@ export default function LoginScreen() {
         styles.container,
         {
           backgroundColor: colors.background,
-          direction: isRTL ? "rtl" : "ltr",
+          direction,
         },
       ]}
       testID="login-screen"
@@ -79,6 +80,7 @@ export default function LoginScreen() {
                   {
                     color: colors.foreground,
                     textAlign,
+                    writingDirection,
                   },
                 ]}
               />
@@ -120,6 +122,7 @@ export default function LoginScreen() {
                     color: colors.foreground,
                     flex: 1,
                     textAlign,
+                    writingDirection,
                   },
                 ]}
               />
@@ -133,7 +136,7 @@ export default function LoginScreen() {
             </View>
           </View>
           <TouchableOpacity
-            style={{ alignSelf: isRTL ? "flex-start" : "flex-end" }}
+            style={{ alignSelf: alignEnd }}
           >
             <Text style={[styles.forgot, { color: colors.primary }]}>
               {t("forgotPassword")}

@@ -13,6 +13,7 @@ import IconActionButton from "@/components/IconActionButton";
 import ScreenHeader from "@/components/ScreenHeader";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
+import { getRTLProps, useRTL } from "@/utils/rtl";
 
 type OfferDefinition = {
   id: string;
@@ -37,8 +38,8 @@ const NOTIFICATION_BADGE_COUNT = 3;
 const CLOCK_ROTATION_DURATION_MS = 2200;
 
 function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { direction, rowDirection, textAlign, writingDirection, forwardIcon } =
+    getRTLProps(isRTL);
 
   return (
     <TouchableOpacity
@@ -47,7 +48,7 @@ function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
         styles.card,
         {
           backgroundColor: offer.backgroundColor,
-          direction: isRTL ? "rtl" : "ltr",
+          direction,
         },
       ]}
     >
@@ -70,7 +71,7 @@ function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
       <View
         style={[
           styles.cardHeaderRow,
-          { direction: isRTL ? "rtl" : "ltr" },
+          { direction },
         ]}
       >
         <View style={[styles.cardHeaderStart, { flexDirection: rowDirection }]}>
@@ -99,7 +100,7 @@ function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
             styles.badge,
             {
               backgroundColor: offer.textColor + "18",
-              marginLeft: "auto",
+              marginStart: "auto",
             },
           ]}
         >
@@ -115,7 +116,7 @@ function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
           {
             color: offer.textColor,
             textAlign,
-            writingDirection: isRTL ? "rtl" : "ltr",
+            writingDirection,
           },
         ]}
       >
@@ -128,7 +129,7 @@ function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
           {
             color: offer.textColor + "d6",
             textAlign,
-            writingDirection: isRTL ? "rtl" : "ltr",
+            writingDirection,
           },
         ]}
       >
@@ -140,7 +141,7 @@ function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
           styles.cardFooterRow,
           {
             flexDirection: rowDirection,
-            direction: isRTL ? "rtl" : "ltr",
+            direction,
           },
         ]}
       >
@@ -158,7 +159,7 @@ function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
               {
                 color: offer.textColor + "b8",
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
@@ -173,14 +174,14 @@ function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
               {
                 color: offer.textColor,
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
             {isRTL ? "التفاصيل" : "Details"}
           </Text>
           <Ionicons
-            name={isRTL ? "arrow-back" : "arrow-forward"}
+            name={forwardIcon}
             size={14}
             color={offer.textColor}
           />
@@ -191,10 +192,11 @@ function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
 }
 
 export default function OffersScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const nav = useNavigation<any>();
   const clockRotation = useRef(new Animated.Value(0)).current;
+  const { isRTL, direction, badgeAlign } = useRTL();
 
   useEffect(() => {
     const rotationLoop = Animated.loop(
@@ -259,7 +261,7 @@ export default function OffersScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="offers-screen"
     >
@@ -276,7 +278,7 @@ export default function OffersScreen() {
             badgeCount={NOTIFICATION_BADGE_COUNT}
             badgeBackgroundColor="#d71920"
             badgeTextColor="#fff"
-            badgeAlign={isRTL ? "left" : "right"}
+            badgeAlign={badgeAlign}
           />
         }
       />
@@ -286,7 +288,7 @@ export default function OffersScreen() {
           padding: 20,
           gap: 20,
           paddingBottom: 100,
-          direction: isRTL ? "rtl" : "ltr",
+          direction,
         }}
       >
         {offers.map((offer) => (

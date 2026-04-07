@@ -1,7 +1,7 @@
 import React from "react";
 import { Modal, View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { useTheme } from "@/context/ThemeContext";
-import { useLanguage } from "@/context/LanguageContext";
+import { useRTL } from "@/utils/rtl";
 
 interface Props {
   visible: boolean;
@@ -23,9 +23,7 @@ export default function ConfirmDialog({
   onCancel,
 }: Props) {
   const { colors } = useTheme();
-  const { isRTL } = useLanguage();
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { rowDirection, textAlign, writingDirection } = useRTL();
 
   return (
     <Modal
@@ -36,13 +34,15 @@ export default function ConfirmDialog({
     >
       <View style={styles.overlay}>
         <View style={[styles.card, { backgroundColor: colors.card }]}>
-          <Text style={[styles.title, { color: colors.foreground, textAlign }]}>
+          <Text
+            style={[styles.title, { color: colors.foreground, textAlign, writingDirection }]}
+          >
             {title}
           </Text>
           <Text
             style={[
               styles.message,
-              { color: colors.mutedForeground, textAlign },
+              { color: colors.mutedForeground, textAlign, writingDirection },
             ]}
           >
             {message}

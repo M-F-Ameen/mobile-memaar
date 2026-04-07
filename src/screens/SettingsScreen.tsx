@@ -13,30 +13,29 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { APP_VERSION } from "@/constants";
+import { useRTL } from "@/utils/rtl";
 
 export default function SettingsScreen() {
-  const { t, lang, setLang, isRTL } = useLanguage();
+  const { t, lang, setLang } = useLanguage();
   const { isDark, toggleTheme, colors } = useTheme();
   const insets = useSafeAreaInsets();
   const nav = useNavigation<any>();
   const [pushNotif, setPushNotif] = useState(true);
   const [emailNotif, setEmailNotif] = useState(true);
-
-  // RTL/LTR layout helpers
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
-  const alignStart = isRTL ? "flex-end" : "flex-start";
-  const marginStart = isRTL ? "marginLeft" : "marginRight";
-  const marginEnd = isRTL ? "marginRight" : "marginLeft";
-  const paddingStart = isRTL ? "paddingLeft" : "paddingRight";
-  const paddingEnd = isRTL ? "paddingRight" : "paddingLeft";
+  const {
+    direction,
+    rowDirection,
+    textAlign,
+    backIcon,
+    chevronForwardIcon,
+  } = useRTL();
 
   return (
     <View
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="settings-screen"
     >
@@ -46,7 +45,7 @@ export default function SettingsScreen() {
           {
             paddingTop: insets.top + 14,
             flexDirection: rowDirection,
-            direction: isRTL ? "rtl" : "ltr",
+            direction,
           },
         ]}
       >
@@ -55,7 +54,7 @@ export default function SettingsScreen() {
           style={[styles.backBtn, { backgroundColor: colors.muted }]}
         >
           <Ionicons
-            name={isRTL ? "arrow-back" : "arrow-back"}
+            name={backIcon}
             size={22}
             color={colors.foreground}
           />
@@ -72,7 +71,7 @@ export default function SettingsScreen() {
           padding: 20,
           gap: 20,
           paddingBottom: 100,
-          direction: isRTL ? "rtl" : "ltr",
+          direction,
         }}
       >
         <View
@@ -81,7 +80,7 @@ export default function SettingsScreen() {
             {
               backgroundColor: colors.card,
               borderColor: colors.border,
-              direction: isRTL ? "rtl" : "ltr",
+              direction,
             },
           ]}
         >
@@ -104,7 +103,7 @@ export default function SettingsScreen() {
                   flexDirection: rowDirection,
                   backgroundColor:
                     lang === l ? colors.primary + "15" : "transparent",
-                  direction: isRTL ? "rtl" : "ltr",
+                  direction,
                 },
               ]}
             >
@@ -150,7 +149,7 @@ export default function SettingsScreen() {
             {
               backgroundColor: colors.card,
               borderColor: colors.border,
-              direction: isRTL ? "rtl" : "ltr",
+              direction,
             },
           ]}
         >
@@ -170,7 +169,7 @@ export default function SettingsScreen() {
               {
                 backgroundColor: isDark ? colors.primary : colors.card,
                 borderColor: isDark ? colors.primary : colors.border,
-                direction: isRTL ? "rtl" : "ltr",
+                direction,
                 shadowColor: isDark ? colors.primary : "#000",
               },
             ]}
@@ -253,7 +252,7 @@ export default function SettingsScreen() {
             {
               backgroundColor: colors.card,
               borderColor: colors.border,
-              direction: isRTL ? "rtl" : "ltr",
+              direction,
             },
           ]}
         >
@@ -273,7 +272,7 @@ export default function SettingsScreen() {
               {
                 backgroundColor: pushNotif ? colors.primary : colors.card,
                 borderColor: pushNotif ? colors.primary : "#ffcccc",
-                direction: isRTL ? "rtl" : "ltr",
+                direction,
                 shadowColor: pushNotif ? colors.primary : "#000",
               },
             ]}
@@ -358,7 +357,7 @@ export default function SettingsScreen() {
               {
                 backgroundColor: emailNotif ? colors.primary : colors.card,
                 borderColor: emailNotif ? colors.primary : colors.border,
-                direction: isRTL ? "rtl" : "ltr",
+                direction,
                 shadowColor: emailNotif ? colors.primary : "#000",
               },
             ]}
@@ -443,7 +442,7 @@ export default function SettingsScreen() {
             {
               backgroundColor: colors.card,
               borderColor: colors.border,
-              direction: isRTL ? "rtl" : "ltr",
+              direction,
             },
           ]}
         >
@@ -467,7 +466,7 @@ export default function SettingsScreen() {
               {t("privacyPolicy")}
             </Text>
             <Ionicons
-              name={isRTL ? "chevron-back" : "chevron-forward"}
+              name={chevronForwardIcon}
               size={20}
               color={colors.mutedForeground}
             />

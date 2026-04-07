@@ -1,8 +1,8 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useTheme } from "@/context/ThemeContext";
-import { useLanguage } from "@/context/LanguageContext";
 import { platformTextTight } from "@/utils/platformStyles";
+import { useRTL } from "@/utils/rtl";
 
 interface Props {
   status: string;
@@ -11,8 +11,7 @@ interface Props {
 
 export default function StatusBadge({ status, label }: Props) {
   const { colors } = useTheme();
-  const { isRTL } = useLanguage();
-  const textAlign = isRTL ? "right" : "left";
+  const { rowDirection, textAlign, writingDirection, alignStart } = useRTL();
   const colorMap: Record<string, { bg: string; border: string; text: string }> = {
     active: {
       bg: colors.success + "1f",
@@ -70,14 +69,15 @@ export default function StatusBadge({ status, label }: Props) {
         {
           backgroundColor: c.bg,
           borderColor: c.border,
-          flexDirection: isRTL ? "row-reverse" : "row",
+          flexDirection: rowDirection,
+          alignSelf: alignStart,
         },
       ]}
       testID={`status-badge-${normalizedStatus}`}
     >
       <View style={[styles.dot, { backgroundColor: c.text }]} />
       <Text
-        style={[styles.text, { color: c.text, textAlign, writingDirection: isRTL ? "rtl" : "ltr" }]}
+        style={[styles.text, { color: c.text, textAlign, writingDirection }]}
         numberOfLines={1}
       >
         {label}
@@ -94,7 +94,6 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: 999,
     borderWidth: 1,
-    alignSelf: "flex-start",
   },
   dot: {
     width: 6,

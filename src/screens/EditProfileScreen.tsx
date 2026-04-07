@@ -13,15 +13,16 @@ import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
 import ScreenHeader from "@/components/ScreenHeader";
 import type { User } from "@/types";
+import { useRTL } from "@/utils/rtl";
 
 export default function EditProfileScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const [user, setUser] = useState<User | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const textAlign = isRTL ? "right" : "left";
+  const { direction, textAlign, writingDirection } = useRTL();
 
   useEffect(() => {
     api.getUser().then((data) => {
@@ -39,7 +40,7 @@ export default function EditProfileScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="edit-profile-screen"
     >
@@ -98,6 +99,7 @@ export default function EditProfileScreen() {
                   borderColor: colors.border,
                   color: colors.foreground,
                   textAlign,
+                  writingDirection,
                 },
               ]}
             />
@@ -125,6 +127,7 @@ export default function EditProfileScreen() {
                 borderColor: colors.border,
                 color: colors.mutedForeground,
                 textAlign,
+                writingDirection,
               },
             ]}
           />

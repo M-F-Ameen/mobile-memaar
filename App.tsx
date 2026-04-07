@@ -5,14 +5,15 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Toast from "react-native-toast-message";
 import { ThemeProvider } from "@/context/ThemeContext";
-import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 import AppNavigator from "@/navigation/AppNavigator";
+import { useRTL } from "@/utils/rtl";
 
 function AppContent() {
-  const { isRTL } = useLanguage();
+  const { direction } = useRTL();
 
   return (
-    <View style={{ flex: 1, direction: isRTL ? "rtl" : "ltr" }}>
+    <View style={{ flex: 1, direction }}>
       <StatusBar style="auto" />
       <AppNavigator />
       <Toast />

@@ -13,13 +13,19 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import ScreenHeader from "@/components/ScreenHeader";
 import { SUPPORT_EMAIL } from "@/constants";
+import { useRTL } from "@/utils/rtl";
 
 export default function SupportScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const {
+    direction,
+    rowDirection,
+    textAlign,
+    writingDirection,
+    alignStart,
+  } = useRTL();
   const faqs = Array.from({ length: 5 }, (_, i) => ({
     q: t(`faqQ${i + 1}`),
     a: t(`faqA${i + 1}`),
@@ -30,7 +36,7 @@ export default function SupportScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="support-screen"
     >
@@ -154,6 +160,7 @@ export default function SupportScreen() {
                     color: colors.foreground,
                     flex: 1,
                     textAlign,
+                    writingDirection,
                   }}
                 >
                   {faq.q}
@@ -172,6 +179,7 @@ export default function SupportScreen() {
                     marginTop: 8,
                     lineHeight: 20,
                     textAlign,
+                    writingDirection,
                   }}
                 >
                   {faq.a}
@@ -208,6 +216,7 @@ export default function SupportScreen() {
                 borderColor: colors.border,
                 color: colors.foreground,
                 textAlign,
+                writingDirection,
               },
             ]}
           />
@@ -239,6 +248,7 @@ export default function SupportScreen() {
                 height: 80,
                 textAlignVertical: "top",
                 textAlign,
+                writingDirection,
               },
             ]}
           />
@@ -280,7 +290,7 @@ export default function SupportScreen() {
               color={colors.primaryForeground}
             />
           </View>
-          <View style={{ alignItems: isRTL ? "flex-end" : "flex-start" }}>
+          <View style={{ alignItems: alignStart }}>
             <Text
               style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
             >

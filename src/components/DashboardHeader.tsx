@@ -4,6 +4,7 @@ import type { ThemeColors } from "@/constants/theme";
 import IconActionButton from "@/components/IconActionButton";
 import UserAvatar from "@/components/UserAvatar";
 import { platformTextTight } from "@/utils/platformStyles";
+import { getRTLProps } from "@/utils/rtl";
 
 interface DashboardHeaderProps {
   isRTL: boolean;
@@ -34,7 +35,8 @@ export default function DashboardHeader({
   onSearchPress,
   onNotificationsPress,
 }: DashboardHeaderProps) {
-  const rowDirection = isRTL ? "row-reverse" : "row";
+  const { rowDirection, textAlign, writingDirection, badgeAlign } =
+    getRTLProps(isRTL);
 
   const profileBlock = (
     <View style={[styles.profileBlock, { flexDirection: rowDirection }]}>
@@ -44,8 +46,8 @@ export default function DashboardHeader({
           styles.greeting,
           {
             color: colors.foreground,
-            textAlign: isRTL ? "right" : "left",
-            writingDirection: isRTL ? "rtl" : "ltr",
+            textAlign,
+            writingDirection,
             maxWidth: greetingMaxWidth,
           },
         ]}
@@ -75,7 +77,7 @@ export default function DashboardHeader({
         badgeCount={notificationCount}
         badgeBackgroundColor={notificationBadgeColor ?? colors.accent}
         badgeTextColor={notificationBadgeTextColor ?? colors.accentForeground}
-        badgeAlign={isRTL ? "left" : "right"}
+        badgeAlign={badgeAlign}
       />
     </View>
   );

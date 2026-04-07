@@ -21,17 +21,24 @@ import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
 import type { User } from "@/types";
 import type { RootNavigationProp } from "@/navigation/types";
+import { useRTL } from "@/utils/rtl";
 
 export default function ProfileScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const nav = useNavigation<RootNavigationProp>();
   const { width } = useWindowDimensions();
   const [user, setUser] = useState<User | null>(null);
 
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const {
+    isRTL,
+    direction,
+    rowDirection,
+    textAlign,
+    writingDirection,
+    badgeAlign,
+  } = useRTL();
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
 
@@ -83,7 +90,7 @@ export default function ProfileScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       contentContainerStyle={{
         paddingBottom: 100,
@@ -116,7 +123,7 @@ export default function ProfileScreen() {
               {
                 color: colors.foreground,
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
@@ -128,7 +135,7 @@ export default function ProfileScreen() {
               {
                 color: colors.mutedForeground,
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
@@ -145,7 +152,7 @@ export default function ProfileScreen() {
             badgeCount={3}
             badgeBackgroundColor="#d71920"
             badgeTextColor="#fff"
-            badgeAlign={isRTL ? "left" : "right"}
+            badgeAlign={badgeAlign}
           />
         </View>
       </View>
@@ -193,7 +200,7 @@ export default function ProfileScreen() {
               {
                 color: colors.destructive,
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
