@@ -13,21 +13,32 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "app.lovable.memaar",
-      "statusBar": {
-        "style": "dark"
-      }
+      "bundleIdentifier": "app.lovable.memaar"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0a0a0a"
       },
-      "package": "app.lovable.memaar",
-      "statusBar": {
-        "barStyle": "dark-content"
-      }
+      "package": "app.lovable.memaar"
     },
-    "plugins": ["expo-font"]
+    "plugins": [
+      "expo-font",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableBundleCompression": true,
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "e3a32368-f4ac-40d6-af11-80a9d7473e7a"
+      }
+    }
   }
 }
