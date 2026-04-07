@@ -4,7 +4,7 @@
     "slug": "memaar-degla",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/app-icon-launcher.png",
+    "icon": "./assets/app-icon.png",
     "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/splash-icon.png",
@@ -13,18 +13,18 @@
     },
     "ios": {
       "supportsTablet": true,
-      "icon": "./assets/app-icon-launcher.png",
+      "icon": "./assets/app-icon.png",
       "bundleIdentifier": "app.lovable.memaar"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/app-icon-adaptive-foreground.png",
-        "backgroundColor": "#0a0a0a"
+        "foregroundImage": "./assets/app-icon-android-foreground.png",
+        "backgroundColor": "#000000"
       },
       "package": "app.lovable.memaar"
     },
     "web": {
-      "favicon": "./assets/app-icon-launcher.png"
+      "favicon": "./assets/app-icon.png"
     },
     "plugins": [
       "expo-font",
