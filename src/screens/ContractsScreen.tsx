@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
+import IconActionButton from "@/components/IconActionButton";
 import ContractCard from "@/components/contracts/ContractCard";
 import ScreenHeader from "@/components/ScreenHeader";
 import { useLanguage } from "@/context/LanguageContext";
@@ -76,7 +77,31 @@ export default function ContractsScreen() {
       }}
       testID="contracts-screen"
     >
-      <ScreenHeader title={t("myContracts")} />
+      <ScreenHeader
+        title={t("myContracts")}
+        rightAction={
+          <View style={[styles.headerActions, { flexDirection: rowDirection }]}>
+            <IconActionButton
+              icon="search-outline"
+              onPress={() => nav.navigate("Search")}
+              iconColor={colors.foreground}
+              boxed={false}
+              testID="contracts-search-button"
+            />
+            <IconActionButton
+              icon="notifications-outline"
+              onPress={() => nav.navigate("Notifications")}
+              iconColor={colors.foreground}
+              boxed={false}
+              testID="contracts-notifications-button"
+              badgeCount={3}
+              badgeBackgroundColor="#d71920"
+              badgeTextColor="#fff"
+              badgeAlign={isRTL ? "left" : "right"}
+            />
+          </View>
+        }
+      />
       <ScrollView
         contentContainerStyle={{
           paddingHorizontal: horizontalPadding,
@@ -188,6 +213,9 @@ export default function ContractsScreen() {
 }
 
 const styles = StyleSheet.create({
+  headerActions: {
+    gap: 12,
+  },
   heroCard: {
     marginTop: 6,
     borderRadius: 26,
