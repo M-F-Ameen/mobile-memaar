@@ -6,6 +6,7 @@ import {
   View,
   type ImageSourcePropType,
 } from "react-native";
+import { getShadow } from "@/utils/platformStyles";
 
 interface UserAvatarProps {
   size?: number;
@@ -22,33 +23,79 @@ export default function UserAvatar({
   testID,
   source = DEFAULT_USER_IMAGE,
 }: UserAvatarProps) {
+  const shellSize = size + 8;
   const avatar = (
-    <Image
-      source={source}
+    <View
       style={[
-        styles.image,
+        styles.shell,
         {
-          width: size,
-          height: size,
-          borderRadius: size / 2,
+          width: shellSize,
+          height: shellSize,
+          borderRadius: shellSize / 2,
         },
       ]}
-    />
+    >
+      <View style={styles.shellHighlight} pointerEvents="none" />
+      <View style={styles.shellShadow} pointerEvents="none" />
+      <Image
+        source={source}
+        style={[
+          styles.image,
+          {
+            width: size,
+            height: size,
+            borderRadius: size / 2,
+          },
+        ]}
+      />
+    </View>
   );
 
   if (!onPress) return <View testID={testID}>{avatar}</View>;
 
   return (
-    <TouchableOpacity onPress={onPress} testID={testID}>
+    <TouchableOpacity onPress={onPress} testID={testID} activeOpacity={0.9}>
       {avatar}
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
+  shell: {
+    backgroundColor: "#f6f8fd",
+    borderWidth: 1,
+    borderColor: "#d6deeb",
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
+    position: "relative",
+    ...getShadow("icon"),
+  },
+  shellHighlight: {
+    position: "absolute",
+    top: 2,
+    left: 4,
+    width: "52%",
+    height: "30%",
+    borderRadius: 99,
+    backgroundColor: "rgba(255,255,255,0.85)",
+    opacity: 0.9,
+  },
+  shellShadow: {
+    position: "absolute",
+    bottom: 2,
+    right: 4,
+    width: "54%",
+    height: "32%",
+    borderRadius: 99,
+    backgroundColor: "rgba(66,86,126,0.24)",
+    opacity: 0.6,
+  },
   image: {
     width: 32,
     height: 32,
     borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.55)",
   },
 });

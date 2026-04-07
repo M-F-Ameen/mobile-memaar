@@ -200,7 +200,7 @@ export default function DashboardScreen() {
   const textAlign = isRTL ? "right" : "left";
   const alignStart = isRTL ? "flex-end" : "flex-start";
   const firstName = (isRTL ? user.nameAr : user.name).split(" ")[0];
-  const greeting = `${t("welcomeBack")} ${firstName}`;
+  const greeting = `${t("welcomeShort")} ${firstName}`;
   const isSmallScreen = screenWidth < 360;
   const isCompactScreen = screenWidth < 340;
   const isLargeScreen = screenWidth >= 430;

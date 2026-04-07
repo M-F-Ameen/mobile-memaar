@@ -14,6 +14,7 @@ interface LanguageContextType {
 const translations: Record<Language, Record<string, string>> = {
   en: {
     welcomeBack: "Welcome back,",
+    welcomeShort: "Welcome",
     skip: "Skip",
     next: "Next",
     getStarted: "Get Started",
@@ -219,6 +220,7 @@ const translations: Record<Language, Record<string, string>> = {
   },
   ar: {
     welcomeBack: "مرحباً بعودتك،",
+    welcomeShort: "\u0645\u0631\u062d\u0628\u0627\u064b",
     skip: "تخطي",
     next: "التالي",
     getStarted: "ابدأ الآن",
@@ -498,3 +500,5 @@ export const useLanguage = () => {
   if (!ctx) throw new Error("useLanguage must be used within LanguageProvider");
   return ctx;
 };
+
+
