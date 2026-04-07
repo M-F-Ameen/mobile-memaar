@@ -40,6 +40,7 @@ export default function DashboardScreen() {
   const statsAnim = useRef(new Animated.Value(0)).current;
   const quickActionsAnim = useRef(new Animated.Value(0)).current;
   const offersAnim = useRef(new Animated.Value(0)).current;
+  const statDotPulseAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     api.getUser().then((data) => {
@@ -70,6 +71,29 @@ export default function DashboardScreen() {
       ]).start();
     });
   }, []);
+
+  useEffect(() => {
+    const pulseLoop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(statDotPulseAnim, {
+          toValue: 1,
+          duration: 850,
+          useNativeDriver: true,
+        }),
+        Animated.timing(statDotPulseAnim, {
+          toValue: 0,
+          duration: 850,
+          useNativeDriver: true,
+        }),
+      ]),
+    );
+
+    pulseLoop.start();
+
+    return () => {
+      pulseLoop.stop();
+    };
+  }, [statDotPulseAnim]);
 
   const pointsCount = useCountUp(
     user?.points ?? 0,
@@ -173,7 +197,6 @@ export default function DashboardScreen() {
       testID: "stat-units",
       icon: "business-outline" as const,
       value: unitsCount,
-      label: t("units"),
       eyebrow: t("myUnits"),
       onPress: () => nav.navigate("MainTabs", { screen: "Units" }),
       backgroundColor: isDark ? "#232a36" : "#ffffff",
@@ -182,7 +205,6 @@ export default function DashboardScreen() {
       iconBorderColor: isDark ? "rgba(196,165,90,0.36)" : "rgba(196,165,90,0.26)",
       iconColor: navHomeGold,
       valueColor: colors.foreground,
-      labelColor: isDark ? "#b8c0cf" : "#6a7280",
       accentColor: navHomeGold,
       accentSoft: isDark ? "rgba(196,165,90,0.28)" : "rgba(196,165,90,0.24)",
       metaTextColor: isDark ? "#f5e7be" : "#5a4320",
@@ -197,7 +219,6 @@ export default function DashboardScreen() {
       testID: "stat-contracts",
       icon: "document-text-outline" as const,
       value: contractsCount,
-      label: t("contracts"),
       eyebrow: t("myContracts"),
       onPress: () => nav.navigate("Contracts"),
       backgroundColor: isDark ? "#2b2418" : "#fff8ec",
@@ -206,7 +227,6 @@ export default function DashboardScreen() {
       iconBorderColor: isDark ? "rgba(196,165,90,0.40)" : "rgba(196,165,90,0.30)",
       iconColor: navHomeGold,
       valueColor: colors.foreground,
-      labelColor: isDark ? "#c8bd9e" : "#8f7a49",
       accentColor: navHomeGold,
       accentSoft: isDark ? "rgba(196,165,90,0.32)" : "rgba(196,165,90,0.26)",
       metaTextColor: isDark ? "#f7e8bf" : "#4f3a16",
@@ -518,21 +538,6 @@ export default function DashboardScreen() {
                   { flexDirection: rowDirection, marginBottom: isSmallScreen ? 8 : 10 },
                 ]}
               >
-                <View style={[styles.statHeadingBlock, { alignItems: alignStart }]}>
-                  <Text
-                    style={[
-                      styles.statLabelModern,
-                      {
-                        color: card.labelColor,
-                        textAlign,
-                        writingDirection: isRTL ? "rtl" : "ltr",
-                      },
-                    ]}
-                    numberOfLines={1}
-                  >
-                    {card.label}
-                  </Text>
-                </View>
                 <View style={[styles.statIconGroup, { flexDirection: rowDirection }]}>
                   <View
                     style={[
@@ -606,9 +611,28 @@ export default function DashboardScreen() {
                   },
                 ]}
               >
-                <View
-                  style={[styles.statMetaDot, { backgroundColor: card.accentColor }]}
-                />
+                <View style={styles.statMetaDotWrap}>
+                  <Animated.View
+                    style={[
+                      styles.statMetaDotPulse,
+                      {
+                        opacity: statDotPulseAnim.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [0.2, 0.7],
+                        }),
+                        transform: [
+                          {
+                            scale: statDotPulseAnim.interpolate({
+                              inputRange: [0, 1],
+                              outputRange: [0.85, 1.9],
+                            }),
+                          },
+                        ],
+                      },
+                    ]}
+                  />
+                  <View style={styles.statMetaDot} />
+                </View>
                 <Text
                   style={{
                     fontSize: 12,
@@ -1112,19 +1136,8 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   statCardHeader: {
-    justifyContent: "space-between",
+    justifyContent: "flex-end",
     alignItems: "center",
-  },
-  statHeadingBlock: {
-    flex: 1,
-    minWidth: 0,
-    gap: 0,
-    paddingEnd: 10,
-  },
-  statLabelModern: {
-    fontSize: 14,
-    fontWeight: "700",
-    ...platformTextTight,
   },
   statCardBottom: {
     justifyContent: "flex-start",
@@ -1132,7 +1145,7 @@ const styles = StyleSheet.create({
   },
   statIconGroup: {
     alignItems: "center",
-    gap: 8,
+    gap: 12,
   },
   statActionButton: {
     borderRadius: 999,
@@ -1153,10 +1166,24 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 6,
   },
+  statMetaDotWrap: {
+    width: 10,
+    height: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  statMetaDotPulse: {
+    position: "absolute",
+    width: 10,
+    height: 10,
+    borderRadius: 999,
+    backgroundColor: "rgba(46, 204, 113, 0.34)",
+  },
   statMetaDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
+    backgroundColor: "#2ecc71",
   },
   section: {},
   sectionTitle: { fontWeight: "700", marginBottom: 16 },
