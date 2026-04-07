@@ -307,21 +307,72 @@ export default function DashboardScreen() {
             </Text>
           </View>
         </View>
-        <Text
-          style={{
-            fontSize: pointsFontSize,
-            fontWeight: "700",
-            color: colors.primaryForeground,
-            marginTop: 8,
-            textAlign,
-            ...platformTextTight,
-          }}
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.75}
+        <View
+          style={[
+            styles.points3DContainer,
+            { marginTop: 8, minHeight: pointsFontSize * 1.15 },
+          ]}
+        >
+          <Text
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: 0,
+              fontSize: pointsFontSize,
+              fontWeight: "800",
+              color: isDark
+                ? "rgba(0,0,0,0.48)"
+                : "rgba(13,24,44,0.38)",
+              textAlign,
+              letterSpacing: 0.4,
+              transform: [{ translateY: 2 }],
+              ...platformTextTight,
+            }}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.75}
           >
             {pointsCount.toLocaleString()}
           </Text>
+          <Text
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: 0,
+              fontSize: pointsFontSize,
+              fontWeight: "800",
+              color: isDark
+                ? "rgba(255,255,255,0.28)"
+                : "rgba(255,255,255,0.58)",
+              textAlign,
+              letterSpacing: 0.4,
+              transform: [{ translateY: -1 }],
+              ...platformTextTight,
+            }}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.75}
+          >
+            {pointsCount.toLocaleString()}
+          </Text>
+          <Text
+            style={{
+              fontSize: pointsFontSize,
+              fontWeight: "800",
+              color: colors.primaryForeground,
+              textAlign,
+              letterSpacing: 0.4,
+              ...platformTextTight,
+            }}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.75}
+          >
+            {pointsCount.toLocaleString()}
+          </Text>
+        </View>
         <Text
           style={{
             fontSize: 14,
@@ -900,6 +951,10 @@ const styles = StyleSheet.create({
   loyaltyCard: {
     marginTop: 8,
     overflow: "hidden",
+  },
+  points3DContainer: {
+    position: "relative",
+    justifyContent: "center",
   },
   tierBadge: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 20 },
   pendingBadge: {
