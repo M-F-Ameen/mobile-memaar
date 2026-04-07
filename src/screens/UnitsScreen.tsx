@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
+import { ScrollView, View, useWindowDimensions } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import IconActionButton from "@/components/IconActionButton";
 import ScreenHeader from "@/components/ScreenHeader";
@@ -19,8 +19,6 @@ export default function UnitsScreen() {
   const [loading, setLoading] = useState(true);
   const [units, setUnits] = useState<Unit[]>([]);
 
-  const textAlign = isRTL ? "right" : "left";
-  const rowDirection = isRTL ? "row-reverse" : "row";
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
 
@@ -93,5 +91,3 @@ export default function UnitsScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({});
