@@ -91,8 +91,8 @@ export default function ProfileScreen() {
   const headerTitleBlock = (
     <View
       style={[
-        styles.headerCenter,
-        isRTL ? styles.headerCenterRtl : null,
+        styles.headerTitleSlot,
+        isRTL ? styles.headerTitleSlotRtl : styles.headerTitleSlotLtr,
       ]}
     >
       <Text
@@ -123,7 +123,12 @@ export default function ProfileScreen() {
   );
 
   const headerIcons = (
-    <View style={[styles.headerIcons, { flexDirection: rowDirection }]}>
+    <View
+      style={[
+        styles.headerActions,
+        isRTL ? styles.headerActionsRtl : styles.headerActionsLtr,
+      ]}
+    >
       <IconActionButton
         icon="settings-outline"
         onPress={() => nav.navigate("Settings")}
@@ -163,38 +168,22 @@ export default function ProfileScreen() {
           styles.header,
           {
             paddingTop: insets.top + 16,
+            direction: "ltr",
           },
         ]}
       >
         {isRTL ? (
           <>
-            {headerIcons}
+            <View style={[styles.headerActionsSlot, styles.headerActionsSlotRtl]}>
+              {headerIcons}
+            </View>
             {headerTitleBlock}
           </>
         ) : (
           <>
-            <View style={styles.headerSide}>
-              <IconActionButton
-                icon="settings-outline"
-                onPress={() => nav.navigate("Settings")}
-                backgroundColor={colors.muted}
-                iconColor={colors.foreground}
-                testID="settings-button"
-              />
-            </View>
             {headerTitleBlock}
-            <View style={styles.headerSide}>
-              <IconActionButton
-                icon="notifications-outline"
-                onPress={() => nav.navigate("Notifications")}
-                iconColor={colors.foreground}
-                boxed={false}
-                testID="profile-notifications-button"
-                badgeCount={3}
-                badgeBackgroundColor="#d71920"
-                badgeTextColor="#fff"
-                badgeAlign={badgeAlign}
-              />
+            <View style={[styles.headerActionsSlot, styles.headerActionsSlotLtr]}>
+              {headerIcons}
             </View>
           </>
         )}
@@ -263,24 +252,35 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingBottom: 12,
   },
-  headerSide: {
-    width: 56,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  headerCenter: {
+  headerTitleSlot: {
     flex: 1,
     gap: 4,
   },
-  headerCenterRtl: {
-    alignItems: "flex-end",
-    alignSelf: "stretch",
+  headerTitleSlotLtr: {
+    alignItems: "flex-start",
   },
-  headerIcons: {
-    width: 96,
+  headerTitleSlotRtl: {
+    alignItems: "flex-end",
+  },
+  headerActionsSlot: {
+    flexShrink: 0,
+    justifyContent: "center",
+  },
+  headerActionsSlotLtr: {
+    alignItems: "flex-end",
+  },
+  headerActionsSlotRtl: {
+    alignItems: "flex-start",
+  },
+  headerActions: {
     alignItems: "center",
-    justifyContent: "flex-start",
     gap: 12,
+  },
+  headerActionsLtr: {
+    flexDirection: "row",
+  },
+  headerActionsRtl: {
+    flexDirection: "row-reverse",
   },
   headerTitle: {
     fontSize: 22,

@@ -141,10 +141,10 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   profileSlotRtl: {
-    alignItems: "flex-start",
+    alignItems: "flex-end",
   },
   actionsSlot: {
-    minWidth: 92,
+    flexShrink: 0,
     justifyContent: "center",
   },
   actionsSlotRtl: {
@@ -171,6 +171,7 @@ const styles = StyleSheet.create({
     ...platformTextTight,
   },
   actionsBlock: {
+    alignItems: "center",
     gap: 12,
   },
   actionsBlockLtr: {
