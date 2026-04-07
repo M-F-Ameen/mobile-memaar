@@ -12,6 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import ScreenHeader from "@/components/ScreenHeader";
+import IconActionButton from "@/components/IconActionButton";
 
 export default function OffersScreen() {
   const { t, isRTL } = useLanguage();
@@ -90,7 +91,23 @@ export default function OffersScreen() {
       }}
       testID="offers-screen"
     >
-      <ScreenHeader title={t("offersAndCampaigns")} showBack={false} />
+      <ScreenHeader
+        title={t("offersAndCampaigns")}
+        showBack={false}
+        rightAction={
+          <IconActionButton
+            icon="notifications-outline"
+            onPress={() => nav.navigate("Notifications")}
+            iconColor={colors.foreground}
+            boxed={false}
+            testID="offers-notifications-button"
+            badgeCount={3}
+            badgeBackgroundColor="#d71920"
+            badgeTextColor="#fff"
+            badgeAlign={isRTL ? "left" : "right"}
+          />
+        }
+      />
       <ScrollView
         contentContainerStyle={{
           padding: 20,
