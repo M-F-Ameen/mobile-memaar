@@ -35,7 +35,12 @@ export default function DashboardHeader({
   onSearchPress,
   onNotificationsPress,
 }: DashboardHeaderProps) {
-  const { direction, rowDirection, textAlign, writingDirection, badgeAlign } =
+  const {
+    rowDirection,
+    textAlign,
+    writingDirection,
+    badgeAlign,
+  } =
     getRTLProps(isRTL);
 
   const profileBlock = (
@@ -44,7 +49,6 @@ export default function DashboardHeader({
         styles.profileBlock,
         {
           flexDirection: rowDirection,
-          justifyContent: isRTL ? "flex-start" : "flex-start",
         },
       ]}
     >
@@ -68,7 +72,7 @@ export default function DashboardHeader({
   );
 
   const actionsBlock = (
-    <View style={[styles.actionsBlock, { flexDirection: rowDirection }]}>
+    <View style={[styles.actionsBlock, { flexDirection: isRTL ? "row" : "row" }]}>
       <IconActionButton
         icon="search-outline"
         onPress={onSearchPress}
@@ -97,25 +101,15 @@ export default function DashboardHeader({
         {
           paddingTop: topInset + 20,
           paddingHorizontal: horizontalPadding,
-          direction,
+          flexDirection: isRTL ? "row-reverse" : "row",
         },
       ]}
       testID="dashboard-header"
     >
-      <View
-        style={[
-          styles.headerSection,
-          isRTL ? styles.headerSectionRight : styles.headerSectionLeft,
-        ]}
-      >
+      <View style={[styles.profileSlot, isRTL ? styles.profileSlotRtl : null]}>
         {profileBlock}
       </View>
-      <View
-        style={[
-          styles.headerSection,
-          isRTL ? styles.headerSectionLeft : styles.headerSectionEnd,
-        ]}
-      >
+      <View style={[styles.actionsSlot, isRTL ? null : styles.actionsSlotLtr]}>
         {actionsBlock}
       </View>
     </View>
@@ -130,17 +124,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingBottom: 12,
   },
-  headerSection: {
+  profileSlot: {
     flex: 1,
     minWidth: 0,
   },
-  headerSectionEnd: {
+  profileSlotRtl: {
     alignItems: "flex-end",
   },
-  headerSectionLeft: {
+  actionsSlot: {
+    minWidth: 92,
     alignItems: "flex-start",
+    justifyContent: "center",
   },
-  headerSectionRight: {
+  actionsSlotLtr: {
     alignItems: "flex-end",
   },
   profileBlock: {

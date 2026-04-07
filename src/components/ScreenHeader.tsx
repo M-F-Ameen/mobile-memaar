@@ -60,7 +60,12 @@ export default function ScreenHeader({
           <Text
             style={[
               styles.title,
-              { color: colors.foreground, textAlign, writingDirection },
+              {
+                color: colors.foreground,
+                textAlign,
+                writingDirection,
+                alignSelf: "stretch",
+              },
             ]}
             numberOfLines={1}
           >
