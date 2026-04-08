@@ -376,7 +376,7 @@ export default function DashboardScreen() {
     ...activeOffersBase,
     ...activeOffersBase,
   ];
-  const contentBottomPadding = Math.max(100, insets.bottom + 84);
+  const contentBottomPadding = Math.max(24, insets.bottom + 20);
 
   useEffect(() => {
     if (loading || !user) return;
