@@ -24,6 +24,26 @@ export default function UnitCard({
 }: UnitCardProps) {
   const { rowDirection, textAlign, writingDirection } = getLayoutDefaults(isArabic);
   const projectName = isArabic ? unit.projectAr : unit.project;
+  const unitStats = [
+    {
+      key: "bedrooms",
+      icon: "bed-outline" as const,
+      value: unit.bedrooms,
+      label: t("bedrooms"),
+    },
+    {
+      key: "bathrooms",
+      icon: "water-outline" as const,
+      value: unit.bathrooms,
+      label: t("bathrooms"),
+    },
+    {
+      key: "floor",
+      icon: "layers-outline" as const,
+      value: unit.floor,
+      label: t("floor"),
+    },
+  ];
 
   return (
     <TouchableOpacity
@@ -85,7 +105,7 @@ export default function UnitCard({
         />
       </View>
 
-      <View style={[styles.metaGrid, { flexDirection: rowDirection }]}>
+      <View style={[styles.metaRow, { flexDirection: rowDirection }]}>
         <View
           style={[
             styles.metaPill,
@@ -120,75 +140,26 @@ export default function UnitCard({
         </View>
       </View>
 
-      <View style={[styles.detailsRow, { flexDirection: rowDirection }]}>
-        <View style={styles.detailBlock}>
-          <Text
+      <View style={[styles.metaRow, { flexDirection: rowDirection }]}>
+        {unitStats.map((stat) => (
+          <View
+            key={stat.key}
             style={[
-              styles.detailValue,
-              { color: colors.foreground, textAlign, writingDirection },
+              styles.metaPill,
+              { backgroundColor: colors.muted, flexDirection: rowDirection },
             ]}
           >
-            {unit.bedrooms}
-          </Text>
-          <Text
-            style={[
-              styles.detailLabel,
-              {
-                color: colors.mutedForeground,
-                textAlign,
-                writingDirection,
-              },
-            ]}
-          >
-            {t("bedrooms")}
-          </Text>
-        </View>
-        <View style={styles.detailDivider} />
-        <View style={styles.detailBlock}>
-          <Text
-            style={[
-              styles.detailValue,
-              { color: colors.foreground, textAlign, writingDirection },
-            ]}
-          >
-            {unit.bathrooms}
-          </Text>
-          <Text
-            style={[
-              styles.detailLabel,
-              {
-                color: colors.mutedForeground,
-                textAlign,
-                writingDirection,
-              },
-            ]}
-          >
-            {t("bathrooms")}
-          </Text>
-        </View>
-        <View style={styles.detailDivider} />
-        <View style={styles.detailBlock}>
-          <Text
-            style={[
-              styles.detailValue,
-              { color: colors.foreground, textAlign, writingDirection },
-            ]}
-          >
-            {unit.floor}
-          </Text>
-          <Text
-            style={[
-              styles.detailLabel,
-              {
-                color: colors.mutedForeground,
-                textAlign,
-                writingDirection,
-              },
-            ]}
-          >
-            {t("floor")}
-          </Text>
-        </View>
+            <Ionicons name={stat.icon} size={14} color={colors.primary} />
+            <Text
+              style={[
+                styles.metaText,
+                { color: colors.foreground, textAlign, writingDirection },
+              ]}
+            >
+              {stat.value} {stat.label}
+            </Text>
+          </View>
+        ))}
       </View>
 
       <View style={[styles.footerRow, { flexDirection: rowDirection }]}>
@@ -196,7 +167,7 @@ export default function UnitCard({
           style={[
             styles.priceText,
             {
-              color: colors.primary,
+              color: colors.accent,
               textAlign,
               writingDirection,
             },
@@ -209,8 +180,8 @@ export default function UnitCard({
             {isArabic ? "التفاصيل" : "Details"}
           </Text>
           <Ionicons
-            name={isArabic ? "arrow-back" : "arrow-forward"}
-            size={14}
+            name={isArabic ? "chevron-back" : "chevron-forward"}
+            size={18}
             color={colors.primary}
           />
         </View>
@@ -266,7 +237,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
   },
-  metaGrid: {
+  metaRow: {
     gap: 10,
     flexWrap: "wrap",
   },
@@ -280,28 +251,6 @@ const styles = StyleSheet.create({
   metaText: {
     fontSize: 12,
     fontWeight: "700",
-  },
-  detailsRow: {
-    alignItems: "center",
-    gap: 14,
-  },
-  detailBlock: {
-    flex: 1,
-    alignItems: "center",
-    gap: 4,
-  },
-  detailValue: {
-    fontSize: 18,
-    fontWeight: "800",
-  },
-  detailLabel: {
-    fontSize: 12,
-    fontWeight: "500",
-  },
-  detailDivider: {
-    width: 1,
-    height: 28,
-    backgroundColor: "rgba(148,163,184,0.25)",
   },
   footerRow: {
     justifyContent: "space-between",
