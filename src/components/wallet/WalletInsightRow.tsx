@@ -9,7 +9,7 @@ type WalletInsightRowProps = {
   icon: keyof typeof Ionicons.glyphMap;
   valueColor: string;
   colors: ThemeColors;
-  isRTL: boolean;
+  isArabic: boolean;
 };
 
 export default function WalletInsightRow({
@@ -18,10 +18,10 @@ export default function WalletInsightRow({
   icon,
   valueColor,
   colors,
-  isRTL,
+  isArabic,
 }: WalletInsightRowProps) {
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const rowDirection = "row";
+  const textAlign = "left";
 
   return (
     <View
@@ -44,7 +44,7 @@ export default function WalletInsightRow({
             {
               color: colors.mutedForeground,
               textAlign,
-              writingDirection: isRTL ? "rtl" : "ltr",
+              writingDirection: "ltr",
             },
           ]}
         >
@@ -56,7 +56,7 @@ export default function WalletInsightRow({
             {
               color: valueColor,
               textAlign,
-              writingDirection: isRTL ? "rtl" : "ltr",
+              writingDirection: "ltr",
             },
           ]}
         >
@@ -95,5 +95,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
 });
+
+
 
 

@@ -2,7 +2,7 @@ import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useTheme } from "@/context/ThemeContext";
 import { platformTextTight } from "@/utils/platformStyles";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 
 interface Props {
   status: string;
@@ -11,7 +11,7 @@ interface Props {
 
 export default function StatusBadge({ status, label }: Props) {
   const { colors } = useTheme();
-  const { rowDirection, textAlign, writingDirection, alignStart } = useRTL();
+  const { rowDirection, textAlign, writingDirection, alignStart } = useLayoutDefaults();
   const colorMap: Record<string, { bg: string; border: string; text: string }> = {
     active: {
       bg: colors.success + "1f",
@@ -106,5 +106,6 @@ const styles = StyleSheet.create({
     ...platformTextTight,
   },
 });
+
 
 

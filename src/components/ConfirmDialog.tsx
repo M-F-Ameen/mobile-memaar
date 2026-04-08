@@ -1,7 +1,7 @@
 import React from "react";
 import { Modal, View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { useTheme } from "@/context/ThemeContext";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 
 interface Props {
   visible: boolean;
@@ -23,7 +23,7 @@ export default function ConfirmDialog({
   onCancel,
 }: Props) {
   const { colors } = useTheme();
-  const { rowDirection, textAlign, writingDirection } = useRTL();
+  const { rowDirection, textAlign, writingDirection } = useLayoutDefaults();
 
   return (
     <Modal
@@ -89,5 +89,6 @@ const styles = StyleSheet.create({
   actions: { flexDirection: "row", gap: 12 },
   btn: { flex: 1, paddingVertical: 14, borderRadius: 16, alignItems: "center" },
 });
+
 
 

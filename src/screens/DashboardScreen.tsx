@@ -28,7 +28,7 @@ import type { User } from "@/types";
 import type { RootNavigationProp } from "@/navigation/types";
 
 export default function DashboardScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t, isArabic } = useLanguage();
   const { colors, isDark } = useTheme();
   const insets = useSafeAreaInsets();
   const { width: screenWidth } = useWindowDimensions();
@@ -241,12 +241,12 @@ export default function DashboardScreen() {
     },
   ];
 
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
-  const alignStart = isRTL ? "flex-end" : "flex-start";
-  const writingDirection = isRTL ? "rtl" : "ltr";
+  const rowDirection = "row";
+  const textAlign = "left";
+  const alignStart = "flex-start";
+  const writingDirection = "ltr";
   const direction = Platform.OS === "web" ? writingDirection : undefined;
-  const firstName = (isRTL ? user?.nameAr : user?.name)?.split(" ")[0] ?? "";
+  const firstName = (isArabic ? user?.nameAr : user?.name)?.split(" ")[0] ?? "";
   const greeting = `${t("welcomeShort")} ${firstName}`;
   const isSmallScreen = screenWidth < 360;
   const isCompactScreen = screenWidth < 340;
@@ -677,7 +677,7 @@ export default function DashboardScreen() {
                         styles.statNumberTopShadow,
                         {
                           textAlign,
-                          writingDirection: isRTL ? "rtl" : "ltr",
+                          writingDirection: "ltr",
                         },
                       ]}
                       numberOfLines={1}
@@ -691,7 +691,7 @@ export default function DashboardScreen() {
                         styles.statNumberTopHighlight,
                         {
                           textAlign,
-                          writingDirection: isRTL ? "rtl" : "ltr",
+                          writingDirection: "ltr",
                         },
                       ]}
                       numberOfLines={1}
@@ -706,7 +706,7 @@ export default function DashboardScreen() {
                         {
                           color: card.valueColor,
                           textAlign,
-                          writingDirection: isRTL ? "rtl" : "ltr",
+                          writingDirection: "ltr",
                         },
                       ]}
                       numberOfLines={1}
@@ -798,7 +798,7 @@ export default function DashboardScreen() {
                     fontWeight: "700",
                     color: card.metaTextColor,
                     textAlign,
-                    writingDirection: isRTL ? "rtl" : "ltr",
+                    writingDirection: "ltr",
                     ...platformTextTight,
                   }}
                   numberOfLines={1}
@@ -922,7 +922,7 @@ export default function DashboardScreen() {
                     color: colors.foreground,
                     fontWeight: "600",
                     textAlign: "center",
-                    writingDirection: isRTL ? "rtl" : "ltr",
+                    writingDirection: "ltr",
                     lineHeight: isSmallScreen ? 13 : 14,
                     minHeight: isSmallScreen ? 24 : 28,
                     opacity: 0.9,
@@ -1048,7 +1048,7 @@ export default function DashboardScreen() {
                   fontWeight: "700",
                   color: colors.foreground,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection: "ltr",
                   flexShrink: 1,
                 }}
                 numberOfLines={1}
@@ -1071,7 +1071,7 @@ export default function DashboardScreen() {
                     fontSize: 12,
                     color: colors.mutedForeground,
                     textAlign,
-                    writingDirection: isRTL ? "rtl" : "ltr",
+                    writingDirection: "ltr",
                     flexShrink: 1,
                     ...platformTextTight,
                   }}
@@ -1088,7 +1088,7 @@ export default function DashboardScreen() {
                   fontWeight: "600",
                   color: colors.mutedForeground,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection: "ltr",
                   textTransform: "uppercase",
                   letterSpacing: 0.4,
                   ...platformTextTight,
@@ -1103,7 +1103,7 @@ export default function DashboardScreen() {
                   fontWeight: "800",
                   color: homepageGoldStrong,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection: "ltr",
                   marginTop: 4,
                   flexShrink: 1,
                   ...platformTextTight,
@@ -1171,7 +1171,7 @@ export default function DashboardScreen() {
                 fontWeight: "600",
                 color: homepageGoldStrong,
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection: "ltr",
               }}
               numberOfLines={1}
             >
@@ -1762,5 +1762,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 });
+
+
 
 

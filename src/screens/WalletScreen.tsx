@@ -12,15 +12,15 @@ import { COUNT_UP_DURATION_MS, POINTS_TO_EGP_RATIO } from "@/constants";
 import { api } from "@/services/api";
 import type { User } from "@/types";
 import { useCountUp } from "@/hooks/useCountUp";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 
 export default function WalletScreen() {
   const { t } = useLanguage();
   const { colors } = useTheme();
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<User | null>(null);
-  const { direction, isRTL, textAlign, rowDirection, writingDirection } =
-    useRTL();
+  const { direction, isArabic, textAlign, rowDirection, writingDirection } =
+    useLayoutDefaults();
 
   useEffect(() => {
     api.getUser().then((data) => {
@@ -74,11 +74,11 @@ export default function WalletScreen() {
     [colors.accent, colors.destructive, colors.success, colors.warning, t, user]
   );
 
-  const walletSummaryTitle = isRTL ? "ملخص المحفظة" : "Wallet Summary";
-  const walletSummarySubtitle = isRTL
+  const walletSummaryTitle = isArabic ? "ملخص المحفظة" : "Wallet Summary";
+  const walletSummarySubtitle = isArabic
     ? "متابعة الرصيد والنقاط المستخدمة والمنتهية في مكان واحد."
     : "Track your balance, redeemed points, and expiring points in one place.";
-  const historySubtitle = isRTL
+  const historySubtitle = isArabic
     ? "عرض جميع العمليات والمكافآت والاستبدالات."
     : "See all point activity, rewards, and redemptions.";
 
@@ -123,7 +123,7 @@ export default function WalletScreen() {
           valueLabel={`≈ ${walletValueLabel}`}
           pendingLabel={`${user.pendingPoints.toLocaleString()} ${t("pending")}`}
           colors={colors}
-          isRTL={isRTL}
+          isArabic={isArabic}
         />
 
         <View
@@ -135,7 +135,7 @@ export default function WalletScreen() {
               key={stat.key}
               stat={stat}
               colors={colors}
-              isRTL={isRTL}
+              isArabic={isArabic}
             />
           ))}
         </View>
@@ -181,7 +181,7 @@ export default function WalletScreen() {
               icon="trending-up-outline"
               valueColor={colors.accent}
               colors={colors}
-              isRTL={isRTL}
+              isArabic={isArabic}
             />
             <WalletInsightRow
               label={t("redeemed")}
@@ -189,7 +189,7 @@ export default function WalletScreen() {
               icon="gift-outline"
               valueColor={colors.success}
               colors={colors}
-              isRTL={isRTL}
+              isArabic={isArabic}
             />
             <WalletInsightRow
               label={t("expired")}
@@ -197,7 +197,7 @@ export default function WalletScreen() {
               icon="alert-circle-outline"
               valueColor={colors.destructive}
               colors={colors}
-              isRTL={isRTL}
+              isArabic={isArabic}
             />
           </View>
         </View>
@@ -248,7 +248,7 @@ export default function WalletScreen() {
             </Text>
           </View>
           <Ionicons
-            name={isRTL ? "arrow-back" : "arrow-forward"}
+            name={isArabic ? "arrow-back" : "arrow-forward"}
             size={18}
             color={colors.primary}
           />
@@ -309,5 +309,6 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
 });
+
 
 

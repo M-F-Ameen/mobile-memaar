@@ -7,7 +7,7 @@ import UnitCard from "@/components/units/UnitCard";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 import type { RootNavigationProp } from "@/navigation/types";
 import type { Unit } from "@/types";
 
@@ -18,7 +18,7 @@ export default function UnitsScreen() {
   const { width } = useWindowDimensions();
   const [loading, setLoading] = useState(true);
   const [units, setUnits] = useState<Unit[]>([]);
-  const { direction, isRTL } = useRTL();
+  const { direction, isArabic } = useLayoutDefaults();
 
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
@@ -71,7 +71,7 @@ export default function UnitsScreen() {
             key={unit.id}
             unit={unit}
             colors={colors}
-            isRTL={isRTL}
+            isArabic={isArabic}
             t={t}
             onPress={() => nav.navigate("UnitDetail", { id: unit.id })}
           />
@@ -80,5 +80,6 @@ export default function UnitsScreen() {
     </View>
   );
 }
+
 
 

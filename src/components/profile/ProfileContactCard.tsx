@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
-import { getRTLProps } from "@/utils/rtl";
+import { getLayoutDefaults } from "@/utils/layoutDefaults";
 
 type ProfileContactCardProps = {
   emailLabel: string;
@@ -10,7 +10,7 @@ type ProfileContactCardProps = {
   phoneLabel: string;
   phone: string;
   colors: ThemeColors;
-  isRTL: boolean;
+  isArabic: boolean;
 };
 
 export default function ProfileContactCard({
@@ -19,10 +19,10 @@ export default function ProfileContactCard({
   phoneLabel,
   phone,
   colors,
-  isRTL,
+  isArabic,
 }: ProfileContactCardProps) {
   const { rowDirection, textAlign, writingDirection, alignStart } =
-    getRTLProps(isRTL);
+    getLayoutDefaults(isArabic);
 
   return (
     <View
@@ -39,7 +39,7 @@ export default function ProfileContactCard({
         iconColor={colors.info}
         iconBackground={colors.info + "15"}
         colors={colors}
-        isRTL={isRTL}
+        isArabic={isArabic}
         rowDirection={rowDirection}
         textAlign={textAlign}
         writingDirection={writingDirection}
@@ -53,7 +53,7 @@ export default function ProfileContactCard({
         iconColor={colors.success}
         iconBackground={colors.success + "15"}
         colors={colors}
-        isRTL={isRTL}
+        isArabic={isArabic}
         rowDirection={rowDirection}
         textAlign={textAlign}
         writingDirection={writingDirection}
@@ -70,10 +70,10 @@ type ContactRowProps = {
   iconColor: string;
   iconBackground: string;
   colors: ThemeColors;
-  isRTL: boolean;
+  isArabic: boolean;
   rowDirection: "row" | "row-reverse";
   textAlign: "left" | "right";
-  writingDirection: "ltr" | "rtl";
+  writingDirection: "ltr";
   alignStart: "flex-start" | "flex-end";
 };
 
@@ -84,7 +84,7 @@ function ContactRow({
   iconColor,
   iconBackground,
   colors,
-  isRTL,
+  isArabic,
   rowDirection,
   textAlign,
   writingDirection,
@@ -158,5 +158,6 @@ const styles = StyleSheet.create({
     marginHorizontal: 18,
   },
 });
+
 
 

@@ -11,7 +11,7 @@ import {
   getContractStatusLabel,
   getInstallmentStatusLabel,
 } from "@/utils/labels";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 import type { Contract, Installment } from "@/types";
 import type { RootStackScreenProps } from "@/navigation/types";
 
@@ -22,18 +22,18 @@ export default function ContractDetailScreen() {
   const [contract, setContract] = useState<Contract | undefined>();
   const [installs, setInstalls] = useState<Installment[]>([]);
   const [terms, setTerms] = useState<string[]>([]);
-  const { direction, isRTL, rowDirection, textAlign, writingDirection, alignStart } =
-    useRTL();
+  const { direction, isArabic, rowDirection, textAlign, writingDirection, alignStart } =
+    useLayoutDefaults();
 
   useEffect(() => {
     api.getContractById(route.params.id).then((c) => {
       setContract(c);
       if (c) {
         api.getInstallmentsByContract(c.number).then(setInstalls);
-        setTerms(api.getContractTerms(isRTL ? "ar" : "en"));
+        setTerms(api.getContractTerms(isArabic ? "ar" : "en"));
       }
     });
-  }, [route.params.id, isRTL]);
+  }, [route.params.id, isArabic]);
 
   if (!contract)
     return (
@@ -302,5 +302,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
 });
+
 
 

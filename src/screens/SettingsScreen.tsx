@@ -12,7 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { APP_VERSION } from "@/constants";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 import ScreenHeader from "@/components/ScreenHeader";
 
 export default function SettingsScreen() {
@@ -22,7 +22,7 @@ export default function SettingsScreen() {
   const [pushNotif, setPushNotif] = useState(true);
   const [emailNotif, setEmailNotif] = useState(true);
   const { direction, rowDirection, textAlign, writingDirection, chevronForwardIcon } =
-    useRTL();
+    useLayoutDefaults();
 
   return (
     <View
@@ -545,5 +545,6 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
 });
+
 
 

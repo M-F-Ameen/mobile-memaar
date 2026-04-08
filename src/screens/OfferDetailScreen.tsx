@@ -11,7 +11,7 @@ import { useRoute, useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import ScreenHeader from "@/components/ScreenHeader";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 
 const offersContent: Record<string, any> = {
   "1": {
@@ -135,8 +135,8 @@ export default function OfferDetailScreen() {
   const nav = useNavigation<any>();
   const { t } = useLanguage();
   const { colors } = useTheme();
-  const { direction, isRTL, rowDirection, textAlign, writingDirection } =
-    useRTL();
+  const { direction, isArabic, rowDirection, textAlign, writingDirection } =
+    useLayoutDefaults();
   const offer = offersContent[route.params?.id];
   if (!offer)
     return (
@@ -145,7 +145,7 @@ export default function OfferDetailScreen() {
       </View>
     );
 
-  const lang = isRTL ? "ar" : "en";
+  const lang = isArabic ? "ar" : "en";
   const bg = offer.bg || colors.primary;
   const textColor = offer.bg ? "#ffffff" : colors.primaryForeground;
 
@@ -157,7 +157,7 @@ export default function OfferDetailScreen() {
         direction,
       }}
     >
-      <ScreenHeader title={isRTL ? "تفاصيل العرض" : "Offer Details"} />
+      <ScreenHeader title={isArabic ? "تفاصيل العرض" : "Offer Details"} />
       <ScrollView
         contentContainerStyle={{ padding: 20, gap: 20, paddingBottom: 100 }}
       >
@@ -197,7 +197,7 @@ export default function OfferDetailScreen() {
           >
             <Ionicons name="time-outline" size={14} color={textColor + "99"} />
             <Text style={{ fontSize: 12, color: textColor + "99", textAlign }}>
-              {isRTL ? `ينتهي: ${offer.end}` : `Ends: ${offer.end}`}
+              {isArabic ? `ينتهي: ${offer.end}` : `Ends: ${offer.end}`}
             </Text>
           </View>
         </View>
@@ -211,7 +211,7 @@ export default function OfferDetailScreen() {
             writingDirection,
           }}
         >
-          {isRTL ? "كيفية الاستفادة" : "How to Use"}
+          {isArabic ? "كيفية الاستفادة" : "How to Use"}
         </Text>
         {offer.steps[lang].map((step: string, i: number) => (
           <View
@@ -266,7 +266,7 @@ export default function OfferDetailScreen() {
             writingDirection,
           }}
         >
-          {isRTL ? "الشروط والأحكام" : "Terms & Conditions"}
+          {isArabic ? "الشروط والأحكام" : "Terms & Conditions"}
         </Text>
         <View
           style={[
@@ -319,7 +319,7 @@ export default function OfferDetailScreen() {
               writingDirection,
             }}
           >
-            {isRTL ? "استفد من العرض" : "Claim Offer"}
+            {isArabic ? "استفد من العرض" : "Claim Offer"}
           </Text>
         </TouchableOpacity>
       </ScrollView>
@@ -347,5 +347,6 @@ const styles = StyleSheet.create({
   termsCard: { borderRadius: 24, padding: 20, borderWidth: 1 },
   cta: { paddingVertical: 16, borderRadius: 24, alignItems: "center" },
 });
+
 
 

@@ -1,14 +1,14 @@
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import type { ThemeColors } from "@/constants/theme";
-import { getRTLProps } from "@/utils/rtl";
+import { getLayoutDefaults } from "@/utils/layoutDefaults";
 
 type FilterValue = "all" | "unread";
 
 type NotificationsFilterTabsProps = {
   activeFilter: FilterValue;
   unreadCount: number;
-  isRTL: boolean;
+  isArabic: boolean;
   colors: ThemeColors;
   allLabel: string;
   unreadLabel: string;
@@ -18,13 +18,13 @@ type NotificationsFilterTabsProps = {
 export default function NotificationsFilterTabs({
   activeFilter,
   unreadCount,
-  isRTL,
+  isArabic,
   colors,
   allLabel,
   unreadLabel,
   onChange,
 }: NotificationsFilterTabsProps) {
-  const { rowDirection, textAlign, writingDirection } = getRTLProps(isRTL);
+  const { rowDirection, textAlign, writingDirection } = getLayoutDefaults(isArabic);
 
   return (
     <View
@@ -123,5 +123,6 @@ const styles = StyleSheet.create({
     fontWeight: "800",
   },
 });
+
 
 

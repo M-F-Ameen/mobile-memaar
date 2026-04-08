@@ -12,15 +12,15 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
 import ScreenHeader from "@/components/ScreenHeader";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 import type { User } from "@/types";
 
 export default function RedemptionScreen() {
   const { t } = useLanguage();
   const { colors } = useTheme();
   const [user, setUser] = useState<User | null>(null);
-  const { direction, isRTL, rowDirection, textAlign, writingDirection, alignStart } =
-    useRTL();
+  const { direction, isArabic, rowDirection, textAlign, writingDirection, alignStart } =
+    useLayoutDefaults();
 
   useEffect(() => {
     api.getUser().then(setUser);
@@ -216,5 +216,6 @@ const styles = StyleSheet.create({
   optionCard: { borderRadius: 24, padding: 20, borderWidth: 1, gap: 16 },
   redeemBtn: { paddingVertical: 14, borderRadius: 16, alignItems: "center" },
 });
+
 
 

@@ -4,13 +4,13 @@ import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
 import StatusBadge from "@/components/StatusBadge";
 import { getContractStatusLabel, getContractTypeLabel } from "@/utils/labels";
-import { getRTLProps } from "@/utils/rtl";
+import { getLayoutDefaults } from "@/utils/layoutDefaults";
 import type { Contract } from "@/types";
 
 type ContractCardProps = {
   contract: Contract;
   colors: ThemeColors;
-  isRTL: boolean;
+  isArabic: boolean;
   t: (key: string) => string;
   onPress: () => void;
 };
@@ -18,11 +18,11 @@ type ContractCardProps = {
 export default function ContractCard({
   contract,
   colors,
-  isRTL,
+  isArabic,
   t,
   onPress,
 }: ContractCardProps) {
-  const { rowDirection, textAlign, writingDirection } = getRTLProps(isRTL);
+  const { rowDirection, textAlign, writingDirection } = getLayoutDefaults(isArabic);
 
   return (
     <TouchableOpacity
@@ -134,10 +134,10 @@ export default function ContractCard({
         </Text>
         <View style={[styles.linkRow, { flexDirection: rowDirection }]}>
           <Text style={[styles.linkText, { color: colors.primary }]}>
-            {isRTL ? "التفاصيل" : "Details"}
+            {isArabic ? "التفاصيل" : "Details"}
           </Text>
           <Ionicons
-            name={isRTL ? "chevron-back" : "chevron-forward"}
+            name={isArabic ? "chevron-back" : "chevron-forward"}
             size={18}
             color={colors.primary}
           />
@@ -227,5 +227,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
 });
+
 
 

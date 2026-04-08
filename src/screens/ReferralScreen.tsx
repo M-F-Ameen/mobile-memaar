@@ -12,14 +12,14 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import ScreenHeader from "@/components/ScreenHeader";
 import { REFERRAL_CODE } from "@/constants";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 import * as Clipboard from "expo-clipboard";
 
 export default function ReferralScreen() {
   const { t } = useLanguage();
   const { colors } = useTheme();
-  const { direction, isRTL, rowDirection, textAlign, writingDirection, alignStart } =
-    useRTL();
+  const { direction, isArabic, rowDirection, textAlign, writingDirection, alignStart } =
+    useLayoutDefaults();
   const handleCopy = async () => {
     await Clipboard.setStringAsync(REFERRAL_CODE);
     Alert.alert(t("codeCopied"));
@@ -279,5 +279,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
 });
+
 
 

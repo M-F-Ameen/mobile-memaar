@@ -14,7 +14,7 @@ import { api } from "@/services/api";
 import ScreenHeader from "@/components/ScreenHeader";
 import StatusBadge from "@/components/StatusBadge";
 import { getUnitStatusLabel, getUnitTypeLabel } from "@/utils/labels";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 import type { Unit } from "@/types";
 import type { RootStackScreenProps } from "@/navigation/types";
 
@@ -25,8 +25,8 @@ export default function UnitDetailScreen() {
   const [tab, setTab] = useState<"details" | "floorplan">("details");
   const [unit, setUnit] = useState<Unit | undefined>();
   const [loading, setLoading] = useState(true);
-  const { direction, isRTL, rowDirection, textAlign, writingDirection } =
-    useRTL();
+  const { direction, isArabic, rowDirection, textAlign, writingDirection } =
+    useLayoutDefaults();
 
   useEffect(() => {
     api.getUnitById(route.params.id).then((data) => {
@@ -54,7 +54,7 @@ export default function UnitDetailScreen() {
       </View>
     );
 
-  const features = isRTL ? unit.featuresAr : unit.features;
+  const features = isArabic ? unit.featuresAr : unit.features;
   const paidPercent = 60;
   const specs = [
     {
@@ -102,8 +102,8 @@ export default function UnitDetailScreen() {
             style={{
               position: "absolute",
               top: 20,
-              right: isRTL ? undefined : 20,
-              left: isRTL ? 20 : undefined,
+              right: isArabic ? undefined : 20,
+              left: isArabic ? 20 : undefined,
             }}
           >
             <StatusBadge
@@ -139,7 +139,7 @@ export default function UnitDetailScreen() {
               writingDirection,
             }}
           >
-            {isRTL ? unit.projectAr : unit.project}
+            {isArabic ? unit.projectAr : unit.project}
           </Text>
           <Text
             style={{
@@ -434,5 +434,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 });
+
 
 

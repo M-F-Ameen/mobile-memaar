@@ -12,7 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 import ScreenHeader from "@/components/ScreenHeader";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
-import { getRTLProps, useRTL } from "@/utils/rtl";
+import { getLayoutDefaults, useLayoutDefaults } from "@/utils/layoutDefaults";
 
 type OfferDefinition = {
   id: string;
@@ -28,7 +28,7 @@ type OfferDefinition = {
 
 type OfferCardProps = {
   offer: OfferDefinition;
-  isRTL: boolean;
+  isArabic: boolean;
   clockSpin: Animated.AnimatedInterpolation<string | number>;
   onPress: () => void;
 };
@@ -36,9 +36,9 @@ type OfferCardProps = {
 const NOTIFICATION_BADGE_COUNT = 3;
 const CLOCK_ROTATION_DURATION_MS = 2200;
 
-function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
+function OfferCard({ offer, isArabic, clockSpin, onPress }: OfferCardProps) {
   const { direction, rowDirection, textAlign, writingDirection, forwardIcon } =
-    getRTLProps(isRTL);
+    getLayoutDefaults(isArabic);
 
   return (
     <TouchableOpacity
@@ -177,7 +177,7 @@ function OfferCard({ offer, isRTL, clockSpin, onPress }: OfferCardProps) {
               },
             ]}
           >
-            {isRTL ? "التفاصيل" : "Details"}
+            {isArabic ? "التفاصيل" : "Details"}
           </Text>
           <Ionicons
             name={forwardIcon}
@@ -195,7 +195,7 @@ export default function OffersScreen() {
   const { colors } = useTheme();
   const nav = useNavigation<any>();
   const clockRotation = useRef(new Animated.Value(0)).current;
-  const { isRTL, direction } = useRTL();
+  const { isArabic, direction } = useLayoutDefaults();
 
   useEffect(() => {
     const rotationLoop = Animated.loop(
@@ -283,7 +283,7 @@ export default function OffersScreen() {
           <OfferCard
             key={offer.id}
             offer={offer}
-            isRTL={isRTL}
+            isArabic={isArabic}
             clockSpin={clockSpin}
             onPress={() => nav.navigate("OfferDetail", { id: offer.id })}
           />
@@ -398,5 +398,6 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 });
+
 
 

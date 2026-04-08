@@ -15,7 +15,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import type { RootNavigationProp } from "@/navigation/types";
 import { api } from "@/services/api";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 import type { Contract } from "@/types";
 
 export default function ContractsScreen() {
@@ -24,7 +24,7 @@ export default function ContractsScreen() {
   const nav = useNavigation<RootNavigationProp>();
   const { width } = useWindowDimensions();
   const [contracts, setContracts] = useState<Contract[]>([]);
-  const { direction, isRTL, rowDirection, textAlign, writingDirection } = useRTL();
+  const { direction, isArabic, rowDirection, textAlign, writingDirection } = useLayoutDefaults();
 
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
@@ -61,7 +61,7 @@ export default function ContractsScreen() {
             {
               backgroundColor: colors.muted,
               borderColor: colors.border,
-              alignSelf: isRTL ? "flex-end" : "flex-start",
+              alignSelf: "flex-start",
               flexDirection: rowDirection,
             },
           ]}
@@ -84,7 +84,7 @@ export default function ContractsScreen() {
             key={contract.id}
             contract={contract}
             colors={colors}
-            isRTL={isRTL}
+            isArabic={isArabic}
             t={t}
             onPress={() => nav.navigate("ContractDetail", { id: contract.id })}
           />
@@ -104,5 +104,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
 });
+
+
 
 

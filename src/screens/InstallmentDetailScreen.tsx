@@ -16,7 +16,7 @@ import ScreenHeader from "@/components/ScreenHeader";
 import StatusBadge from "@/components/StatusBadge";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { getInstallmentStatusLabel } from "@/utils/labels";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 import type { Installment } from "@/types";
 import type { RootStackScreenProps } from "@/navigation/types";
 
@@ -27,8 +27,8 @@ export default function InstallmentDetailScreen() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [inst, setInst] = useState<Installment | undefined>();
   const [loading, setLoading] = useState(true);
-  const { direction, isRTL, rowDirection, textAlign, writingDirection, alignStart } =
-    useRTL();
+  const { direction, isArabic, rowDirection, textAlign, writingDirection, alignStart } =
+    useLayoutDefaults();
 
   useEffect(() => {
     api.getInstallmentById(route.params.id).then((data) => {
@@ -339,5 +339,6 @@ const styles = StyleSheet.create({
   },
   payBtn: { paddingVertical: 16, borderRadius: 24, alignItems: "center" },
 });
+
 
 

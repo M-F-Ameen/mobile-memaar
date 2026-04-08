@@ -5,14 +5,14 @@ import { useLanguage } from "@/context/LanguageContext";
 
 export default function SkeletonCard() {
   const { colors } = useTheme();
-  const { isRTL } = useLanguage();
+  const { isArabic } = useLanguage();
   return (
     <View
       style={[
         styles.card,
         {
           backgroundColor: colors.muted,
-          alignItems: isRTL ? "flex-end" : "flex-start",
+          alignItems: "flex-start",
         },
       ]}
     >
@@ -52,5 +52,7 @@ const styles = StyleSheet.create({
   card: { borderRadius: 16, padding: 16, gap: 12, height: 96 },
   line: { height: 14, borderRadius: 7 },
 });
+
+
 
 

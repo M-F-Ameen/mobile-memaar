@@ -20,7 +20,7 @@ import { useTheme } from "@/context/ThemeContext";
 import type { RootNavigationProp } from "@/navigation/types";
 import { api } from "@/services/api";
 import type { User } from "@/types";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 
 export default function ProfileScreen() {
   const { t } = useLanguage();
@@ -28,8 +28,8 @@ export default function ProfileScreen() {
   const nav = useNavigation<RootNavigationProp>();
   const { width } = useWindowDimensions();
   const [user, setUser] = useState<User | null>(null);
-  const { isRTL, direction, rowDirection, textAlign, writingDirection } =
-    useRTL();
+  const { isArabic, direction, rowDirection, textAlign, writingDirection } =
+    useLayoutDefaults();
 
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
@@ -108,9 +108,9 @@ export default function ProfileScreen() {
         <ProfileHeroCard
           user={user}
           colors={colors}
-          isRTL={isRTL}
+          isArabic={isArabic}
           title={
-            isRTL
+            isArabic
               ? "ملف منظم وسريع للوصول إلى أهم بياناتك."
               : "A polished profile hub for your most important account details."
           }
@@ -123,10 +123,10 @@ export default function ProfileScreen() {
           phoneLabel={t("phone")}
           phone={user.phone}
           colors={colors}
-          isRTL={isRTL}
+          isArabic={isArabic}
         />
 
-        <ProfileMenuSection items={menuItems} colors={colors} isRTL={isRTL} />
+        <ProfileMenuSection items={menuItems} colors={colors} isArabic={isArabic} />
 
         <TouchableOpacity
           testID="logout-button"
@@ -177,5 +177,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
 });
+
 
 

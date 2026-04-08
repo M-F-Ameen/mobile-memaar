@@ -11,7 +11,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
 import ScreenHeader from "@/components/ScreenHeader";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 import type { Document } from "@/types";
 
 const iconMap: Record<string, keyof typeof Ionicons.glyphMap> = {
@@ -24,8 +24,8 @@ export default function DocumentsScreen() {
   const { t } = useLanguage();
   const { colors } = useTheme();
   const [docs, setDocs] = useState<Document[]>([]);
-  const { direction, isRTL, rowDirection, textAlign, writingDirection, alignStart } =
-    useRTL();
+  const { direction, isArabic, rowDirection, textAlign, writingDirection, alignStart } =
+    useLayoutDefaults();
 
   useEffect(() => {
     api.getDocuments().then(setDocs);
@@ -75,7 +75,7 @@ export default function DocumentsScreen() {
                 }}
                 numberOfLines={1}
               >
-                {isRTL ? doc.titleAr : doc.title}
+                {isArabic ? doc.titleAr : doc.title}
               </Text>
               <Text
                 style={{
@@ -128,5 +128,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 });
+
 
 

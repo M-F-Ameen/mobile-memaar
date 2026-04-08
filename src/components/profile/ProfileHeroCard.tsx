@@ -3,13 +3,13 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
 import UserAvatar from "@/components/UserAvatar";
-import { getRTLProps } from "@/utils/rtl";
+import { getLayoutDefaults } from "@/utils/layoutDefaults";
 import type { User } from "@/types";
 
 type ProfileHeroCardProps = {
   user: User;
   colors: ThemeColors;
-  isRTL: boolean;
+  isArabic: boolean;
   title: string;
   onEdit: () => void;
 };
@@ -17,12 +17,12 @@ type ProfileHeroCardProps = {
 export default function ProfileHeroCard({
   user,
   colors,
-  isRTL,
+  isArabic,
   title,
   onEdit,
 }: ProfileHeroCardProps) {
-  const { textAlign, writingDirection } = getRTLProps(isRTL);
-  const displayName = isRTL ? user.nameAr : user.name;
+  const { textAlign, writingDirection } = getLayoutDefaults(isArabic);
+  const displayName = isArabic ? user.nameAr : user.name;
 
   return (
     <View
@@ -192,5 +192,6 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
 });
+
 
 

@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
-import { getRTLProps } from "@/utils/rtl";
+import { getLayoutDefaults } from "@/utils/layoutDefaults";
 import type { Notification } from "@/types";
 
 const iconMap: Record<string, keyof typeof Ionicons.glyphMap> = {
@@ -15,7 +15,7 @@ const iconMap: Record<string, keyof typeof Ionicons.glyphMap> = {
 type NotificationCardProps = {
   notification: Notification;
   colors: ThemeColors;
-  isRTL: boolean;
+  isArabic: boolean;
   onPress: () => void;
   onDelete: () => void;
 };
@@ -23,13 +23,13 @@ type NotificationCardProps = {
 export default function NotificationCard({
   notification,
   colors,
-  isRTL,
+  isArabic,
   onPress,
   onDelete,
 }: NotificationCardProps) {
-  const { rowDirection, textAlign, writingDirection } = getRTLProps(isRTL);
-  const body = isRTL ? notification.bodyAr : notification.body;
-  const time = isRTL ? notification.timeAr : notification.time;
+  const { rowDirection, textAlign, writingDirection } = getLayoutDefaults(isArabic);
+  const body = isArabic ? notification.bodyAr : notification.body;
+  const time = isArabic ? notification.timeAr : notification.time;
 
   return (
     <TouchableOpacity
@@ -78,8 +78,8 @@ export default function NotificationCard({
               styles.unreadDot,
               {
                 backgroundColor: colors.info,
-                left: isRTL ? undefined : -2,
-                right: isRTL ? -2 : undefined,
+                left: isArabic ? undefined : -2,
+                right: isArabic ? -2 : undefined,
               },
             ]}
           />
@@ -108,7 +108,7 @@ export default function NotificationCard({
               ]}
             >
               <Text style={[styles.newBadgeText, { color: colors.primary }]}>
-                {isRTL ? "جديد" : "New"}
+                {isArabic ? "جديد" : "New"}
               </Text>
             </View>
           )}
@@ -237,5 +237,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 });
+
 
 

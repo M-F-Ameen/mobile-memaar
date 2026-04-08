@@ -13,7 +13,7 @@ import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
 import ScreenHeader from "@/components/ScreenHeader";
 import type { User } from "@/types";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 
 export default function EditProfileScreen() {
   const { t } = useLanguage();
@@ -22,7 +22,7 @@ export default function EditProfileScreen() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const { direction, textAlign, writingDirection } = useRTL();
+  const { direction, textAlign, writingDirection } = useLayoutDefaults();
 
   useEffect(() => {
     api.getUser().then((data) => {
@@ -171,5 +171,6 @@ const styles = StyleSheet.create({
   },
   saveBtn: { paddingVertical: 16, borderRadius: 24, alignItems: "center" },
 });
+
 
 

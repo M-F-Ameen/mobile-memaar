@@ -4,13 +4,13 @@ import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
 import StatusBadge from "@/components/StatusBadge";
 import { getUnitStatusLabel, getUnitTypeLabel } from "@/utils/labels";
-import { getRTLProps } from "@/utils/rtl";
+import { getLayoutDefaults } from "@/utils/layoutDefaults";
 import type { Unit } from "@/types";
 
 type UnitCardProps = {
   unit: Unit;
   colors: ThemeColors;
-  isRTL: boolean;
+  isArabic: boolean;
   t: (key: string) => string;
   onPress: () => void;
 };
@@ -18,12 +18,12 @@ type UnitCardProps = {
 export default function UnitCard({
   unit,
   colors,
-  isRTL,
+  isArabic,
   t,
   onPress,
 }: UnitCardProps) {
-  const { rowDirection, textAlign, writingDirection } = getRTLProps(isRTL);
-  const projectName = isRTL ? unit.projectAr : unit.project;
+  const { rowDirection, textAlign, writingDirection } = getLayoutDefaults(isArabic);
+  const projectName = isArabic ? unit.projectAr : unit.project;
 
   return (
     <TouchableOpacity
@@ -206,10 +206,10 @@ export default function UnitCard({
         </Text>
         <View style={[styles.linkRow, { flexDirection: rowDirection }]}>
           <Text style={[styles.linkText, { color: colors.primary }]}>
-            {isRTL ? "التفاصيل" : "Details"}
+            {isArabic ? "التفاصيل" : "Details"}
           </Text>
           <Ionicons
-            name={isRTL ? "arrow-back" : "arrow-forward"}
+            name={isArabic ? "arrow-back" : "arrow-forward"}
             size={14}
             color={colors.primary}
           />
@@ -321,5 +321,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
 });
+
 
 

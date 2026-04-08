@@ -15,7 +15,7 @@ import { api } from "@/services/api";
 import ScreenHeader from "@/components/ScreenHeader";
 import type { Unit, Contract, Document } from "@/types";
 import type { RootNavigationProp } from "@/navigation/types";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 
 export default function SearchScreen() {
   const { t } = useLanguage();
@@ -28,13 +28,13 @@ export default function SearchScreen() {
     docs: Document[];
   } | null>(null);
   const {
-    isRTL,
+    isArabic,
     direction,
     rowDirection,
     textAlign,
     writingDirection,
     alignStart,
-  } = useRTL();
+  } = useLayoutDefaults();
 
   const handleSearch = useCallback((text: string) => {
     setQuery(text);
@@ -163,7 +163,7 @@ export default function SearchScreen() {
                   writingDirection,
                 }}
               >
-                {isRTL ? u.projectAr : u.project}
+                {isArabic ? u.projectAr : u.project}
               </Text>
             </View>
           </TouchableOpacity>
@@ -219,5 +219,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
 });
+
 
 

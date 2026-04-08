@@ -37,7 +37,8 @@ export default function ScreenHeader({
   notificationTestID = "header-notifications-button",
 }: Props) {
   const nav = useNavigation<RootNavigationProp>();
-  const { isRTL } = useLanguage();
+  const { lang } = useLanguage();
+  const isRTL = lang === "ar";
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const textAlign = isRTL ? "right" : "left";

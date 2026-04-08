@@ -5,7 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useTheme } from "@/context/ThemeContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { APP_LOGO } from "@/constants/images";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 
 const slides = [
   {
@@ -32,8 +32,8 @@ export default function OnboardingScreen() {
   const [current, setCurrent] = useState(0);
   const isLast = current === slides.length - 1;
   const slide = slides[current];
-  const { direction, isRTL, textAlign, writingDirection, alignStart, rowDirection } =
-    useRTL();
+  const { direction, isArabic, textAlign, writingDirection, alignStart, rowDirection } =
+    useLayoutDefaults();
 
   return (
     <View
@@ -83,7 +83,7 @@ export default function OnboardingScreen() {
             styles.subtitle,
             {
               color: "#6b7280",
-              textAlign: isRTL ? textAlign : "center",
+              textAlign: isArabic ? textAlign : "center",
               writingDirection,
             },
           ]}
@@ -175,5 +175,6 @@ const styles = StyleSheet.create({
   nextBtn: { paddingVertical: 14, borderRadius: 12, alignItems: "center" },
   nextText: { fontSize: 16, fontWeight: "600" },
 });
+
 
 

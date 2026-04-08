@@ -13,7 +13,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import ScreenHeader from "@/components/ScreenHeader";
 import { SUPPORT_EMAIL } from "@/constants";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 
 export default function SupportScreen() {
   const { t } = useLanguage();
@@ -25,7 +25,7 @@ export default function SupportScreen() {
     textAlign,
     writingDirection,
     alignStart,
-  } = useRTL();
+  } = useLayoutDefaults();
   const faqs = Array.from({ length: 5 }, (_, i) => ({
     q: t(`faqQ${i + 1}`),
     a: t(`faqA${i + 1}`),
@@ -385,5 +385,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 });
+
 
 

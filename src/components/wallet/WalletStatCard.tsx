@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
-import { getRTLProps } from "@/utils/rtl";
+import { getLayoutDefaults } from "@/utils/layoutDefaults";
 
 export type WalletStat = {
   key: string;
@@ -16,15 +16,15 @@ export type WalletStat = {
 type WalletStatCardProps = {
   stat: WalletStat;
   colors: ThemeColors;
-  isRTL: boolean;
+  isArabic: boolean;
 };
 
 export default function WalletStatCard({
   stat,
   colors,
-  isRTL,
+  isArabic,
 }: WalletStatCardProps) {
-  const { rowDirection, textAlign, writingDirection } = getRTLProps(isRTL);
+  const { rowDirection, textAlign, writingDirection } = getLayoutDefaults(isArabic);
 
   return (
     <View
@@ -103,5 +103,6 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
 });
+
 
 

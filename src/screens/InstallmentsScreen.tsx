@@ -15,7 +15,7 @@ import ScreenHeader from "@/components/ScreenHeader";
 import StatusBadge from "@/components/StatusBadge";
 import { SkeletonList } from "@/components/SkeletonCard";
 import { getInstallmentStatusLabel } from "@/utils/labels";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 import type { Installment } from "@/types";
 import type { RootNavigationProp } from "@/navigation/types";
 
@@ -26,8 +26,8 @@ export default function InstallmentsScreen() {
   const [loading, setLoading] = useState(true);
   const [installments, setInstallments] = useState<Installment[]>([]);
   const [filter, setFilter] = useState("all");
-  const { direction, isRTL, rowDirection, textAlign, writingDirection, alignStart } =
-    useRTL();
+  const { direction, isArabic, rowDirection, textAlign, writingDirection, alignStart } =
+    useLayoutDefaults();
 
   useEffect(() => {
     api.getInstallments().then((data) => {
@@ -222,5 +222,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 });
+
 
 

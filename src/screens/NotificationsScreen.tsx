@@ -15,7 +15,7 @@ import ScreenHeader from "@/components/ScreenHeader";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 import type { Notification } from "@/types";
 
 export default function NotificationsScreen() {
@@ -25,8 +25,8 @@ export default function NotificationsScreen() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [filter, setFilter] = useState<"all" | "unread">("all");
 
-  const { direction, isRTL, rowDirection, textAlign, writingDirection } =
-    useRTL();
+  const { direction, isArabic, rowDirection, textAlign, writingDirection } =
+    useLayoutDefaults();
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
 
@@ -41,13 +41,13 @@ export default function NotificationsScreen() {
       : notifications;
 
   const latestTimeLabel = filteredNotifications[0]
-    ? isRTL
+    ? isArabic
       ? filteredNotifications[0].timeAr
       : filteredNotifications[0].time
     : null;
 
-  const summaryTitle = isRTL ? "مركز الإشعارات" : "Notification Center";
-  const summarySubtitle = isRTL
+  const summaryTitle = isArabic ? "مركز الإشعارات" : "Notification Center";
+  const summarySubtitle = isArabic
     ? "تابع آخر التنبيهات والعروض والتحديثات المهمة في مكان منظم."
     : "Keep track of important alerts, offers, and updates in one organized place.";
 
@@ -197,7 +197,7 @@ export default function NotificationsScreen() {
                 styles.heroFooterChip,
                 {
                   backgroundColor: colors.primary + "10",
-                  alignSelf: isRTL ? "flex-end" : "flex-start",
+                  alignSelf: "flex-start",
                   flexDirection: rowDirection,
                 },
               ]}
@@ -213,7 +213,7 @@ export default function NotificationsScreen() {
                   },
                 ]}
               >
-                {isRTL ? `آخر تحديث ${latestTimeLabel}` : `Latest update ${latestTimeLabel}`}
+                {isArabic ? `آخر تحديث ${latestTimeLabel}` : `Latest update ${latestTimeLabel}`}
               </Text>
             </View>
           )}
@@ -222,7 +222,7 @@ export default function NotificationsScreen() {
         <NotificationsFilterTabs
           activeFilter={filter}
           unreadCount={unreadCount}
-          isRTL={isRTL}
+          isArabic={isArabic}
           colors={colors}
           allLabel={t("allNotifications")}
           unreadLabel={t("unreadNotifications")}
@@ -237,7 +237,7 @@ export default function NotificationsScreen() {
               styles.inlineAction,
               {
                 backgroundColor: colors.muted,
-                alignSelf: isRTL ? "flex-end" : "flex-start",
+                alignSelf: "flex-start",
                 flexDirection: rowDirection,
               },
             ]}
@@ -257,7 +257,7 @@ export default function NotificationsScreen() {
                 },
               ]}
             >
-              {isRTL ? "تحديد الكل كمقروء" : "Mark all as read"}
+              {isArabic ? "تحديد الكل كمقروء" : "Mark all as read"}
             </Text>
           </TouchableOpacity>
         ) : null}
@@ -306,7 +306,7 @@ export default function NotificationsScreen() {
                 },
               ]}
             >
-              {isRTL
+              {isArabic
                 ? "سنظهر لك هنا كل التحديثات المهمة بمجرد وصولها."
                 : "Important updates will appear here as soon as they arrive."}
             </Text>
@@ -317,7 +317,7 @@ export default function NotificationsScreen() {
               key={notification.id}
               notification={{ ...notification, title: t(notification.title) }}
               colors={colors}
-              isRTL={isRTL}
+              isArabic={isArabic}
               onPress={() => markRead(notification.id)}
               onDelete={() => deleteNotification(notification.id)}
             />
@@ -436,5 +436,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+
+
 
 

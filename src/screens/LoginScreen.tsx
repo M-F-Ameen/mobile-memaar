@@ -11,7 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
-import { useRTL } from "@/utils/rtl";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 import { APP_LOGO } from "@/constants/images";
 
 export default function LoginScreen() {
@@ -20,7 +20,7 @@ export default function LoginScreen() {
   const nav = useNavigation<any>();
   const [showPassword, setShowPassword] = useState(false);
   const { direction, rowDirection, textAlign, writingDirection, alignEnd } =
-    useRTL();
+    useLayoutDefaults();
 
   return (
     <View
@@ -191,5 +191,6 @@ const styles = StyleSheet.create({
   signInText: { fontSize: 16, fontWeight: "600" },
   otp: { fontSize: 12, textAlign: "center", marginTop: 8 },
 });
+
 
 

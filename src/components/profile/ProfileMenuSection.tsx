@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
-import { getRTLProps } from "@/utils/rtl";
+import { getLayoutDefaults } from "@/utils/layoutDefaults";
 
 export type ProfileMenuItem = {
   icon: keyof typeof Ionicons.glyphMap;
@@ -15,16 +15,16 @@ export type ProfileMenuItem = {
 type ProfileMenuSectionProps = {
   items: ProfileMenuItem[];
   colors: ThemeColors;
-  isRTL: boolean;
+  isArabic: boolean;
 };
 
 export default function ProfileMenuSection({
   items,
   colors,
-  isRTL,
+  isArabic,
 }: ProfileMenuSectionProps) {
   const { rowDirection, textAlign, writingDirection, chevronForwardIcon } =
-    getRTLProps(isRTL);
+    getLayoutDefaults(isArabic);
 
   return (
     <View
@@ -111,5 +111,6 @@ const styles = StyleSheet.create({
     marginHorizontal: 18,
   },
 });
+
 
 

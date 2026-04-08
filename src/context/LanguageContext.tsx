@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState, useCallback } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { DevSettings, I18nManager, Platform } from "react-native";
 
 type Language = "en" | "ar";
 
@@ -8,7 +7,7 @@ interface LanguageContextType {
   lang: Language;
   setLang: (lang: Language) => void;
   t: (key: string) => string;
-  isRTL: boolean;
+  isArabic: boolean;
 }
 
 const translations: Record<Language, Record<string, string>> = {
@@ -431,27 +430,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
   const [lang, setLangState] = useState<Language>("en");
 
   React.useEffect(() => {
-    if (Platform.OS !== "web") {
-      I18nManager.allowRTL(true);
-      I18nManager.swapLeftAndRightInRTL(true);
-    }
-
     let mounted = true;
 
     AsyncStorage.getItem("memaar-lang").then((saved) => {
       if (!mounted) return;
       if (saved === "ar" || saved === "en") {
         setLangState(saved);
-
-        const nextIsRTL = saved === "ar";
-        const directionChanged = I18nManager.isRTL !== nextIsRTL;
-
-        if (Platform.OS !== "web" && directionChanged) {
-          I18nManager.allowRTL(true);
-          I18nManager.swapLeftAndRightInRTL(true);
-          I18nManager.forceRTL(nextIsRTL);
-          DevSettings.reload();
-        }
       }
     });
 
@@ -466,18 +450,6 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
 
       setLangState(l);
       AsyncStorage.setItem("memaar-lang", l);
-
-      const nextIsRTL = l === "ar";
-      const directionChanged = I18nManager.isRTL !== nextIsRTL;
-
-      if (Platform.OS !== "web" && directionChanged) {
-        I18nManager.allowRTL(true);
-        I18nManager.swapLeftAndRightInRTL(true);
-        I18nManager.forceRTL(nextIsRTL);
-
-        // Full RTL layout updates require a reload on native platforms.
-        DevSettings.reload();
-      }
     },
     [lang],
   );
@@ -486,10 +458,10 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
     (key: string) => translations[lang][key] || key,
     [lang],
   );
-  const isRTL = lang === "ar";
+  const isArabic = lang === "ar";
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t, isRTL }}>
+    <LanguageContext.Provider value={{ lang, setLang, t, isArabic }}>
       {children}
     </LanguageContext.Provider>
   );

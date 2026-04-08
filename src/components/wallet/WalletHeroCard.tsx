@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
-import { getRTLProps } from "@/utils/rtl";
+import { getLayoutDefaults } from "@/utils/layoutDefaults";
 
 type WalletHeroCardProps = {
   title: string;
@@ -12,7 +12,7 @@ type WalletHeroCardProps = {
   valueLabel: string;
   pendingLabel: string;
   colors: ThemeColors;
-  isRTL: boolean;
+  isArabic: boolean;
 };
 
 export default function WalletHeroCard({
@@ -23,9 +23,9 @@ export default function WalletHeroCard({
   valueLabel,
   pendingLabel,
   colors,
-  isRTL,
+  isArabic,
 }: WalletHeroCardProps) {
-  const { rowDirection, textAlign, writingDirection } = getRTLProps(isRTL);
+  const { rowDirection, textAlign, writingDirection } = getLayoutDefaults(isArabic);
 
   return (
     <View
@@ -129,7 +129,7 @@ export default function WalletHeroCard({
           styles.footerRow,
           {
             flexDirection: rowDirection,
-            alignSelf: isRTL ? "flex-end" : "flex-start",
+            alignSelf: "flex-start",
           },
         ]}
       >
@@ -260,5 +260,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
 });
+
+
 
 
