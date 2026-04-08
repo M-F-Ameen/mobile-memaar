@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "@/lib/react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
 import { getRTLProps } from "@/utils/rtl";
@@ -111,3 +111,4 @@ const styles = StyleSheet.create({
     marginHorizontal: 18,
   },
 });
+

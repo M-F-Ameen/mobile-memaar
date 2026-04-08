@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -8,7 +8,7 @@ import {
   Animated,
   useWindowDimensions,
   Platform,
-} from "react-native";
+} from "@/lib/react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
@@ -602,7 +602,7 @@ export default function DashboardScreen() {
             adjustsFontSizeToFit
             minimumFontScale={0.8}
           >
-            ≈ EGP {(user.points / POINTS_TO_EGP_RATIO).toLocaleString()}
+            � EGP {(user.points / POINTS_TO_EGP_RATIO).toLocaleString()}
           </Text>
         </View>
       </Animated.View>
@@ -1762,3 +1762,4 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 });
+

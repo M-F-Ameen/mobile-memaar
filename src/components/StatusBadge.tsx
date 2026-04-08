@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet } from "@/lib/react-native";
 import { useTheme } from "@/context/ThemeContext";
 import { platformTextTight } from "@/utils/platformStyles";
 import { useRTL } from "@/utils/rtl";
@@ -106,3 +106,4 @@ const styles = StyleSheet.create({
     ...platformTextTight,
   },
 });
+

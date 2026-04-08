@@ -1,9 +1,10 @@
 import React from "react";
 import { StatusBar } from "expo-status-bar";
-import { View } from "react-native";
+import { View } from "@/lib/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Toast from "react-native-toast-message";
+import { DirectionProvider } from "@/context/DirectionContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import AppNavigator from "@/navigation/AppNavigator";
@@ -27,7 +28,9 @@ export default function App() {
       <SafeAreaProvider>
         <ThemeProvider>
           <LanguageProvider>
-            <AppContent />
+            <DirectionProvider>
+              <AppContent />
+            </DirectionProvider>
           </LanguageProvider>
         </ThemeProvider>
       </SafeAreaProvider>

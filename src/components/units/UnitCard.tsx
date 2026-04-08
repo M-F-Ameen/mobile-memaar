@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "@/lib/react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
 import StatusBadge from "@/components/StatusBadge";
@@ -321,3 +321,4 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
 });
+

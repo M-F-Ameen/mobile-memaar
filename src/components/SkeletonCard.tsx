@@ -1,5 +1,5 @@
 import React from "react";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet } from "@/lib/react-native";
 import { useTheme } from "@/context/ThemeContext";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -52,3 +52,4 @@ const styles = StyleSheet.create({
   card: { borderRadius: 16, padding: 16, gap: 12, height: 96 },
   line: { height: 14, borderRadius: 7 },
 });
+

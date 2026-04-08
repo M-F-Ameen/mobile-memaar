@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Image,
-} from "react-native";
+} from "@/lib/react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
@@ -191,3 +191,4 @@ const styles = StyleSheet.create({
   signInText: { fontSize: 16, fontWeight: "600" },
   otp: { fontSize: 12, textAlign: "center", marginTop: 8 },
 });
+

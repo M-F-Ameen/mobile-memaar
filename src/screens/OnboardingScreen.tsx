@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet, Image } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, Image } from "@/lib/react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useTheme } from "@/context/ThemeContext";
@@ -175,3 +175,4 @@ const styles = StyleSheet.create({
   nextBtn: { paddingVertical: 14, borderRadius: 12, alignItems: "center" },
   nextText: { fontSize: 16, fontWeight: "600" },
 });
+

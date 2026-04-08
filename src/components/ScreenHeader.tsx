@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "@/lib/react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import IconActionButton from "@/components/IconActionButton";
@@ -188,3 +188,4 @@ const styles = StyleSheet.create({
     textAlign: "left",
   },
 });
+

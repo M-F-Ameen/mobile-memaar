@@ -6,7 +6,7 @@ import {
   Text,
   TouchableOpacity,
   View,
-} from "react-native";
+} from "@/lib/react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import ScreenHeader from "@/components/ScreenHeader";
@@ -398,3 +398,4 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 });
+

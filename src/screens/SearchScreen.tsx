@@ -6,7 +6,7 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
-} from "react-native";
+} from "@/lib/react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
@@ -219,3 +219,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
 });
+

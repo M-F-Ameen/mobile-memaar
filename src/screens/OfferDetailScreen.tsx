@@ -5,7 +5,7 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
-} from "react-native";
+} from "@/lib/react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRoute, useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
@@ -347,3 +347,4 @@ const styles = StyleSheet.create({
   termsCard: { borderRadius: 24, padding: 20, borderWidth: 1 },
   cta: { paddingVertical: 16, borderRadius: 24, alignItems: "center" },
 });
+

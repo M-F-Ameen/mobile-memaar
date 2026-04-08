@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import { Platform } from "react-native";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function getRTLProps(isRTL: boolean) {
@@ -7,7 +6,7 @@ export function getRTLProps(isRTL: boolean) {
 
   return {
     isRTL,
-    direction: Platform.OS === "web" ? navigationDirection : undefined,
+    direction: navigationDirection,
     navigationDirection,
     rowDirection: isRTL ? "row-reverse" : "row",
     textAlign: isRTL ? "right" : "left",

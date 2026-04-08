@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Alert,
-} from "react-native";
+} from "@/lib/react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
@@ -216,3 +216,4 @@ const styles = StyleSheet.create({
   optionCard: { borderRadius: 24, padding: 20, borderWidth: 1, gap: 16 },
   redeemBtn: { paddingVertical: 14, borderRadius: 16, alignItems: "center" },
 });
+

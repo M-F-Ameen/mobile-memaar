@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "@/lib/react-native";
 import { Ionicons } from "@expo/vector-icons";
 import ScreenHeader from "@/components/ScreenHeader";
 import { SkeletonList } from "@/components/SkeletonCard";
@@ -309,3 +309,4 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
 });
+

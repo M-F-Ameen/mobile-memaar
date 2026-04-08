@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   View,
   useWindowDimensions,
-} from "react-native";
+} from "@/lib/react-native";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import ContractCard from "@/components/contracts/ContractCard";
@@ -104,3 +104,4 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
 });
+

@@ -1,4 +1,4 @@
-import { Platform, type TextStyle, type ViewStyle } from "react-native";
+import { Platform, type TextStyle, type ViewStyle } from "@/lib/react-native";
 
 type ShadowPreset = "card" | "raised" | "icon";
 
@@ -50,3 +50,4 @@ export const platformTextTight: TextStyle =
         textAlignVertical: "center",
       }
     : {};
+

@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   View,
   type ImageSourcePropType,
-} from "react-native";
+} from "@/lib/react-native";
 import { getShadow } from "@/utils/platformStyles";
 
 interface UserAvatarProps {
@@ -105,3 +105,4 @@ const styles = StyleSheet.create({
     borderColor: "rgba(255,255,255,0.55)",
   },
 });
+

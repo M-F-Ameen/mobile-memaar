@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { View, Text, StyleSheet, Image } from "react-native";
+import { View, Text, StyleSheet, Image } from "@/lib/react-native";
 import { useNavigation } from "@react-navigation/native";
 import { APP_NAME, SPLASH_DURATION_MS } from "@/constants";
 import { APP_LOGO } from "@/constants/images";
@@ -44,3 +44,4 @@ const styles = StyleSheet.create({
     letterSpacing: 4,
   },
 });
+

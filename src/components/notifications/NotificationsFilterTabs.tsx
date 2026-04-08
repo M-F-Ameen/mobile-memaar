@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "@/lib/react-native";
 import type { ThemeColors } from "@/constants/theme";
 import { getRTLProps } from "@/utils/rtl";
 
@@ -123,3 +123,4 @@ const styles = StyleSheet.create({
     fontWeight: "800",
   },
 });
+

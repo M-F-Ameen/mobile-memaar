@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   View,
   useWindowDimensions,
-} from "react-native";
+} from "@/lib/react-native";
 import { Ionicons } from "@expo/vector-icons";
 import NotificationCard from "@/components/notifications/NotificationCard";
 import NotificationsFilterTabs from "@/components/notifications/NotificationsFilterTabs";
@@ -436,3 +436,4 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+
