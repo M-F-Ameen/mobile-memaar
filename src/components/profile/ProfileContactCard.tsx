@@ -73,7 +73,7 @@ type ContactRowProps = {
   isArabic: boolean;
   rowDirection: "row" | "row-reverse";
   textAlign: "left" | "right";
-  writingDirection: "ltr";
+  writingDirection: "ltr" | "rtl";
   alignStart: "flex-start" | "flex-end";
 };
 

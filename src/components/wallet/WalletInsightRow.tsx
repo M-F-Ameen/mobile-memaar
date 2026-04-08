@@ -2,6 +2,7 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
+import { getLayoutDefaults } from "@/utils/layoutDefaults";
 
 type WalletInsightRowProps = {
   label: string;
@@ -20,8 +21,7 @@ export default function WalletInsightRow({
   colors,
   isArabic,
 }: WalletInsightRowProps) {
-  const rowDirection = "row";
-  const textAlign = "left";
+  const { rowDirection, textAlign, alignStart } = getLayoutDefaults(isArabic);
 
   return (
     <View
@@ -37,14 +37,14 @@ export default function WalletInsightRow({
       <View style={[styles.iconShell, { backgroundColor: colors.muted }]}>
         <Ionicons name={icon} size={18} color={valueColor} />
       </View>
-      <View style={styles.copy}>
+      <View style={[styles.copy, { alignItems: alignStart }]}>
         <Text
           style={[
             styles.label,
             {
               color: colors.mutedForeground,
               textAlign,
-              writingDirection: "ltr",
+              writingDirection: isArabic ? "rtl" : "ltr",
             },
           ]}
         >

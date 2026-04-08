@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+﻿import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -7,7 +7,6 @@ import {
   StyleSheet,
   Animated,
   useWindowDimensions,
-  Platform,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -26,6 +25,7 @@ import {
 import { HOME_GOLD } from "@/constants/homeGold";
 import type { User } from "@/types";
 import type { RootNavigationProp } from "@/navigation/types";
+import { useLayoutDefaults } from "@/utils/layoutDefaults";
 
 export default function DashboardScreen() {
   const { t, isArabic } = useLanguage();
@@ -241,11 +241,8 @@ export default function DashboardScreen() {
     },
   ];
 
-  const rowDirection = "row";
-  const textAlign = "left";
-  const alignStart = "flex-start";
-  const writingDirection = "ltr";
-  const direction = Platform.OS === "web" ? writingDirection : undefined;
+  const { direction, rowDirection, textAlign, alignStart, writingDirection } =
+    useLayoutDefaults();
   const firstName = (isArabic ? user?.nameAr : user?.name)?.split(" ")[0] ?? "";
   const greeting = `${t("welcomeShort")} ${firstName}`;
   const isSmallScreen = screenWidth < 360;
@@ -602,7 +599,7 @@ export default function DashboardScreen() {
             adjustsFontSizeToFit
             minimumFontScale={0.8}
           >
-            � EGP {(user.points / POINTS_TO_EGP_RATIO).toLocaleString()}
+            ˜ EGP {(user.points / POINTS_TO_EGP_RATIO).toLocaleString()}
           </Text>
         </View>
       </Animated.View>
@@ -1762,6 +1759,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 });
+
 
 
 

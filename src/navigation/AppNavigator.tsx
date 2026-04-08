@@ -83,9 +83,10 @@ function CenterTabBarButton({
 
 function MainTabs() {
   const { isDark } = useTheme();
-  const { t } = useLanguage();
+  const { t, isArabic } = useLanguage();
   const insets = useSafeAreaInsets();
   const accentColor = isDark ? GOLD_ACCENT_HIGHLIGHT : GOLD_ACCENT_BASE;
+  const navigationDirection = isArabic ? "rtl" : "ltr";
 
   return (
     <Tab.Navigator
@@ -98,6 +99,7 @@ function MainTabs() {
           borderTopColor: isDark ? "#2d3542" : "#dfdfe2",
           paddingBottom: Math.max(insets.bottom, 8),
           height: 76 + insets.bottom,
+          direction: navigationDirection,
         },
         tabBarActiveTintColor: accentColor,
         tabBarInactiveTintColor: isDark ? "#c9ced6" : "#1f242b",
@@ -172,14 +174,16 @@ function MainTabs() {
 
 export default function AppNavigator() {
   const { colors } = useTheme();
+  const { isArabic } = useLanguage();
+  const navigationDirection = isArabic ? "rtl" : "ltr";
 
   return (
-    <NavigationContainer>
+    <NavigationContainer direction={navigationDirection}>
       <Stack.Navigator
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: colors.background },
-          animation: "slide_from_right",
+          animation: isArabic ? "slide_from_left" : "slide_from_right",
         }}
       >
         <Stack.Screen name="Splash" component={SplashScreen} />
