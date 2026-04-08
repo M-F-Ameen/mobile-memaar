@@ -28,21 +28,12 @@ export default function ScreenHeader({
       onPress={() => nav.goBack()}
       style={[styles.backBtn, { backgroundColor: colors.muted }]}
     >
-      <Ionicons
-        name={backIcon}
-        size={22}
-        color={colors.foreground}
-      />
+      <Ionicons name={backIcon} size={22} color={colors.foreground} />
     </TouchableOpacity>
   ) : null;
 
-  const iconCluster =
-    backButton || rightAction ? (
-      <View style={styles.iconCluster}>
-        {rightAction}
-        {backButton}
-      </View>
-    ) : null;
+  const leftSlot = isRTL ? rightAction : backButton;
+  const rightSlot = isRTL ? backButton : rightAction;
 
   return (
     <View
@@ -51,43 +42,43 @@ export default function ScreenHeader({
         {
           backgroundColor: colors.background,
           paddingTop: insets.top + 14,
+          direction: "ltr",
         },
       ]}
       testID="screen-header"
     >
-      {isRTL ? (
-        <>
-          <Text
-            style={[
-              styles.title,
-              {
-                color: colors.foreground,
-                textAlign,
-                writingDirection,
-                alignSelf: "stretch",
-              },
-            ]}
-            numberOfLines={1}
-          >
-            {title}
-          </Text>
-          {iconCluster}
-        </>
-      ) : (
-        <>
-          {backButton}
-          <Text
-            style={[
-              styles.title,
-              { color: colors.foreground, textAlign, writingDirection },
-            ]}
-            numberOfLines={1}
-          >
-            {title}
-          </Text>
-          {rightAction && <View>{rightAction}</View>}
-        </>
-      )}
+      <View
+        style={[
+          styles.sideSlot,
+          isRTL ? styles.sideSlotRtl : styles.sideSlotLtr,
+        ]}
+      >
+        {leftSlot}
+      </View>
+      <View
+        style={[
+          styles.titleSlot,
+          isRTL ? styles.titleSlotRtl : styles.titleSlotLtr,
+        ]}
+      >
+        <Text
+          style={[
+            styles.title,
+            { color: colors.foreground, textAlign, writingDirection },
+          ]}
+          numberOfLines={1}
+        >
+          {title}
+        </Text>
+      </View>
+      <View
+        style={[
+          styles.sideSlot,
+          isRTL ? styles.sideSlotRtl : styles.sideSlotLtr,
+        ]}
+      >
+        {rightSlot}
+      </View>
     </View>
   );
 }
@@ -100,6 +91,16 @@ const styles = StyleSheet.create({
     paddingBottom: 14,
     gap: 8,
   },
+  sideSlot: {
+    flexShrink: 0,
+    justifyContent: "center",
+  },
+  sideSlotLtr: {
+    alignItems: "flex-start",
+  },
+  sideSlotRtl: {
+    alignItems: "flex-end",
+  },
   backBtn: {
     width: 40,
     height: 40,
@@ -107,11 +108,19 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  iconCluster: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    marginStart: 8,
+  titleSlot: {
+    flex: 1,
+    minWidth: 0,
   },
-  title: { flex: 1, fontSize: 20, fontWeight: "700", textAlign: "left" },
+  titleSlotLtr: {
+    alignItems: "flex-start",
+  },
+  titleSlotRtl: {
+    alignItems: "flex-end",
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: "700",
+    textAlign: "left",
+  },
 });

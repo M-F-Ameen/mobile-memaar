@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
+import {
+  ScrollView,
+  StyleSheet,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import IconActionButton from "@/components/IconActionButton";
 import ContractCard from "@/components/contracts/ContractCard";
@@ -37,7 +42,7 @@ export default function ContractsScreen() {
       <ScreenHeader
         title={t("myContracts")}
         rightAction={
-          <View style={[styles.headerActions, { flexDirection: rowDirection }]}>
+          <View>
             <IconActionButton
               icon="search-outline"
               onPress={() => nav.navigate("Search")}

@@ -1,27 +1,17 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { View, Text, StyleSheet, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { APP_NAME, SPLASH_DURATION_MS } from "@/constants";
 
 export default function SplashScreen() {
   const nav = useNavigation<any>();
-  const [text, setText] = useState("");
-  const splashDuration = 4000;
-  const typeInterval = __DEV__ ? 200 : 600;
 
   useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      setText(APP_NAME.slice(0, i + 1));
-      i++;
-      if (i >= APP_NAME.length) clearInterval(interval);
-    }, typeInterval);
-    const timeout = setTimeout(() => nav.replace("Onboarding"), splashDuration);
+    const timeout = setTimeout(() => nav.replace("Onboarding"), SPLASH_DURATION_MS);
     return () => {
-      clearInterval(interval);
       clearTimeout(timeout);
     };
-  }, [nav, splashDuration, typeInterval]);
+  }, [nav]);
 
   return (
     <View style={styles.container} testID="splash-screen">
@@ -30,10 +20,7 @@ export default function SplashScreen() {
         style={styles.logoImage}
         resizeMode="contain"
       />
-      <Text style={styles.title}>
-        {text}
-        <Text style={styles.cursor}>|</Text>
-      </Text>
+      <Text style={styles.title}>{APP_NAME}</Text>
     </View>
   );
 }
@@ -53,5 +40,4 @@ const styles = StyleSheet.create({
     color: "white",
     letterSpacing: 4,
   },
-  cursor: { opacity: 0.5 },
 });
