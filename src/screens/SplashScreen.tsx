@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  logoImage: { width: 120, height: 120, marginBottom: 16 },
+  logoImage: { width: 240, height: 240, marginBottom: 16 },
   logo: { fontSize: 64, color: "#b89836", marginBottom: 24 },
   title: {
     fontSize: 28,
