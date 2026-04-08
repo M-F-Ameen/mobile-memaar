@@ -24,7 +24,7 @@ import {
 } from "@/constants";
 import { HOME_GOLD } from "@/constants/homeGold";
 import type { User } from "@/types";
-import type { RootNavigationProp } from "@/navigation/types";
+import type { TabRootNavigationProp } from "@/navigation/types";
 import { useLayoutDefaults } from "@/utils/layoutDefaults";
 
 export default function DashboardScreen() {
@@ -32,7 +32,7 @@ export default function DashboardScreen() {
   const { colors, isDark } = useTheme();
   const insets = useSafeAreaInsets();
   const { width: screenWidth } = useWindowDimensions();
-  const nav = useNavigation<RootNavigationProp>();
+  const nav = useNavigation<TabRootNavigationProp>();
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<User | null>(null);
 
@@ -199,7 +199,7 @@ export default function DashboardScreen() {
       icon: "business-outline" as const,
       value: unitsCount,
       eyebrow: t("myUnits"),
-      onPress: () => nav.navigate("MainTabs", { screen: "Units" }),
+      onPress: () => nav.navigate("Units"),
       backgroundColor: isDark ? "#232a36" : "#ffffff",
       borderColor: isDark ? "#313b4a" : "#dde3ec",
       iconBackground: isDark ? "rgba(196,165,90,0.16)" : "rgba(196,165,90,0.14)",
@@ -1160,7 +1160,7 @@ export default function DashboardScreen() {
             {t("activeOffers")}
           </Text>
           <TouchableOpacity
-            onPress={() => nav.navigate("MainTabs", { screen: "Offers" })}
+            onPress={() => nav.navigate("Offers")}
           >
             <Text
               style={{
