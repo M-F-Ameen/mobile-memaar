@@ -11,7 +11,7 @@ export function getRTLProps(isRTL: boolean) {
     alignStart: isRTL ? "flex-end" : "flex-start",
     alignEnd: isRTL ? "flex-start" : "flex-end",
     badgeAlign: isRTL ? "left" : "right",
-    backIcon: isRTL ? "arrow-forward" : "arrow-back",
+    backIcon: "arrow-back",
     forwardIcon: isRTL ? "arrow-back" : "arrow-forward",
     chevronForwardIcon: isRTL ? "chevron-back" : "chevron-forward",
     stackAnimation: isRTL ? "slide_from_left" : "slide_from_right",
