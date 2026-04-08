@@ -72,12 +72,18 @@ export default function SupportScreen() {
                 fontWeight: "700",
                 color: colors.foreground,
                 textAlign,
+                writingDirection,
               }}
             >
               {t("callUs")}
             </Text>
             <Text
-              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+              style={{
+                fontSize: 13,
+                color: colors.mutedForeground,
+                textAlign,
+                writingDirection,
+              }}
             >
               {t("available24")}
             </Text>
@@ -110,12 +116,18 @@ export default function SupportScreen() {
                 fontWeight: "700",
                 color: colors.foreground,
                 textAlign,
+                writingDirection,
               }}
             >
               {t("whatsapp")}
             </Text>
             <Text
-              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+              style={{
+                fontSize: 13,
+                color: colors.mutedForeground,
+                textAlign,
+                writingDirection,
+              }}
             >
               {t("quickResponse")}
             </Text>
@@ -135,6 +147,7 @@ export default function SupportScreen() {
               color: colors.foreground,
               marginBottom: 12,
               textAlign,
+              writingDirection,
             }}
           >
             {t("faqTitle")}
@@ -202,6 +215,7 @@ export default function SupportScreen() {
               color: colors.foreground,
               marginBottom: 12,
               textAlign,
+              writingDirection,
             }}
           >
             {t("contactForm")}
@@ -231,6 +245,7 @@ export default function SupportScreen() {
                 borderColor: colors.border,
                 color: colors.foreground,
                 textAlign,
+                writingDirection,
               },
             ]}
           />
@@ -262,6 +277,8 @@ export default function SupportScreen() {
                 fontSize: 15,
                 fontWeight: "700",
                 color: colors.primaryForeground,
+                textAlign,
+                writingDirection,
               }}
             >
               {t("sendMessage")}
@@ -292,7 +309,12 @@ export default function SupportScreen() {
           </View>
           <View style={{ alignItems: alignStart }}>
             <Text
-              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+              style={{
+                fontSize: 13,
+                color: colors.mutedForeground,
+                textAlign,
+                writingDirection,
+              }}
             >
               {t("emailSupport")}
             </Text>
@@ -302,6 +324,7 @@ export default function SupportScreen() {
                 fontWeight: "700",
                 color: colors.foreground,
                 textAlign,
+                writingDirection,
               }}
             >
               {SUPPORT_EMAIL}

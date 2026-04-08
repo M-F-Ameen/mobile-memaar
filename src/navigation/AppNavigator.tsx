@@ -173,10 +173,10 @@ function MainTabs() {
 
 export default function AppNavigator() {
   const { colors } = useTheme();
-  const { direction, stackAnimation } = useRTL();
+  const { navigationDirection, stackAnimation } = useRTL();
 
   return (
-    <NavigationContainer direction={direction}>
+    <NavigationContainer direction={navigationDirection}>
       <Stack.Navigator
         screenOptions={{
           headerShown: false,

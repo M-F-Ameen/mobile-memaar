@@ -2,6 +2,7 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
+import { getRTLProps } from "@/utils/rtl";
 
 type ProfileContactCardProps = {
   emailLabel: string;
@@ -20,9 +21,8 @@ export default function ProfileContactCard({
   colors,
   isRTL,
 }: ProfileContactCardProps) {
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
-  const alignStart = isRTL ? "flex-end" : "flex-start";
+  const { rowDirection, textAlign, writingDirection, alignStart } =
+    getRTLProps(isRTL);
 
   return (
     <View
@@ -42,6 +42,7 @@ export default function ProfileContactCard({
         isRTL={isRTL}
         rowDirection={rowDirection}
         textAlign={textAlign}
+        writingDirection={writingDirection}
         alignStart={alignStart}
       />
       <View style={[styles.divider, { backgroundColor: colors.border }]} />
@@ -55,6 +56,7 @@ export default function ProfileContactCard({
         isRTL={isRTL}
         rowDirection={rowDirection}
         textAlign={textAlign}
+        writingDirection={writingDirection}
         alignStart={alignStart}
       />
     </View>
@@ -71,6 +73,7 @@ type ContactRowProps = {
   isRTL: boolean;
   rowDirection: "row" | "row-reverse";
   textAlign: "left" | "right";
+  writingDirection: "ltr" | "rtl";
   alignStart: "flex-start" | "flex-end";
 };
 
@@ -84,6 +87,7 @@ function ContactRow({
   isRTL,
   rowDirection,
   textAlign,
+  writingDirection,
   alignStart,
 }: ContactRowProps) {
   return (
@@ -98,7 +102,7 @@ function ContactRow({
             {
               color: colors.mutedForeground,
               textAlign,
-              writingDirection: isRTL ? "rtl" : "ltr",
+              writingDirection,
             },
           ]}
         >
@@ -110,7 +114,7 @@ function ContactRow({
             {
               color: colors.foreground,
               textAlign,
-              writingDirection: isRTL ? "rtl" : "ltr",
+              writingDirection,
             },
           ]}
         >

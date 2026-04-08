@@ -21,7 +21,8 @@ export default function SettingsScreen() {
   const nav = useNavigation<any>();
   const [pushNotif, setPushNotif] = useState(true);
   const [emailNotif, setEmailNotif] = useState(true);
-  const { direction, rowDirection, textAlign, chevronForwardIcon } = useRTL();
+  const { direction, rowDirection, textAlign, writingDirection, chevronForwardIcon } =
+    useRTL();
 
   return (
     <View
@@ -54,7 +55,7 @@ export default function SettingsScreen() {
           <Text
             style={[
               styles.sectionTitle,
-              { color: colors.foreground, textAlign },
+              { color: colors.foreground, textAlign, writingDirection },
             ]}
           >
             {t("language")}
@@ -93,6 +94,7 @@ export default function SettingsScreen() {
                     color: lang === l ? colors.primary : colors.foreground,
                     fontWeight: lang === l ? "600" : "400",
                     textAlign,
+                    writingDirection,
                   }}
                 >
                   {l === "en" ? t("english") : t("arabic")}
@@ -123,7 +125,7 @@ export default function SettingsScreen() {
           <Text
             style={[
               styles.sectionTitle,
-              { color: colors.foreground, textAlign },
+              { color: colors.foreground, textAlign, writingDirection },
             ]}
           >
             {t("appearance")}
@@ -186,6 +188,7 @@ export default function SettingsScreen() {
                       ? colors.primaryForeground
                       : colors.foreground,
                     textAlign,
+                    writingDirection,
                     marginBottom: 2,
                   }}
                 >
@@ -198,6 +201,7 @@ export default function SettingsScreen() {
                       ? colors.primaryForeground + "cc"
                       : colors.mutedForeground,
                     textAlign,
+                    writingDirection,
                   }}
                 >
                   {isDark ? "Switch to dark theme" : "Switch to light theme"}
@@ -226,7 +230,7 @@ export default function SettingsScreen() {
           <Text
             style={[
               styles.sectionTitle,
-              { color: colors.foreground, textAlign },
+              { color: colors.foreground, textAlign, writingDirection },
             ]}
           >
             {t("notifications")}
@@ -289,6 +293,7 @@ export default function SettingsScreen() {
                       ? colors.primaryForeground
                       : colors.foreground,
                     textAlign,
+                    writingDirection,
                     marginBottom: 2,
                   }}
                 >
@@ -301,6 +306,7 @@ export default function SettingsScreen() {
                       ? colors.primaryForeground + "cc"
                       : colors.mutedForeground,
                     textAlign,
+                    writingDirection,
                   }}
                 >
                   {pushNotif
@@ -374,6 +380,7 @@ export default function SettingsScreen() {
                       ? colors.primaryForeground
                       : colors.foreground,
                     textAlign,
+                    writingDirection,
                     marginBottom: 2,
                   }}
                 >
@@ -386,6 +393,7 @@ export default function SettingsScreen() {
                       ? colors.primaryForeground + "cc"
                       : colors.mutedForeground,
                     textAlign,
+                    writingDirection,
                   }}
                 >
                   {emailNotif
@@ -416,7 +424,7 @@ export default function SettingsScreen() {
           <Text
             style={[
               styles.sectionTitle,
-              { color: colors.foreground, textAlign },
+              { color: colors.foreground, textAlign, writingDirection },
             ]}
           >
             {t("about")}
@@ -428,6 +436,7 @@ export default function SettingsScreen() {
                 fontSize: 15,
                 color: colors.foreground,
                 textAlign,
+                writingDirection,
               }}
             >
               {t("privacyPolicy")}
@@ -445,11 +454,12 @@ export default function SettingsScreen() {
                 fontSize: 15,
                 color: colors.foreground,
                 textAlign,
+                writingDirection,
               }}
             >
               {t("appVersion")}
             </Text>
-            <Text style={{ color: colors.mutedForeground, textAlign }}>
+            <Text style={{ color: colors.mutedForeground, textAlign, writingDirection }}>
               {APP_VERSION}
             </Text>
           </View>
@@ -466,6 +476,7 @@ export default function SettingsScreen() {
               fontWeight: "600",
               color: colors.destructive,
               textAlign,
+              writingDirection,
             }}
           >
             {t("logout")}

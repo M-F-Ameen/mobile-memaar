@@ -7,6 +7,7 @@ import {
   StyleSheet,
   Animated,
   useWindowDimensions,
+  Platform,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -243,6 +244,8 @@ export default function DashboardScreen() {
   const rowDirection = isRTL ? "row-reverse" : "row";
   const textAlign = isRTL ? "right" : "left";
   const alignStart = isRTL ? "flex-end" : "flex-start";
+  const writingDirection = isRTL ? "rtl" : "ltr";
+  const direction = Platform.OS === "web" ? writingDirection : undefined;
   const firstName = (isRTL ? user?.nameAr : user?.name)?.split(" ")[0] ?? "";
   const greeting = `${t("welcomeShort")} ${firstName}`;
   const isSmallScreen = screenWidth < 360;
@@ -420,7 +423,7 @@ export default function DashboardScreen() {
     <ScrollView
       style={{
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       contentContainerStyle={{ paddingBottom: contentBottomPadding }}
       testID="dashboard-screen"
@@ -468,6 +471,7 @@ export default function DashboardScreen() {
               color: loyaltyGold,
               fontWeight: "500",
               textAlign,
+              writingDirection,
               flexShrink: 1,
             }}
             numberOfLines={1}
@@ -476,11 +480,13 @@ export default function DashboardScreen() {
           </Text>
           <View style={[styles.tierBadge, { backgroundColor: homepageGold }]}>
             <Text
-              style={{
-                fontSize: 11,
-                fontWeight: "700",
-                color: homepageGoldText,
-              }}
+            style={{
+              fontSize: 11,
+              fontWeight: "700",
+              color: homepageGoldText,
+              textAlign: "center",
+              writingDirection,
+            }}
             >
               {user.tier}
             </Text>
@@ -502,6 +508,7 @@ export default function DashboardScreen() {
               fontWeight: "800",
               color: pointsGoldShadow,
               textAlign,
+              writingDirection,
               letterSpacing: 0.4,
               transform: [{ translateY: 2 }],
               ...platformTextTight,
@@ -522,6 +529,7 @@ export default function DashboardScreen() {
               fontWeight: "800",
               color: pointsGoldShine,
               textAlign,
+              writingDirection,
               letterSpacing: 0.4,
               transform: [{ translateY: -1 }],
               ...platformTextTight,
@@ -538,6 +546,7 @@ export default function DashboardScreen() {
               fontWeight: "800",
               color: loyaltyGold,
               textAlign,
+              writingDirection,
               letterSpacing: 0.4,
               ...platformTextTight,
             }}
@@ -573,6 +582,7 @@ export default function DashboardScreen() {
                 color: loyaltyGold,
                 fontWeight: "500",
                 textAlign,
+                writingDirection,
                 flexShrink: 1,
               }}
               numberOfLines={1}
@@ -585,6 +595,7 @@ export default function DashboardScreen() {
               fontSize: 14,
               color: loyaltyGoldMuted,
               textAlign,
+              writingDirection,
               flexShrink: 1,
             }}
             numberOfLines={1}
@@ -601,7 +612,7 @@ export default function DashboardScreen() {
           styles.statsRow,
           {
             flexDirection: isCompactScreen ? "column" : rowDirection,
-            direction: isRTL ? "rtl" : "ltr",
+            direction,
             gap: isSmallScreen ? 12 : 16,
             paddingHorizontal: horizontalPadding,
             marginTop: sectionMarginTop - 4,
@@ -632,7 +643,7 @@ export default function DashboardScreen() {
                 padding: baseCardPadding,
                 width: isCompactScreen ? "100%" : undefined,
                 minHeight: isSmallScreen ? 124 : 136,
-                direction: isRTL ? "rtl" : "ltr",
+                direction,
               },
             ]}
           >
@@ -822,7 +833,12 @@ export default function DashboardScreen() {
         <Text
           style={[
             styles.sectionTitle,
-            { color: colors.foreground, textAlign, fontSize: sectionTitleSize },
+            {
+              color: colors.foreground,
+              textAlign,
+              writingDirection,
+              fontSize: sectionTitleSize,
+            },
           ]}
           numberOfLines={1}
         >
@@ -832,7 +848,7 @@ export default function DashboardScreen() {
           style={{
             gap: quickActionGap,
             flexDirection: rowDirection,
-            direction: isRTL ? "rtl" : "ltr",
+            direction,
           }}
         >
           {quickActions.map(({ icon, label, screen }) => {
@@ -848,7 +864,7 @@ export default function DashboardScreen() {
                 style={[
                   styles.quickAction,
                   {
-                    direction: isRTL ? "rtl" : "ltr",
+                    direction,
                     width: quickActionWidth,
                   },
                 ]}
@@ -947,7 +963,7 @@ export default function DashboardScreen() {
               backgroundColor: paymentCardSurface,
               borderColor: paymentCardBorder,
               flexDirection: rowDirection,
-              direction: isRTL ? "rtl" : "ltr",
+              direction,
               borderRadius: cardRadius,
               padding: baseCardPadding,
             },
@@ -971,7 +987,7 @@ export default function DashboardScreen() {
               justifyContent: "space-between",
               width: "100%",
               paddingHorizontal: isSmallScreen ? 4 : 8,
-              direction: isRTL ? "rtl" : "ltr",
+              direction,
               gap: isSmallScreen ? 8 : 12,
             }}
           >
@@ -1023,7 +1039,7 @@ export default function DashboardScreen() {
                 alignItems: alignStart,
                 flex: 1,
                 marginStart: isSmallScreen ? 8 : 12,
-                direction: isRTL ? "rtl" : "ltr",
+                direction,
               }}
             >
               <Text
@@ -1128,7 +1144,7 @@ export default function DashboardScreen() {
             justifyContent: "space-between",
             alignItems: "center",
             marginBottom: 16,
-            direction: isRTL ? "rtl" : "ltr",
+            direction,
           }}
         >
           <Text
@@ -1182,7 +1198,7 @@ export default function DashboardScreen() {
                   padding: isSmallScreen ? 18 : 20,
                   backgroundColor: offer.bg,
                   borderColor: offer.footerBorder,
-                  direction: isRTL ? "rtl" : "ltr",
+                  direction,
                 },
               ]}
             >
@@ -1248,11 +1264,12 @@ export default function DashboardScreen() {
                   >
                     <Text
                       style={{
-                        fontSize: 11,
-                        fontWeight: "700",
-                        color: offer.textColor,
-                        textAlign,
-                        textTransform: "uppercase",
+                fontSize: 11,
+                fontWeight: "700",
+                color: offer.textColor,
+                textAlign,
+                writingDirection,
+                textTransform: "uppercase",
                         letterSpacing: 0.3,
                       }}
                       numberOfLines={1}
@@ -1281,6 +1298,7 @@ export default function DashboardScreen() {
                       fontWeight: "700",
                       color: offer.textColor,
                       textAlign,
+                      writingDirection,
                       ...platformTextTight,
                     }}
                     numberOfLines={1}
@@ -1295,6 +1313,7 @@ export default function DashboardScreen() {
                   fontWeight: "800",
                   color: offer.textColor,
                   textAlign,
+                  writingDirection,
                   flexShrink: 1,
                   lineHeight: isSmallScreen ? 22 : 24,
                   ...platformTextTight,
@@ -1309,6 +1328,7 @@ export default function DashboardScreen() {
                   color: offer.textColor + "CC",
                   marginTop: 8,
                   textAlign,
+                  writingDirection,
                   flexShrink: 1,
                   lineHeight: 18,
                 }}
@@ -1344,6 +1364,7 @@ export default function DashboardScreen() {
                       fontWeight: "600",
                       color: offer.textColor,
                       textAlign,
+                      writingDirection,
                       ...platformTextTight,
                     }}
                     numberOfLines={1}
@@ -1363,6 +1384,7 @@ export default function DashboardScreen() {
                       fontWeight: "700",
                       color: offer.textColor,
                       textAlign,
+                      writingDirection,
                       ...platformTextTight,
                     }}
                     numberOfLines={1}

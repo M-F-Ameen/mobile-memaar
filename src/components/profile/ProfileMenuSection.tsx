@@ -2,6 +2,7 @@ import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
+import { getRTLProps } from "@/utils/rtl";
 
 export type ProfileMenuItem = {
   icon: keyof typeof Ionicons.glyphMap;
@@ -22,8 +23,8 @@ export default function ProfileMenuSection({
   colors,
   isRTL,
 }: ProfileMenuSectionProps) {
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { rowDirection, textAlign, writingDirection, chevronForwardIcon } =
+    getRTLProps(isRTL);
 
   return (
     <View
@@ -60,14 +61,14 @@ export default function ProfileMenuSection({
                 {
                   color: colors.foreground,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection,
                 },
               ]}
             >
               {item.label}
             </Text>
             <Ionicons
-              name={isRTL ? "chevron-back" : "chevron-forward"}
+              name={chevronForwardIcon}
               size={20}
               color={colors.mutedForeground}
             />

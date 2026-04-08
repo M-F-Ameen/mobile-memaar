@@ -12,15 +12,15 @@ import { COUNT_UP_DURATION_MS, POINTS_TO_EGP_RATIO } from "@/constants";
 import { api } from "@/services/api";
 import type { User } from "@/types";
 import { useCountUp } from "@/hooks/useCountUp";
+import { useRTL } from "@/utils/rtl";
 
 export default function WalletScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<User | null>(null);
-
-  const textAlign = isRTL ? "right" : "left";
-  const rowDirection = isRTL ? "row-reverse" : "row";
+  const { direction, isRTL, textAlign, rowDirection, writingDirection } =
+    useRTL();
 
   useEffect(() => {
     api.getUser().then((data) => {
@@ -88,7 +88,7 @@ export default function WalletScreen() {
         style={{
           flex: 1,
           backgroundColor: colors.background,
-          direction: isRTL ? "rtl" : "ltr",
+          direction,
         }}
       >
         <ScreenHeader title={t("myWallet")} showBack={false} />
@@ -102,7 +102,7 @@ export default function WalletScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="wallet-screen"
     >
@@ -112,7 +112,7 @@ export default function WalletScreen() {
           padding: 20,
           gap: 18,
           paddingBottom: 100,
-          direction: isRTL ? "rtl" : "ltr",
+          direction,
         }}
       >
         <WalletHeroCard
@@ -127,7 +127,7 @@ export default function WalletScreen() {
         />
 
         <View
-          style={[styles.statsGrid, { direction: isRTL ? "rtl" : "ltr" }]}
+          style={styles.statsGrid}
           testID="wallet-stats"
         >
           {stats.map((stat) => (
@@ -146,7 +146,6 @@ export default function WalletScreen() {
             {
               backgroundColor: colors.card,
               borderColor: colors.border,
-              direction: isRTL ? "rtl" : "ltr",
             },
           ]}
         >
@@ -156,7 +155,7 @@ export default function WalletScreen() {
               {
                 color: colors.foreground,
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
@@ -168,7 +167,7 @@ export default function WalletScreen() {
               {
                 color: colors.mutedForeground,
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
@@ -229,7 +228,7 @@ export default function WalletScreen() {
                 {
                   color: colors.foreground,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection,
                 },
               ]}
             >
@@ -241,7 +240,7 @@ export default function WalletScreen() {
                 {
                   color: colors.mutedForeground,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection,
                 },
               ]}
             >

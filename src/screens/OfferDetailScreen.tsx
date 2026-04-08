@@ -11,6 +11,7 @@ import { useRoute, useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import ScreenHeader from "@/components/ScreenHeader";
+import { useRTL } from "@/utils/rtl";
 
 const offersContent: Record<string, any> = {
   "1": {
@@ -132,10 +133,10 @@ const offersContent: Record<string, any> = {
 export default function OfferDetailScreen() {
   const route = useRoute<any>();
   const nav = useNavigation<any>();
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { direction, isRTL, rowDirection, textAlign, writingDirection } =
+    useRTL();
   const offer = offersContent[route.params?.id];
   if (!offer)
     return (
@@ -153,7 +154,7 @@ export default function OfferDetailScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
     >
       <ScreenHeader title={isRTL ? "تفاصيل العرض" : "Offer Details"} />
@@ -169,6 +170,7 @@ export default function OfferDetailScreen() {
               color: textColor,
               marginTop: 12,
               textAlign,
+              writingDirection,
             }}
           >
             {offer.title[lang]}
@@ -180,6 +182,7 @@ export default function OfferDetailScreen() {
               marginTop: 8,
               lineHeight: 20,
               textAlign,
+              writingDirection,
             }}
           >
             {offer.desc[lang]}
@@ -205,6 +208,7 @@ export default function OfferDetailScreen() {
             fontWeight: "700",
             color: colors.foreground,
             textAlign,
+            writingDirection,
           }}
         >
           {isRTL ? "كيفية الاستفادة" : "How to Use"}
@@ -232,6 +236,8 @@ export default function OfferDetailScreen() {
                   fontSize: 14,
                   fontWeight: "700",
                   color: colors.accent,
+                  textAlign: "center",
+                  writingDirection,
                 }}
               >
                 {i + 1}
@@ -243,6 +249,7 @@ export default function OfferDetailScreen() {
                 color: colors.foreground,
                 flex: 1,
                 textAlign,
+                writingDirection,
               }}
             >
               {step}
@@ -256,6 +263,7 @@ export default function OfferDetailScreen() {
             fontWeight: "700",
             color: colors.foreground,
             textAlign,
+            writingDirection,
           }}
         >
           {isRTL ? "الشروط والأحكام" : "Terms & Conditions"}
@@ -289,6 +297,7 @@ export default function OfferDetailScreen() {
                   flex: 1,
                   lineHeight: 20,
                   textAlign,
+                  writingDirection,
                 }}
               >
                 {term}
@@ -307,6 +316,7 @@ export default function OfferDetailScreen() {
               fontWeight: "700",
               color: colors.accentForeground,
               textAlign,
+              writingDirection,
             }}
           >
             {isRTL ? "استفد من العرض" : "Claim Offer"}

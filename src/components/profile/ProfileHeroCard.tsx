@@ -3,6 +3,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
 import UserAvatar from "@/components/UserAvatar";
+import { getRTLProps } from "@/utils/rtl";
 import type { User } from "@/types";
 
 type ProfileHeroCardProps = {
@@ -20,7 +21,7 @@ export default function ProfileHeroCard({
   title,
   onEdit,
 }: ProfileHeroCardProps) {
-  const textAlign = isRTL ? "right" : "left";
+  const { textAlign, writingDirection } = getRTLProps(isRTL);
   const displayName = isRTL ? user.nameAr : user.name;
 
   return (
@@ -64,7 +65,7 @@ export default function ProfileHeroCard({
           {
             color: colors.primaryForeground,
             textAlign,
-            writingDirection: isRTL ? "rtl" : "ltr",
+            writingDirection,
           },
         ]}
       >
@@ -76,7 +77,7 @@ export default function ProfileHeroCard({
           {
             color: colors.primaryForeground + "b8",
             textAlign,
-            writingDirection: isRTL ? "rtl" : "ltr",
+            writingDirection,
           },
         ]}
       >
@@ -84,7 +85,14 @@ export default function ProfileHeroCard({
       </Text>
       <View style={[styles.tierBadge, { backgroundColor: colors.accent + "18" }]}>
         <Ionicons name="star" size={14} color={colors.accent} />
-        <Text style={[styles.tierText, { color: colors.accent }]}>{user.tier}</Text>
+        <Text
+          style={[
+            styles.tierText,
+            { color: colors.accent, textAlign, writingDirection },
+          ]}
+        >
+          {user.tier}
+        </Text>
       </View>
       <Text
         style={[
@@ -92,7 +100,7 @@ export default function ProfileHeroCard({
           {
             color: colors.primaryForeground + "a8",
             textAlign,
-            writingDirection: isRTL ? "rtl" : "ltr",
+            writingDirection,
           },
         ]}
       >
