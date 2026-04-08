@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { ScrollView, View, useWindowDimensions } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import IconActionButton from "@/components/IconActionButton";
 import ScreenHeader from "@/components/ScreenHeader";
 import { SkeletonList } from "@/components/SkeletonCard";
 import UnitCard from "@/components/units/UnitCard";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
-import type { Unit } from "@/types";
 import type { RootNavigationProp } from "@/navigation/types";
+import type { Unit } from "@/types";
 
 export default function UnitsScreen() {
   const { t, isRTL } = useLanguage();
@@ -56,19 +55,7 @@ export default function UnitsScreen() {
       <ScreenHeader
         title={t("myUnits")}
         showBack={false}
-        rightAction={
-          <IconActionButton
-            icon="notifications-outline"
-            onPress={() => nav.navigate("Notifications")}
-            iconColor={colors.foreground}
-            boxed={false}
-            testID="units-notifications-button"
-            badgeCount={3}
-            badgeBackgroundColor="#d71920"
-            badgeTextColor="#fff"
-            badgeAlign={isRTL ? "left" : "right"}
-          />
-        }
+        notificationTestID="units-notifications-button"
       />
       <ScrollView
         contentContainerStyle={{

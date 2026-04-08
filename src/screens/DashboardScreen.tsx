@@ -16,7 +16,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { api } from "@/services/api";
 import { useCountUp } from "@/hooks/useCountUp";
 import { SkeletonList } from "@/components/SkeletonCard";
-import DashboardHeader from "@/components/DashboardHeader";
+import ScreenHeader from "@/components/ScreenHeader";
 import { getShadow, platformTextTight } from "@/utils/platformStyles";
 import {
   COUNT_UP_DURATION_MS,
@@ -425,19 +425,11 @@ export default function DashboardScreen() {
       contentContainerStyle={{ paddingBottom: contentBottomPadding }}
       testID="dashboard-screen"
     >
-      <DashboardHeader
-        isRTL={isRTL}
-        topInset={insets.top}
-        colors={colors}
-        greeting={greeting}
-        notificationCount={3}
-        notificationBadgeColor="#d71920"
-        notificationBadgeTextColor="#ffffff"
-        horizontalPadding={horizontalPadding}
-        greetingMaxWidth={screenWidth * (isSmallScreen ? 0.42 : 0.5)}
-        onProfilePress={() => nav.navigate("MainTabs", { screen: "Profile" })}
-        onSearchPress={() => nav.navigate("Search")}
-        onNotificationsPress={() => nav.navigate("Notifications")}
+      <ScreenHeader
+        title={greeting}
+        showBack={false}
+        testID="dashboard-header"
+        notificationTestID="notifications-button"
       />
 
       <Animated.View

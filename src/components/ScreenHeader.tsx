@@ -1,39 +1,79 @@
 import React from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { StyleSheet, Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import IconActionButton from "@/components/IconActionButton";
+import UserAvatar from "@/components/UserAvatar";
 import { useTheme } from "@/context/ThemeContext";
+import type { RootNavigationProp } from "@/navigation/types";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRTL } from "@/utils/rtl";
 
 interface Props {
   title: string;
   showBack?: boolean;
-  rightAction?: React.ReactNode;
+  showNotification?: boolean;
+  notificationCount?: number;
+  onAvatarPress?: () => void;
+  onNotificationPress?: () => void;
+  testID?: string;
+  avatarTestID?: string;
+  notificationTestID?: string;
 }
 
 export default function ScreenHeader({
   title,
   showBack = true,
-  rightAction,
+  showNotification = true,
+  notificationCount = 3,
+  onAvatarPress,
+  onNotificationPress,
+  testID = "screen-header",
+  avatarTestID = "header-avatar",
+  notificationTestID = "header-notifications-button",
 }: Props) {
-  const nav = useNavigation();
+  const nav = useNavigation<RootNavigationProp>();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { isRTL, textAlign, writingDirection, backIcon } = useRTL();
+  const { isRTL, textAlign, writingDirection, backIcon, badgeAlign } =
+    useRTL();
 
-  const backButton = showBack ? (
-    <TouchableOpacity
-      testID="back-button"
-      onPress={() => nav.goBack()}
-      style={[styles.backBtn, { backgroundColor: colors.muted }]}
+  const accessoryCluster = (
+    <View
+      style={[
+        styles.accessoryCluster,
+        { flexDirection: isRTL ? "row-reverse" : "row" },
+      ]}
     >
-      <Ionicons name={backIcon} size={22} color={colors.foreground} />
-    </TouchableOpacity>
-  ) : null;
-
-  const leftSlot = isRTL ? rightAction : backButton;
-  const rightSlot = isRTL ? backButton : rightAction;
+      <UserAvatar
+        onPress={
+          onAvatarPress ?? (() => nav.navigate("MainTabs", { screen: "Profile" }))
+        }
+        testID={avatarTestID}
+      />
+      {showNotification ? (
+        <IconActionButton
+          icon="notifications-outline"
+          onPress={onNotificationPress ?? (() => nav.navigate("Notifications"))}
+          iconColor={colors.foreground}
+          boxed={false}
+          testID={notificationTestID}
+          badgeCount={notificationCount}
+          badgeBackgroundColor="#d71920"
+          badgeTextColor="#fff"
+          badgeAlign={badgeAlign}
+        />
+      ) : null}
+      {showBack ? (
+        <IconActionButton
+          icon={backIcon}
+          onPress={() => nav.goBack()}
+          iconColor={colors.foreground}
+          boxed={false}
+          testID="back-button"
+        />
+      ) : null}
+    </View>
+  );
 
   return (
     <View
@@ -45,22 +85,12 @@ export default function ScreenHeader({
           direction: "ltr",
         },
       ]}
-      testID="screen-header"
+      testID={testID}
     >
-      <View
-        style={[
-          styles.sideSlot,
-          isRTL ? styles.sideSlotRtl : styles.sideSlotLtr,
-        ]}
-      >
-        {leftSlot}
+      <View style={[styles.sideSlot, isRTL ? styles.sideSlotRtl : styles.sideSlotLtr]}>
+        {isRTL ? accessoryCluster : null}
       </View>
-      <View
-        style={[
-          styles.titleSlot,
-          isRTL ? styles.titleSlotRtl : styles.titleSlotLtr,
-        ]}
-      >
+      <View style={[styles.titleSlot, isRTL ? styles.titleSlotRtl : styles.titleSlotLtr]}>
         <Text
           style={[
             styles.title,
@@ -71,13 +101,8 @@ export default function ScreenHeader({
           {title}
         </Text>
       </View>
-      <View
-        style={[
-          styles.sideSlot,
-          isRTL ? styles.sideSlotRtl : styles.sideSlotLtr,
-        ]}
-      >
-        {rightSlot}
+      <View style={[styles.sideSlot, isRTL ? styles.sideSlotRtl : styles.sideSlotLtr]}>
+        {isRTL ? null : accessoryCluster}
       </View>
     </View>
   );
@@ -96,17 +121,14 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   sideSlotLtr: {
-    alignItems: "flex-start",
-  },
-  sideSlotRtl: {
     alignItems: "flex-end",
   },
-  backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 16,
+  sideSlotRtl: {
+    alignItems: "flex-start",
+  },
+  accessoryCluster: {
     alignItems: "center",
-    justifyContent: "center",
+    gap: 10,
   },
   titleSlot: {
     flex: 1,

@@ -94,22 +94,7 @@ export default function NotificationsScreen() {
       }}
       testID="notifications-screen"
     >
-      <ScreenHeader
-        title={t("notifications")}
-        rightAction={
-          <TouchableOpacity
-            testID="mark-all-read"
-            onPress={markAllRead}
-            style={[styles.headerAction, { backgroundColor: colors.muted }]}
-          >
-            <Ionicons
-              name="checkmark-done-outline"
-              size={20}
-              color={colors.primary}
-            />
-          </TouchableOpacity>
-        }
-      />
+      <ScreenHeader title={t("notifications")} />
 
       <ScrollView
         contentContainerStyle={{
@@ -243,6 +228,39 @@ export default function NotificationsScreen() {
           onChange={setFilter}
         />
 
+        {notifications.length > 0 ? (
+          <TouchableOpacity
+            testID="mark-all-read"
+            onPress={markAllRead}
+            style={[
+              styles.inlineAction,
+              {
+                backgroundColor: colors.muted,
+                alignSelf: isRTL ? "flex-end" : "flex-start",
+                flexDirection: rowDirection,
+              },
+            ]}
+          >
+            <Ionicons
+              name="checkmark-done-outline"
+              size={18}
+              color={colors.primary}
+            />
+            <Text
+              style={[
+                styles.inlineActionText,
+                {
+                  color: colors.primary,
+                  textAlign,
+                  writingDirection: isRTL ? "rtl" : "ltr",
+                },
+              ]}
+            >
+              {isRTL ? "تحديد الكل كمقروء" : "Mark all as read"}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+
         {filteredNotifications.length === 0 ? (
           <View
             style={[
@@ -310,12 +328,17 @@ export default function NotificationsScreen() {
 }
 
 const styles = StyleSheet.create({
-  headerAction: {
-    width: 40,
-    height: 40,
-    borderRadius: 16,
+  inlineAction: {
+    borderRadius: 999,
     alignItems: "center",
     justifyContent: "center",
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  inlineActionText: {
+    fontSize: 12,
+    fontWeight: "700",
   },
   heroCard: {
     marginTop: 6,

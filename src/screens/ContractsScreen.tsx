@@ -2,11 +2,13 @@ import React, { useEffect, useState } from "react";
 import {
   ScrollView,
   StyleSheet,
+  Text,
+  TouchableOpacity,
   View,
   useWindowDimensions,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import IconActionButton from "@/components/IconActionButton";
+import { Ionicons } from "@expo/vector-icons";
 import ContractCard from "@/components/contracts/ContractCard";
 import ScreenHeader from "@/components/ScreenHeader";
 import { useLanguage } from "@/context/LanguageContext";
@@ -22,7 +24,6 @@ export default function ContractsScreen() {
   const { width } = useWindowDimensions();
   const [contracts, setContracts] = useState<Contract[]>([]);
 
-  const rowDirection = isRTL ? "row-reverse" : "row";
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
 
@@ -41,28 +42,7 @@ export default function ContractsScreen() {
     >
       <ScreenHeader
         title={t("myContracts")}
-        rightAction={
-          <View>
-            <IconActionButton
-              icon="search-outline"
-              onPress={() => nav.navigate("Search")}
-              iconColor={colors.foreground}
-              boxed={false}
-              testID="contracts-search-button"
-            />
-            <IconActionButton
-              icon="notifications-outline"
-              onPress={() => nav.navigate("Notifications")}
-              iconColor={colors.foreground}
-              boxed={false}
-              testID="contracts-notifications-button"
-              badgeCount={3}
-              badgeBackgroundColor="#d71920"
-              badgeTextColor="#fff"
-              badgeAlign={isRTL ? "left" : "right"}
-            />
-          </View>
-        }
+        notificationTestID="contracts-notifications-button"
       />
       <ScrollView
         contentContainerStyle={{
@@ -71,6 +51,24 @@ export default function ContractsScreen() {
           gap: 16,
         }}
       >
+        <TouchableOpacity
+          testID="contracts-search-button"
+          onPress={() => nav.navigate("Search")}
+          style={[
+            styles.searchButton,
+            {
+              backgroundColor: colors.muted,
+              borderColor: colors.border,
+              alignSelf: isRTL ? "flex-end" : "flex-start",
+              flexDirection: isRTL ? "row-reverse" : "row",
+            },
+          ]}
+        >
+          <Ionicons name="search-outline" size={16} color={colors.foreground} />
+          <Text style={{ color: colors.foreground, fontSize: 13, fontWeight: "600" }}>
+            {t("search")}
+          </Text>
+        </TouchableOpacity>
         {contracts.map((contract) => (
           <ContractCard
             key={contract.id}
@@ -87,7 +85,12 @@ export default function ContractsScreen() {
 }
 
 const styles = StyleSheet.create({
-  headerActions: {
-    gap: 12,
+  searchButton: {
+    borderWidth: 1,
+    borderRadius: 999,
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
   },
 });

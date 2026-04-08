@@ -9,7 +9,6 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
-import IconActionButton from "@/components/IconActionButton";
 import ScreenHeader from "@/components/ScreenHeader";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
@@ -196,7 +195,7 @@ export default function OffersScreen() {
   const { colors } = useTheme();
   const nav = useNavigation<any>();
   const clockRotation = useRef(new Animated.Value(0)).current;
-  const { isRTL, direction, badgeAlign } = useRTL();
+  const { isRTL, direction } = useRTL();
 
   useEffect(() => {
     const rotationLoop = Animated.loop(
@@ -268,19 +267,8 @@ export default function OffersScreen() {
       <ScreenHeader
         title={t("offersAndCampaigns")}
         showBack={false}
-        rightAction={
-          <IconActionButton
-            icon="notifications-outline"
-            onPress={() => nav.navigate("Notifications")}
-            iconColor={colors.foreground}
-            boxed={false}
-            testID="offers-notifications-button"
-            badgeCount={NOTIFICATION_BADGE_COUNT}
-            badgeBackgroundColor="#d71920"
-            badgeTextColor="#fff"
-            badgeAlign={badgeAlign}
-          />
-        }
+        notificationCount={NOTIFICATION_BADGE_COUNT}
+        notificationTestID="offers-notifications-button"
       />
 
       <ScrollView

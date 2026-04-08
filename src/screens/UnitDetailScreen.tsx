@@ -43,7 +43,7 @@ export default function UnitDetailScreen() {
           direction: isRTL ? "rtl" : "ltr",
         }}
       >
-        <ScreenHeader title="" />
+        <ScreenHeader title={t("unitDetails")} />
       </View>
     );
   if (!unit)
@@ -93,7 +93,7 @@ export default function UnitDetailScreen() {
       }}
       testID="unit-detail-screen"
     >
-      <ScreenHeader title="" />
+      <ScreenHeader title={t("unitDetails")} />
       <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
         <View style={[styles.hero, { backgroundColor: colors.primary }]}>
           <Ionicons name="business" size={100} color={colors.accent + "15"} />

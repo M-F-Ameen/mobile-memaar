@@ -9,8 +9,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import IconActionButton from "@/components/IconActionButton";
+import ScreenHeader from "@/components/ScreenHeader";
 import ProfileContactCard from "@/components/profile/ProfileContactCard";
 import ProfileHeroCard from "@/components/profile/ProfileHeroCard";
 import ProfileMenuSection, {
@@ -18,32 +17,22 @@ import ProfileMenuSection, {
 } from "@/components/profile/ProfileMenuSection";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
+import type { RootNavigationProp } from "@/navigation/types";
 import { api } from "@/services/api";
 import type { User } from "@/types";
-import type { RootNavigationProp } from "@/navigation/types";
 import { useRTL } from "@/utils/rtl";
 
 export default function ProfileScreen() {
   const { t } = useLanguage();
   const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   const nav = useNavigation<RootNavigationProp>();
   const { width } = useWindowDimensions();
   const [user, setUser] = useState<User | null>(null);
+  const { isRTL, direction, rowDirection, textAlign, writingDirection } =
+    useRTL();
 
-  const {
-    isRTL,
-    direction,
-    rowDirection,
-    textAlign,
-    writingDirection,
-    badgeAlign,
-  } = useRTL();
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
-  const profileSubtitle = isRTL
-    ? "إدارة الحساب والتفضيلات"
-    : "Manage your account and preferences";
 
   useEffect(() => {
     api.getUser().then(setUser);
@@ -51,6 +40,12 @@ export default function ProfileScreen() {
 
   const menuItems: ProfileMenuItem[] = useMemo(
     () => [
+      {
+        icon: "settings-outline",
+        label: t("settings"),
+        onPress: () => nav.navigate("Settings"),
+        testID: "menu-settings",
+      },
       {
         icon: "document-text-outline",
         label: t("myContracts"),
@@ -88,68 +83,6 @@ export default function ProfileScreen() {
 
   if (!user) return null;
 
-  const headerTitleBlock = (
-    <View
-      style={[
-        styles.headerTitleSlot,
-        isRTL ? styles.headerTitleSlotRtl : styles.headerTitleSlotLtr,
-      ]}
-    >
-      <Text
-        style={[
-          styles.headerTitle,
-          {
-            color: colors.foreground,
-            textAlign,
-            writingDirection,
-          },
-        ]}
-      >
-        {t("profile")}
-      </Text>
-      <Text
-        style={[
-          styles.headerSubtitle,
-          {
-            color: colors.mutedForeground,
-            textAlign,
-            writingDirection,
-          },
-        ]}
-      >
-        {profileSubtitle}
-      </Text>
-    </View>
-  );
-
-  const headerIcons = (
-    <View
-      style={[
-        styles.headerActions,
-        isRTL ? styles.headerActionsRtl : styles.headerActionsLtr,
-      ]}
-    >
-      <IconActionButton
-        icon="settings-outline"
-        onPress={() => nav.navigate("Settings")}
-        backgroundColor={colors.muted}
-        iconColor={colors.foreground}
-        testID="settings-button"
-      />
-      <IconActionButton
-        icon="notifications-outline"
-        onPress={() => nav.navigate("Notifications")}
-        iconColor={colors.foreground}
-        boxed={false}
-        testID="profile-notifications-button"
-        badgeCount={3}
-        badgeBackgroundColor="#d71920"
-        badgeTextColor="#fff"
-        badgeAlign={badgeAlign}
-      />
-    </View>
-  );
-
   return (
     <ScrollView
       style={{
@@ -163,31 +96,11 @@ export default function ProfileScreen() {
       }}
       testID="profile-screen"
     >
-      <View
-        style={[
-          styles.header,
-          {
-            paddingTop: insets.top + 16,
-            direction: "ltr",
-          },
-        ]}
-      >
-        {isRTL ? (
-          <>
-            <View style={[styles.headerActionsSlot, styles.headerActionsSlotRtl]}>
-              {headerIcons}
-            </View>
-            {headerTitleBlock}
-          </>
-        ) : (
-          <>
-            {headerTitleBlock}
-            <View style={[styles.headerActionsSlot, styles.headerActionsSlotLtr]}>
-              {headerIcons}
-            </View>
-          </>
-        )}
-      </View>
+      <ScreenHeader
+        title={t("profile")}
+        showBack={false}
+        notificationTestID="profile-notifications-button"
+      />
 
       <View style={styles.content}>
         <ProfileHeroCard
@@ -196,7 +109,7 @@ export default function ProfileScreen() {
           isRTL={isRTL}
           title={
             isRTL
-              ? "ملف منظم وسريع للوصول إلى أهم البيانات."
+              ? "ملف منظم وسريع للوصول إلى أهم بياناتك."
               : "A polished profile hub for your most important account details."
           }
           onEdit={() => nav.navigate("EditProfile")}
@@ -245,51 +158,6 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 12,
-    paddingBottom: 12,
-  },
-  headerTitleSlot: {
-    flex: 1,
-    gap: 4,
-  },
-  headerTitleSlotLtr: {
-    alignItems: "flex-start",
-  },
-  headerTitleSlotRtl: {
-    alignItems: "flex-end",
-  },
-  headerActionsSlot: {
-    flexShrink: 0,
-    justifyContent: "center",
-  },
-  headerActionsSlotLtr: {
-    alignItems: "flex-end",
-  },
-  headerActionsSlotRtl: {
-    alignItems: "flex-start",
-  },
-  headerActions: {
-    alignItems: "center",
-    gap: 12,
-  },
-  headerActionsLtr: {
-    flexDirection: "row",
-  },
-  headerActionsRtl: {
-    flexDirection: "row-reverse",
-  },
-  headerTitle: {
-    fontSize: 22,
-    fontWeight: "800",
-  },
-  headerSubtitle: {
-    fontSize: 12,
-    fontWeight: "500",
-  },
   content: {
     gap: 18,
   },
