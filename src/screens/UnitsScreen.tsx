@@ -7,16 +7,18 @@ import UnitCard from "@/components/units/UnitCard";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
+import { useRTL } from "@/utils/rtl";
 import type { RootNavigationProp } from "@/navigation/types";
 import type { Unit } from "@/types";
 
 export default function UnitsScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const nav = useNavigation<RootNavigationProp>();
   const { width } = useWindowDimensions();
   const [loading, setLoading] = useState(true);
   const [units, setUnits] = useState<Unit[]>([]);
+  const { direction, isRTL } = useRTL();
 
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
@@ -34,7 +36,7 @@ export default function UnitsScreen() {
         style={{
           flex: 1,
           backgroundColor: colors.background,
-          direction: isRTL ? "rtl" : "ltr",
+          direction,
         }}
       >
         <ScreenHeader title={t("myUnits")} showBack={false} />
@@ -48,7 +50,7 @@ export default function UnitsScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="units-screen"
     >

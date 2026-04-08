@@ -4,6 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
 import StatusBadge from "@/components/StatusBadge";
 import { getUnitStatusLabel, getUnitTypeLabel } from "@/utils/labels";
+import { getRTLProps } from "@/utils/rtl";
 import type { Unit } from "@/types";
 
 type UnitCardProps = {
@@ -21,8 +22,7 @@ export default function UnitCard({
   t,
   onPress,
 }: UnitCardProps) {
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { rowDirection, textAlign, writingDirection } = getRTLProps(isRTL);
   const projectName = isRTL ? unit.projectAr : unit.project;
 
   return (
@@ -34,7 +34,6 @@ export default function UnitCard({
         {
           backgroundColor: colors.card,
           borderColor: colors.border,
-          direction: isRTL ? "rtl" : "ltr",
         },
       ]}
     >
@@ -59,7 +58,7 @@ export default function UnitCard({
                 {
                   color: colors.foreground,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection,
                 },
               ]}
             >
@@ -71,7 +70,7 @@ export default function UnitCard({
                 {
                   color: colors.mutedForeground,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection,
                 },
               ]}
             >
@@ -94,7 +93,12 @@ export default function UnitCard({
           ]}
         >
           <Ionicons name="home-outline" size={14} color={colors.primary} />
-          <Text style={[styles.metaText, { color: colors.foreground }]}>
+          <Text
+            style={[
+              styles.metaText,
+              { color: colors.foreground, textAlign, writingDirection },
+            ]}
+          >
             {getUnitTypeLabel(unit.type, t)}
           </Text>
         </View>
@@ -105,7 +109,12 @@ export default function UnitCard({
           ]}
         >
           <Ionicons name="resize-outline" size={14} color={colors.primary} />
-          <Text style={[styles.metaText, { color: colors.foreground }]}>
+          <Text
+            style={[
+              styles.metaText,
+              { color: colors.foreground, textAlign, writingDirection },
+            ]}
+          >
             {unit.area} sqm
           </Text>
         </View>
@@ -113,7 +122,12 @@ export default function UnitCard({
 
       <View style={[styles.detailsRow, { flexDirection: rowDirection }]}>
         <View style={styles.detailBlock}>
-          <Text style={[styles.detailValue, { color: colors.foreground, textAlign }]}>
+          <Text
+            style={[
+              styles.detailValue,
+              { color: colors.foreground, textAlign, writingDirection },
+            ]}
+          >
             {unit.bedrooms}
           </Text>
           <Text
@@ -122,7 +136,7 @@ export default function UnitCard({
               {
                 color: colors.mutedForeground,
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
@@ -131,7 +145,12 @@ export default function UnitCard({
         </View>
         <View style={styles.detailDivider} />
         <View style={styles.detailBlock}>
-          <Text style={[styles.detailValue, { color: colors.foreground, textAlign }]}>
+          <Text
+            style={[
+              styles.detailValue,
+              { color: colors.foreground, textAlign, writingDirection },
+            ]}
+          >
             {unit.bathrooms}
           </Text>
           <Text
@@ -140,7 +159,7 @@ export default function UnitCard({
               {
                 color: colors.mutedForeground,
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
@@ -149,7 +168,12 @@ export default function UnitCard({
         </View>
         <View style={styles.detailDivider} />
         <View style={styles.detailBlock}>
-          <Text style={[styles.detailValue, { color: colors.foreground, textAlign }]}>
+          <Text
+            style={[
+              styles.detailValue,
+              { color: colors.foreground, textAlign, writingDirection },
+            ]}
+          >
             {unit.floor}
           </Text>
           <Text
@@ -158,7 +182,7 @@ export default function UnitCard({
               {
                 color: colors.mutedForeground,
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
@@ -174,7 +198,7 @@ export default function UnitCard({
             {
               color: colors.primary,
               textAlign,
-              writingDirection: isRTL ? "rtl" : "ltr",
+              writingDirection,
             },
           ]}
         >

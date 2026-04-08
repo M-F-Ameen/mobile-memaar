@@ -1,6 +1,7 @@
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import type { ThemeColors } from "@/constants/theme";
+import { getRTLProps } from "@/utils/rtl";
 
 type FilterValue = "all" | "unread";
 
@@ -23,7 +24,7 @@ export default function NotificationsFilterTabs({
   unreadLabel,
   onChange,
 }: NotificationsFilterTabsProps) {
-  const rowDirection = isRTL ? "row-reverse" : "row";
+  const { rowDirection, textAlign, writingDirection } = getRTLProps(isRTL);
 
   return (
     <View
@@ -59,6 +60,8 @@ export default function NotificationsFilterTabs({
                 styles.label,
                 {
                   color: isActive ? colors.foreground : colors.mutedForeground,
+                  textAlign,
+                  writingDirection,
                 },
               ]}
             >
@@ -71,7 +74,11 @@ export default function NotificationsFilterTabs({
                   { backgroundColor: colors.destructive },
                 ]}
               >
-                <Text style={styles.badgeText}>{unreadCount}</Text>
+                <Text
+                  style={[styles.badgeText, { textAlign, writingDirection }]}
+                >
+                  {unreadCount}
+                </Text>
               </View>
             )}
           </TouchableOpacity>

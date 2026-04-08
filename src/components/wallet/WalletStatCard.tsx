@@ -2,6 +2,7 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
+import { getRTLProps } from "@/utils/rtl";
 
 export type WalletStat = {
   key: string;
@@ -23,8 +24,7 @@ export default function WalletStatCard({
   colors,
   isRTL,
 }: WalletStatCardProps) {
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { rowDirection, textAlign, writingDirection } = getRTLProps(isRTL);
 
   return (
     <View
@@ -33,7 +33,6 @@ export default function WalletStatCard({
         {
           backgroundColor: colors.card,
           borderColor: colors.border,
-          direction: isRTL ? "rtl" : "ltr",
         },
       ]}
     >
@@ -46,7 +45,12 @@ export default function WalletStatCard({
         >
           <Ionicons name={stat.icon} size={20} color={stat.tone} />
         </View>
-        <Text style={[styles.value, { color: colors.foreground, textAlign }]}>
+        <Text
+          style={[
+            styles.value,
+            { color: colors.foreground, textAlign, writingDirection },
+          ]}
+        >
           {stat.value.toLocaleString()}
         </Text>
       </View>
@@ -56,7 +60,7 @@ export default function WalletStatCard({
           {
             color: colors.mutedForeground,
             textAlign,
-            writingDirection: isRTL ? "rtl" : "ltr",
+            writingDirection,
           },
         ]}
       >

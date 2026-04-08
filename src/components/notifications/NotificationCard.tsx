@@ -2,6 +2,7 @@ import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
+import { getRTLProps } from "@/utils/rtl";
 import type { Notification } from "@/types";
 
 const iconMap: Record<string, keyof typeof Ionicons.glyphMap> = {
@@ -26,8 +27,7 @@ export default function NotificationCard({
   onPress,
   onDelete,
 }: NotificationCardProps) {
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { rowDirection, textAlign, writingDirection } = getRTLProps(isRTL);
   const body = isRTL ? notification.bodyAr : notification.body;
   const time = isRTL ? notification.timeAr : notification.time;
 
@@ -94,7 +94,7 @@ export default function NotificationCard({
               {
                 color: colors.foreground,
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
@@ -120,7 +120,7 @@ export default function NotificationCard({
             {
               color: colors.mutedForeground,
               textAlign,
-              writingDirection: isRTL ? "rtl" : "ltr",
+              writingDirection,
             },
           ]}
         >
@@ -134,7 +134,7 @@ export default function NotificationCard({
               {
                 color: colors.mutedForeground + "bb",
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >

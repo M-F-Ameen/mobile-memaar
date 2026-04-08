@@ -14,18 +14,19 @@ import { api } from "@/services/api";
 import ScreenHeader from "@/components/ScreenHeader";
 import StatusBadge from "@/components/StatusBadge";
 import { getUnitStatusLabel, getUnitTypeLabel } from "@/utils/labels";
+import { useRTL } from "@/utils/rtl";
 import type { Unit } from "@/types";
 import type { RootStackScreenProps } from "@/navigation/types";
 
 export default function UnitDetailScreen() {
   const route = useRoute<RootStackScreenProps<"UnitDetail">["route"]>();
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const [tab, setTab] = useState<"details" | "floorplan">("details");
   const [unit, setUnit] = useState<Unit | undefined>();
   const [loading, setLoading] = useState(true);
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { direction, isRTL, rowDirection, textAlign, writingDirection } =
+    useRTL();
 
   useEffect(() => {
     api.getUnitById(route.params.id).then((data) => {
@@ -40,7 +41,7 @@ export default function UnitDetailScreen() {
         style={{
           flex: 1,
           backgroundColor: colors.background,
-          direction: isRTL ? "rtl" : "ltr",
+          direction,
         }}
       >
         <ScreenHeader title={t("unitDetails")} />
@@ -89,7 +90,7 @@ export default function UnitDetailScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="unit-detail-screen"
     >
@@ -124,6 +125,7 @@ export default function UnitDetailScreen() {
               fontWeight: "700",
               color: colors.foreground,
               textAlign,
+              writingDirection,
             }}
           >
             {unit.code}
@@ -134,6 +136,7 @@ export default function UnitDetailScreen() {
               color: colors.mutedForeground,
               marginTop: 2,
               textAlign,
+              writingDirection,
             }}
           >
             {isRTL ? unit.projectAr : unit.project}
@@ -145,12 +148,18 @@ export default function UnitDetailScreen() {
               color: colors.accent,
               marginTop: 8,
               textAlign,
+              writingDirection,
             }}
           >
             EGP {unit.price.toLocaleString()}
           </Text>
           <Text
-            style={{ fontSize: 14, color: colors.mutedForeground, textAlign }}
+            style={{
+              fontSize: 14,
+              color: colors.mutedForeground,
+              textAlign,
+              writingDirection,
+            }}
           >
             {getUnitTypeLabel(unit.type, t)}
           </Text>
@@ -178,6 +187,7 @@ export default function UnitDetailScreen() {
                   color:
                     tab === t2 ? colors.foreground : colors.mutedForeground,
                   textAlign,
+                  writingDirection,
                 }}
               >
                 {t2 === "details" ? t("unitDetails") : t("floorPlan")}
@@ -203,6 +213,7 @@ export default function UnitDetailScreen() {
                       fontSize: 11,
                       color: colors.mutedForeground,
                       textAlign,
+                      writingDirection,
                     }}
                   >
                     {label}
@@ -213,6 +224,7 @@ export default function UnitDetailScreen() {
                       fontWeight: "700",
                       color: colors.foreground,
                       textAlign,
+                      writingDirection,
                     }}
                   >
                     {value}
@@ -228,6 +240,7 @@ export default function UnitDetailScreen() {
                   color: colors.foreground,
                   marginBottom: 12,
                   textAlign,
+                  writingDirection,
                 }}
               >
                 {t("features")}
@@ -252,6 +265,7 @@ export default function UnitDetailScreen() {
                       fontSize: 14,
                       color: colors.foreground,
                       textAlign,
+                      writingDirection,
                     }}
                   >
                     {f}
@@ -273,6 +287,7 @@ export default function UnitDetailScreen() {
                   color: colors.foreground,
                   marginBottom: 16,
                   textAlign,
+                  writingDirection,
                 }}
               >
                 {t("paymentSummary")}
@@ -280,7 +295,9 @@ export default function UnitDetailScreen() {
               <View
                 style={[styles.summaryRow, { flexDirection: rowDirection }]}
               >
-                <Text style={{ color: colors.mutedForeground, textAlign }}>
+                <Text
+                  style={{ color: colors.mutedForeground, textAlign, writingDirection }}
+                >
                   {t("totalPrice")}
                 </Text>
                 <Text
@@ -288,6 +305,7 @@ export default function UnitDetailScreen() {
                     fontWeight: "700",
                     color: colors.foreground,
                     textAlign,
+                    writingDirection,
                   }}
                 >
                   EGP {unit.price.toLocaleString()}
@@ -296,7 +314,9 @@ export default function UnitDetailScreen() {
               <View
                 style={[styles.summaryRow, { flexDirection: rowDirection }]}
               >
-                <Text style={{ color: colors.success, textAlign }}>
+                <Text
+                  style={{ color: colors.success, textAlign, writingDirection }}
+                >
                   {t("paidAmount")} (60%)
                 </Text>
                 <Text
@@ -304,6 +324,7 @@ export default function UnitDetailScreen() {
                     fontWeight: "700",
                     color: colors.success,
                     textAlign,
+                    writingDirection,
                   }}
                 >
                   EGP {(unit.price * 0.6).toLocaleString()}
@@ -312,7 +333,9 @@ export default function UnitDetailScreen() {
               <View
                 style={[styles.summaryRow, { flexDirection: rowDirection }]}
               >
-                <Text style={{ color: colors.warning, textAlign }}>
+                <Text
+                  style={{ color: colors.warning, textAlign, writingDirection }}
+                >
                   {t("remaining")} (40%)
                 </Text>
                 <Text
@@ -320,6 +343,7 @@ export default function UnitDetailScreen() {
                     fontWeight: "700",
                     color: colors.warning,
                     textAlign,
+                    writingDirection,
                   }}
                 >
                   EGP {(unit.price * 0.4).toLocaleString()}

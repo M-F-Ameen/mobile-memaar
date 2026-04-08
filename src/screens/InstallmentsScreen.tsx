@@ -15,18 +15,19 @@ import ScreenHeader from "@/components/ScreenHeader";
 import StatusBadge from "@/components/StatusBadge";
 import { SkeletonList } from "@/components/SkeletonCard";
 import { getInstallmentStatusLabel } from "@/utils/labels";
+import { useRTL } from "@/utils/rtl";
 import type { Installment } from "@/types";
 import type { RootNavigationProp } from "@/navigation/types";
 
 export default function InstallmentsScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const nav = useNavigation<RootNavigationProp>();
   const [loading, setLoading] = useState(true);
   const [installments, setInstallments] = useState<Installment[]>([]);
   const [filter, setFilter] = useState("all");
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { direction, isRTL, rowDirection, textAlign, writingDirection, alignStart } =
+    useRTL();
 
   useEffect(() => {
     api.getInstallments().then((data) => {
@@ -53,7 +54,7 @@ export default function InstallmentsScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="installments-screen"
     >
@@ -87,6 +88,7 @@ export default function InstallmentsScreen() {
                     ? colors.primaryForeground
                     : colors.mutedForeground,
                 textAlign,
+                writingDirection,
               }}
             >
               {filterLabels[f]}
@@ -116,6 +118,7 @@ export default function InstallmentsScreen() {
                   color: colors.mutedForeground,
                   marginTop: 16,
                   textAlign,
+                  writingDirection,
                 }}
               >
                 {t("noResults")}
@@ -153,7 +156,7 @@ export default function InstallmentsScreen() {
                 <View
                   style={{
                     flex: 1,
-                    alignItems: isRTL ? "flex-end" : "flex-start",
+                    alignItems: alignStart,
                   }}
                 >
                   <Text
@@ -162,6 +165,7 @@ export default function InstallmentsScreen() {
                       fontWeight: "700",
                       color: colors.foreground,
                       textAlign,
+                      writingDirection,
                     }}
                   >
                     EGP {inst.amount.toLocaleString()}
@@ -172,6 +176,7 @@ export default function InstallmentsScreen() {
                       color: colors.mutedForeground,
                       marginTop: 2,
                       textAlign,
+                      writingDirection,
                     }}
                   >
                     {t("due")}: {inst.due}
@@ -181,6 +186,7 @@ export default function InstallmentsScreen() {
                       fontSize: 12,
                       color: colors.mutedForeground,
                       textAlign,
+                      writingDirection,
                     }}
                   >
                     {inst.unit} · #{inst.number}/{inst.total}

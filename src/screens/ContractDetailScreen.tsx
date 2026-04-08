@@ -11,18 +11,19 @@ import {
   getContractStatusLabel,
   getInstallmentStatusLabel,
 } from "@/utils/labels";
+import { useRTL } from "@/utils/rtl";
 import type { Contract, Installment } from "@/types";
 import type { RootStackScreenProps } from "@/navigation/types";
 
 export default function ContractDetailScreen() {
   const route = useRoute<RootStackScreenProps<"ContractDetail">["route"]>();
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const [contract, setContract] = useState<Contract | undefined>();
   const [installs, setInstalls] = useState<Installment[]>([]);
   const [terms, setTerms] = useState<string[]>([]);
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { direction, isRTL, rowDirection, textAlign, writingDirection, alignStart } =
+    useRTL();
 
   useEffect(() => {
     api.getContractById(route.params.id).then((c) => {
@@ -40,7 +41,7 @@ export default function ContractDetailScreen() {
         style={{
           flex: 1,
           backgroundColor: colors.background,
-          direction: isRTL ? "rtl" : "ltr",
+          direction,
         }}
       >
         <ScreenHeader title={t("contractDetails")} />
@@ -55,7 +56,7 @@ export default function ContractDetailScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="contract-detail-screen"
     >
@@ -83,6 +84,7 @@ export default function ContractDetailScreen() {
                 fontWeight: "700",
                 color: colors.foreground,
                 textAlign,
+                writingDirection,
               }}
             >
               {contract.number}
@@ -93,21 +95,35 @@ export default function ContractDetailScreen() {
             />
           </View>
           <View style={[styles.row, { flexDirection: rowDirection }]}>
-            <Text style={{ color: colors.mutedForeground, textAlign }}>
+            <Text
+              style={{ color: colors.mutedForeground, textAlign, writingDirection }}
+            >
               {t("unit")}
             </Text>
             <Text
-              style={{ fontWeight: "600", color: colors.foreground, textAlign }}
+              style={{
+                fontWeight: "600",
+                color: colors.foreground,
+                textAlign,
+                writingDirection,
+              }}
             >
               {contract.unit}
             </Text>
           </View>
           <View style={[styles.row, { flexDirection: rowDirection }]}>
-            <Text style={{ color: colors.mutedForeground, textAlign }}>
+            <Text
+              style={{ color: colors.mutedForeground, textAlign, writingDirection }}
+            >
               {t("totalPrice")}
             </Text>
             <Text
-              style={{ fontWeight: "700", color: colors.accent, textAlign }}
+              style={{
+                fontWeight: "700",
+                color: colors.accent,
+                textAlign,
+                writingDirection,
+              }}
             >
               EGP {contract.value.toLocaleString()}
             </Text>
@@ -124,6 +140,7 @@ export default function ContractDetailScreen() {
                   fontSize: 12,
                   color: colors.mutedForeground,
                   textAlign,
+                  writingDirection,
                 }}
               >
                 {t("paymentProgress")}
@@ -134,6 +151,7 @@ export default function ContractDetailScreen() {
                   fontWeight: "600",
                   color: colors.foreground,
                   textAlign,
+                  writingDirection,
                 }}
               >
                 {paidPercent}%
@@ -165,6 +183,7 @@ export default function ContractDetailScreen() {
               color: colors.foreground,
               marginBottom: 16,
               textAlign,
+              writingDirection,
             }}
           >
             {t("contractTerms")}
@@ -191,6 +210,7 @@ export default function ContractDetailScreen() {
                   color: colors.foreground,
                   flex: 1,
                   textAlign,
+                  writingDirection,
                 }}
               >
                 {term}
@@ -208,12 +228,13 @@ export default function ContractDetailScreen() {
           >
             <Text
               style={{
-                fontSize: 18,
-                fontWeight: "700",
-                color: colors.foreground,
-                marginBottom: 16,
-                textAlign,
-              }}
+              fontSize: 18,
+              fontWeight: "700",
+              color: colors.foreground,
+              marginBottom: 16,
+              textAlign,
+              writingDirection,
+            }}
             >
               {t("installmentSchedule")}
             </Text>
@@ -228,13 +249,14 @@ export default function ContractDetailScreen() {
                   },
                 ]}
               >
-                <View style={{ alignItems: isRTL ? "flex-end" : "flex-start" }}>
+                <View style={{ alignItems: alignStart }}>
                   <Text
                     style={{
                       fontSize: 14,
                       fontWeight: "600",
                       color: colors.foreground,
                       textAlign,
+                      writingDirection,
                     }}
                   >
                     #{inst.number} — EGP {inst.amount.toLocaleString()}
@@ -245,6 +267,7 @@ export default function ContractDetailScreen() {
                       color: colors.mutedForeground,
                       marginTop: 2,
                       textAlign,
+                      writingDirection,
                     }}
                   >
                     {inst.due}

@@ -2,6 +2,7 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
+import { getRTLProps } from "@/utils/rtl";
 
 type WalletHeroCardProps = {
   title: string;
@@ -24,8 +25,7 @@ export default function WalletHeroCard({
   colors,
   isRTL,
 }: WalletHeroCardProps) {
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { rowDirection, textAlign, writingDirection } = getRTLProps(isRTL);
 
   return (
     <View
@@ -34,7 +34,6 @@ export default function WalletHeroCard({
         {
           backgroundColor: colors.primary,
           borderColor: colors.primaryForeground + "18",
-          direction: isRTL ? "rtl" : "ltr",
         },
       ]}
       testID="points-balance"
@@ -58,7 +57,7 @@ export default function WalletHeroCard({
               {
                 color: colors.primaryForeground + "b8",
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
@@ -70,7 +69,7 @@ export default function WalletHeroCard({
               {
                 color: colors.primaryForeground,
                 textAlign,
-                writingDirection: isRTL ? "rtl" : "ltr",
+                writingDirection,
               },
             ]}
           >
@@ -88,7 +87,12 @@ export default function WalletHeroCard({
             size={18}
             color={colors.primaryForeground}
           />
-          <Text style={[styles.badgeText, { color: colors.primaryForeground }]}>
+          <Text
+            style={[
+              styles.badgeText,
+              { color: colors.primaryForeground, textAlign, writingDirection },
+            ]}
+          >
             {badgeLabel}
           </Text>
         </View>
@@ -100,7 +104,7 @@ export default function WalletHeroCard({
           {
             color: colors.primaryForeground,
             textAlign,
-            writingDirection: isRTL ? "rtl" : "ltr",
+            writingDirection,
           },
         ]}
       >
@@ -113,7 +117,7 @@ export default function WalletHeroCard({
           {
             color: colors.primaryForeground + "cc",
             textAlign,
-            writingDirection: isRTL ? "rtl" : "ltr",
+            writingDirection,
           },
         ]}
       >
@@ -137,7 +141,10 @@ export default function WalletHeroCard({
         >
           <Ionicons name="time-outline" size={14} color={colors.primaryForeground} />
           <Text
-            style={[styles.footerChipText, { color: colors.primaryForeground }]}
+            style={[
+              styles.footerChipText,
+              { color: colors.primaryForeground, textAlign, writingDirection },
+            ]}
           >
             {pendingLabel}
           </Text>
@@ -150,7 +157,10 @@ export default function WalletHeroCard({
         >
           <Ionicons name="cash-outline" size={14} color={colors.primaryForeground} />
           <Text
-            style={[styles.footerChipText, { color: colors.primaryForeground }]}
+            style={[
+              styles.footerChipText,
+              { color: colors.primaryForeground, textAlign, writingDirection },
+            ]}
           >
             {valueLabel}
           </Text>

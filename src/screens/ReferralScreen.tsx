@@ -12,14 +12,14 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import ScreenHeader from "@/components/ScreenHeader";
 import { REFERRAL_CODE } from "@/constants";
+import { useRTL } from "@/utils/rtl";
 import * as Clipboard from "expo-clipboard";
 
 export default function ReferralScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
-  const alignStart = isRTL ? "flex-end" : "flex-start";
+  const { direction, isRTL, rowDirection, textAlign, writingDirection, alignStart } =
+    useRTL();
   const handleCopy = async () => {
     await Clipboard.setStringAsync(REFERRAL_CODE);
     Alert.alert(t("codeCopied"));
@@ -30,7 +30,7 @@ export default function ReferralScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="referral-screen"
     >
@@ -43,7 +43,12 @@ export default function ReferralScreen() {
           testID="referral-code-card"
         >
           <Text
-            style={{ fontSize: 14, color: colors.primaryForeground + "99" }}
+            style={{
+              fontSize: 14,
+              color: colors.primaryForeground + "99",
+              textAlign,
+              writingDirection,
+            }}
           >
             {t("yourReferralCode")}
           </Text>
@@ -55,6 +60,7 @@ export default function ReferralScreen() {
               letterSpacing: 6,
               marginTop: 12,
               textAlign,
+              writingDirection,
             }}
           >
             {REFERRAL_CODE}
@@ -77,7 +83,12 @@ export default function ReferralScreen() {
                 color={colors.primaryForeground}
               />
               <Text
-                style={{ color: colors.primaryForeground, fontWeight: "600" }}
+                style={{
+                  color: colors.primaryForeground,
+                  fontWeight: "600",
+                  textAlign,
+                  writingDirection,
+                }}
               >
                 {t("copy")}
               </Text>
@@ -99,7 +110,12 @@ export default function ReferralScreen() {
                 color={colors.primaryForeground}
               />
               <Text
-                style={{ color: colors.primaryForeground, fontWeight: "600" }}
+                style={{
+                  color: colors.primaryForeground,
+                  fontWeight: "600",
+                  textAlign,
+                  writingDirection,
+                }}
               >
                 {t("share")}
               </Text>
@@ -134,12 +150,18 @@ export default function ReferralScreen() {
                 fontWeight: "700",
                 color: colors.foreground,
                 textAlign,
+                writingDirection,
               }}
             >
               8
             </Text>
             <Text
-              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+              style={{
+                fontSize: 13,
+                color: colors.mutedForeground,
+                textAlign,
+                writingDirection,
+              }}
             >
               {t("registered")}
             </Text>
@@ -164,12 +186,18 @@ export default function ReferralScreen() {
                 fontWeight: "700",
                 color: colors.foreground,
                 textAlign,
+                writingDirection,
               }}
             >
               3
             </Text>
             <Text
-              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+              style={{
+                fontSize: 13,
+                color: colors.mutedForeground,
+                textAlign,
+                writingDirection,
+              }}
             >
               {t("converted")}
             </Text>
@@ -201,12 +229,18 @@ export default function ReferralScreen() {
                 fontWeight: "700",
                 color: colors.accent,
                 textAlign,
+                writingDirection,
               }}
             >
               4,500
             </Text>
             <Text
-              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+              style={{
+                fontSize: 13,
+                color: colors.mutedForeground,
+                textAlign,
+                writingDirection,
+              }}
             >
               {t("pointsFromReferrals")}
             </Text>

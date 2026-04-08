@@ -15,14 +15,16 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import type { RootNavigationProp } from "@/navigation/types";
 import { api } from "@/services/api";
+import { useRTL } from "@/utils/rtl";
 import type { Contract } from "@/types";
 
 export default function ContractsScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const nav = useNavigation<RootNavigationProp>();
   const { width } = useWindowDimensions();
   const [contracts, setContracts] = useState<Contract[]>([]);
+  const { direction, isRTL, rowDirection, textAlign, writingDirection } = useRTL();
 
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
@@ -36,7 +38,7 @@ export default function ContractsScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="contracts-screen"
     >
@@ -60,12 +62,20 @@ export default function ContractsScreen() {
               backgroundColor: colors.muted,
               borderColor: colors.border,
               alignSelf: isRTL ? "flex-end" : "flex-start",
-              flexDirection: isRTL ? "row-reverse" : "row",
+              flexDirection: rowDirection,
             },
           ]}
         >
           <Ionicons name="search-outline" size={16} color={colors.foreground} />
-          <Text style={{ color: colors.foreground, fontSize: 13, fontWeight: "600" }}>
+          <Text
+            style={{
+              color: colors.foreground,
+              fontSize: 13,
+              fontWeight: "600",
+              textAlign,
+              writingDirection,
+            }}
+          >
             {t("search")}
           </Text>
         </TouchableOpacity>

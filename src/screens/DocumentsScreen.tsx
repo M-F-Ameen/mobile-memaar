@@ -11,6 +11,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
 import ScreenHeader from "@/components/ScreenHeader";
+import { useRTL } from "@/utils/rtl";
 import type { Document } from "@/types";
 
 const iconMap: Record<string, keyof typeof Ionicons.glyphMap> = {
@@ -20,11 +21,11 @@ const iconMap: Record<string, keyof typeof Ionicons.glyphMap> = {
 };
 
 export default function DocumentsScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const [docs, setDocs] = useState<Document[]>([]);
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { direction, isRTL, rowDirection, textAlign, writingDirection, alignStart } =
+    useRTL();
 
   useEffect(() => {
     api.getDocuments().then(setDocs);
@@ -35,7 +36,7 @@ export default function DocumentsScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="documents-screen"
     >
@@ -62,7 +63,7 @@ export default function DocumentsScreen() {
               />
             </View>
             <View
-              style={{ flex: 1, alignItems: isRTL ? "flex-end" : "flex-start" }}
+              style={{ flex: 1, alignItems: alignStart }}
             >
               <Text
                 style={{
@@ -70,6 +71,7 @@ export default function DocumentsScreen() {
                   fontWeight: "700",
                   color: colors.foreground,
                   textAlign,
+                  writingDirection,
                 }}
                 numberOfLines={1}
               >
@@ -82,6 +84,7 @@ export default function DocumentsScreen() {
                   fontWeight: "500",
                   marginTop: 2,
                   textAlign,
+                  writingDirection,
                 }}
               >
                 {t(doc.category)}

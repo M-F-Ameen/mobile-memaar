@@ -4,6 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import type { ThemeColors } from "@/constants/theme";
 import StatusBadge from "@/components/StatusBadge";
 import { getContractStatusLabel, getContractTypeLabel } from "@/utils/labels";
+import { getRTLProps } from "@/utils/rtl";
 import type { Contract } from "@/types";
 
 type ContractCardProps = {
@@ -21,8 +22,7 @@ export default function ContractCard({
   t,
   onPress,
 }: ContractCardProps) {
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { rowDirection, textAlign, writingDirection } = getRTLProps(isRTL);
 
   return (
     <TouchableOpacity
@@ -33,7 +33,6 @@ export default function ContractCard({
         {
           backgroundColor: colors.card,
           borderColor: colors.border,
-          direction: isRTL ? "rtl" : "ltr",
         },
       ]}
     >
@@ -58,7 +57,7 @@ export default function ContractCard({
                 {
                   color: colors.foreground,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection,
                 },
               ]}
             >
@@ -70,7 +69,7 @@ export default function ContractCard({
                 {
                   color: colors.mutedForeground,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection,
                 },
               ]}
             >
@@ -93,7 +92,12 @@ export default function ContractCard({
           ]}
         >
           <Ionicons name="home-outline" size={14} color={colors.primary} />
-          <Text style={[styles.metaText, { color: colors.foreground }]}>
+          <Text
+            style={[
+              styles.metaText,
+              { color: colors.foreground, textAlign, writingDirection },
+            ]}
+          >
             {t("unit")}: {contract.unit}
           </Text>
         </View>
@@ -104,7 +108,12 @@ export default function ContractCard({
           ]}
         >
           <Ionicons name="cash-outline" size={14} color={colors.primary} />
-          <Text style={[styles.metaText, { color: colors.foreground }]}>
+          <Text
+            style={[
+              styles.metaText,
+              { color: colors.foreground, textAlign, writingDirection },
+            ]}
+          >
             EGP {contract.value.toLocaleString()}
           </Text>
         </View>
@@ -117,7 +126,7 @@ export default function ContractCard({
             {
               color: colors.accent,
               textAlign,
-              writingDirection: isRTL ? "rtl" : "ltr",
+              writingDirection,
             },
           ]}
         >

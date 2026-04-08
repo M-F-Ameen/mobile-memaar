@@ -15,17 +15,18 @@ import ScreenHeader from "@/components/ScreenHeader";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
+import { useRTL } from "@/utils/rtl";
 import type { Notification } from "@/types";
 
 export default function NotificationsScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [filter, setFilter] = useState<"all" | "unread">("all");
 
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { direction, isRTL, rowDirection, textAlign, writingDirection } =
+    useRTL();
   const isCompact = width < 380;
   const horizontalPadding = isCompact ? 16 : 20;
 
@@ -90,7 +91,7 @@ export default function NotificationsScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="notifications-screen"
     >
@@ -126,7 +127,7 @@ export default function NotificationsScreen() {
                   {
                     color: colors.foreground,
                     textAlign,
-                    writingDirection: isRTL ? "rtl" : "ltr",
+                    writingDirection,
                   },
                 ]}
               >
@@ -138,7 +139,7 @@ export default function NotificationsScreen() {
                   {
                     color: colors.mutedForeground,
                     textAlign,
-                    writingDirection: isRTL ? "rtl" : "ltr",
+                    writingDirection,
                   },
                 ]}
               >
@@ -180,7 +181,7 @@ export default function NotificationsScreen() {
                     {
                       color: colors.mutedForeground,
                       textAlign,
-                      writingDirection: isRTL ? "rtl" : "ltr",
+                      writingDirection,
                     },
                   ]}
                 >
@@ -208,7 +209,7 @@ export default function NotificationsScreen() {
                   {
                     color: colors.primary,
                     textAlign,
-                    writingDirection: isRTL ? "rtl" : "ltr",
+                    writingDirection,
                   },
                 ]}
               >
@@ -252,7 +253,7 @@ export default function NotificationsScreen() {
                 {
                   color: colors.primary,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection,
                 },
               ]}
             >
@@ -289,7 +290,7 @@ export default function NotificationsScreen() {
                 {
                   color: colors.foreground,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection,
                 },
               ]}
             >
@@ -301,7 +302,7 @@ export default function NotificationsScreen() {
                 {
                   color: colors.mutedForeground,
                   textAlign,
-                  writingDirection: isRTL ? "rtl" : "ltr",
+                  writingDirection,
                 },
               ]}
             >

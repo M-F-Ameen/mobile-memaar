@@ -12,14 +12,15 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
 import ScreenHeader from "@/components/ScreenHeader";
+import { useRTL } from "@/utils/rtl";
 import type { User } from "@/types";
 
 export default function RedemptionScreen() {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
   const { colors } = useTheme();
   const [user, setUser] = useState<User | null>(null);
-  const rowDirection = isRTL ? "row-reverse" : "row";
-  const textAlign = isRTL ? "right" : "left";
+  const { direction, isRTL, rowDirection, textAlign, writingDirection, alignStart } =
+    useRTL();
 
   useEffect(() => {
     api.getUser().then(setUser);
@@ -57,7 +58,7 @@ export default function RedemptionScreen() {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        direction: isRTL ? "rtl" : "ltr",
+        direction,
       }}
       testID="redemption-screen"
     >
@@ -85,9 +86,14 @@ export default function RedemptionScreen() {
               color={colors.primaryForeground}
             />
           </View>
-          <View style={{ alignItems: isRTL ? "flex-end" : "flex-start" }}>
+          <View style={{ alignItems: alignStart }}>
             <Text
-              style={{ fontSize: 13, color: colors.mutedForeground, textAlign }}
+              style={{
+                fontSize: 13,
+                color: colors.mutedForeground,
+                textAlign,
+                writingDirection,
+              }}
             >
               {t("availableBalance")}
             </Text>
@@ -97,6 +103,7 @@ export default function RedemptionScreen() {
                 fontWeight: "700",
                 color: colors.primary,
                 textAlign,
+                writingDirection,
               }}
             >
               {(user?.points ?? 0).toLocaleString()} {t("pts")}
@@ -128,7 +135,7 @@ export default function RedemptionScreen() {
               <View
                 style={{
                   flex: 1,
-                  alignItems: isRTL ? "flex-end" : "flex-start",
+                  alignItems: alignStart,
                 }}
               >
                 <Text
@@ -137,6 +144,7 @@ export default function RedemptionScreen() {
                     fontWeight: "700",
                     color: colors.foreground,
                     textAlign,
+                    writingDirection,
                   }}
                 >
                   {title}
@@ -147,6 +155,7 @@ export default function RedemptionScreen() {
                     color: colors.mutedForeground,
                     marginTop: 4,
                     textAlign,
+                    writingDirection,
                   }}
                 >
                   {desc}
@@ -158,6 +167,7 @@ export default function RedemptionScreen() {
                     color: colors.accent,
                     marginTop: 8,
                     textAlign,
+                    writingDirection,
                   }}
                 >
                   {cost.toLocaleString()} {t("pts")}
@@ -174,6 +184,8 @@ export default function RedemptionScreen() {
                   fontSize: 15,
                   fontWeight: "700",
                   color: colors.primaryForeground,
+                  textAlign,
+                  writingDirection,
                 }}
               >
                 {t("redeem")}
