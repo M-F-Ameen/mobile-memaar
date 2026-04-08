@@ -599,7 +599,7 @@ export default function DashboardScreen() {
             adjustsFontSizeToFit
             minimumFontScale={0.8}
           >
-            ˜ EGP {(user.points / POINTS_TO_EGP_RATIO).toLocaleString()}
+            ~ EGP {(user.points / POINTS_TO_EGP_RATIO).toLocaleString()}
           </Text>
         </View>
       </Animated.View>
@@ -1759,8 +1759,4 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 });
-
-
-
-
 
