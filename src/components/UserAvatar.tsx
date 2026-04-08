@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import {
   Image,
   StyleSheet,
@@ -15,15 +15,16 @@ interface UserAvatarProps {
   source?: ImageSourcePropType;
 }
 
-const DEFAULT_USER_IMAGE = require("../../assets/user-image.jpg");
+const DEFAULT_USER_IMAGE = require("../../assets/user-image-avatar.jpg");
 
-export default function UserAvatar({
+function UserAvatar({
   size = 40,
   onPress,
   testID,
   source = DEFAULT_USER_IMAGE,
 }: UserAvatarProps) {
   const shellSize = size + 4;
+  const defaultSource = typeof source === "number" ? source : undefined;
   const avatar = (
     <View
       style={[
@@ -39,6 +40,9 @@ export default function UserAvatar({
       <View style={styles.shellShadow} pointerEvents="none" />
       <Image
         source={source}
+        defaultSource={defaultSource}
+        fadeDuration={0}
+        resizeMode="cover"
         style={[
           styles.image,
           {
@@ -59,6 +63,8 @@ export default function UserAvatar({
     </TouchableOpacity>
   );
 }
+
+export default memo(UserAvatar);
 
 const styles = StyleSheet.create({
   shell: {
