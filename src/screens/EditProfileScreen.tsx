@@ -7,7 +7,7 @@ import {
   TextInput,
   StyleSheet,
   Alert,
-} from "@/lib/react-native";
+} from "react-native";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { api } from "@/services/api";
@@ -171,4 +171,5 @@ const styles = StyleSheet.create({
   },
   saveBtn: { paddingVertical: 16, borderRadius: 24, alignItems: "center" },
 });
+
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, ScrollView, StyleSheet } from "@/lib/react-native";
+import { View, Text, ScrollView, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRoute } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
@@ -302,4 +302,5 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
 });
+
 

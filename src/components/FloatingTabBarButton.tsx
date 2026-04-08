@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, TouchableOpacity, View } from "@/lib/react-native";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
 import type { BottomTabBarButtonProps } from "@react-navigation/bottom-tabs";
 import { getShadow } from "@/utils/platformStyles";
 
@@ -113,4 +113,5 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
 });
+
 

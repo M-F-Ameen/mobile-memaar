@@ -1,6 +1,6 @@
 import React from "react";
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, Text, TouchableOpacity, View } from "@/lib/react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { getShadow, platformTextTight } from "@/utils/platformStyles";
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -91,4 +91,5 @@ const styles = StyleSheet.create({
     ...platformTextTight,
   },
 });
+
 

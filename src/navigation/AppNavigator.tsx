@@ -2,14 +2,13 @@ import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { StyleSheet, TouchableOpacity, View } from "@/lib/react-native";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
 import type { BottomTabBarButtonProps } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { getShadow } from "@/utils/platformStyles";
-import { useRTL } from "@/utils/rtl";
 import type { RootStackParamList, MainTabParamList } from "./types";
 
 import SplashScreen from "@/screens/SplashScreen";
@@ -173,15 +172,14 @@ function MainTabs() {
 
 export default function AppNavigator() {
   const { colors } = useTheme();
-  const { navigationDirection, stackAnimation } = useRTL();
 
   return (
-    <NavigationContainer direction={navigationDirection}>
+    <NavigationContainer>
       <Stack.Navigator
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: colors.background },
-          animation: stackAnimation,
+          animation: "slide_from_right",
         }}
       >
         <Stack.Screen name="Splash" component={SplashScreen} />
@@ -303,4 +301,5 @@ const styles = StyleSheet.create({
     ...getShadow("card"),
   },
 });
+
 

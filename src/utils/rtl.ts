@@ -1,27 +1,21 @@
-import { useMemo } from "react";
-import { useLanguage } from "@/context/LanguageContext";
-
-export function getRTLProps(isRTL: boolean) {
-  const navigationDirection = isRTL ? "rtl" : "ltr";
-
+export function getRTLProps(_isRTL: boolean) {
   return {
-    isRTL,
-    direction: navigationDirection,
-    navigationDirection,
-    rowDirection: isRTL ? "row-reverse" : "row",
-    textAlign: isRTL ? "right" : "left",
-    writingDirection: navigationDirection,
-    alignStart: isRTL ? "flex-end" : "flex-start",
-    alignEnd: isRTL ? "flex-start" : "flex-end",
-    badgeAlign: isRTL ? "left" : "right",
+    isRTL: false,
+    direction: "ltr",
+    navigationDirection: "ltr",
+    rowDirection: "row",
+    textAlign: "left",
+    writingDirection: "ltr",
+    alignStart: "flex-start",
+    alignEnd: "flex-end",
+    badgeAlign: "right",
     backIcon: "arrow-back",
-    forwardIcon: isRTL ? "arrow-back" : "arrow-forward",
-    chevronForwardIcon: isRTL ? "chevron-back" : "chevron-forward",
-    stackAnimation: isRTL ? "slide_from_left" : "slide_from_right",
+    forwardIcon: "arrow-forward",
+    chevronForwardIcon: "chevron-forward",
+    stackAnimation: "slide_from_right",
   } as const;
 }
 
 export function useRTL() {
-  const { isRTL } = useLanguage();
-  return useMemo(() => getRTLProps(isRTL), [isRTL]);
+  return getRTLProps(false);
 }

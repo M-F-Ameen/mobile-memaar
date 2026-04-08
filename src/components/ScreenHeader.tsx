@@ -1,13 +1,13 @@
 import React from "react";
-import { StyleSheet, Text, View } from "@/lib/react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import IconActionButton from "@/components/IconActionButton";
 import UserAvatar from "@/components/UserAvatar";
+import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import type { RootNavigationProp } from "@/navigation/types";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useRTL } from "@/utils/rtl";
 
 interface Props {
   title: string;
@@ -37,10 +37,13 @@ export default function ScreenHeader({
   notificationTestID = "header-notifications-button",
 }: Props) {
   const nav = useNavigation<RootNavigationProp>();
+  const { isRTL } = useLanguage();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { isRTL, textAlign, writingDirection, backIcon, badgeAlign } =
-    useRTL();
+  const textAlign = isRTL ? "right" : "left";
+  const writingDirection = isRTL ? "rtl" : "ltr";
+  const backIcon: keyof typeof Ionicons.glyphMap = "arrow-back";
+  const badgeAlign = isRTL ? "left" : "right";
 
   const actionsCluster = (
     <View
@@ -188,4 +191,5 @@ const styles = StyleSheet.create({
     textAlign: "left",
   },
 });
+
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ScrollView, View, useWindowDimensions } from "@/lib/react-native";
+import { ScrollView, View, useWindowDimensions } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import ScreenHeader from "@/components/ScreenHeader";
 import { SkeletonList } from "@/components/SkeletonCard";
@@ -80,4 +80,5 @@ export default function UnitsScreen() {
     </View>
   );
 }
+
 

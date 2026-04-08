@@ -5,7 +5,7 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
-} from "@/lib/react-native";
+} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRoute } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
@@ -434,4 +434,5 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 });
+
 

@@ -1,5 +1,5 @@
 import React from "react";
-import { Modal, View, Text, TouchableOpacity, StyleSheet } from "@/lib/react-native";
+import { Modal, View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { useTheme } from "@/context/ThemeContext";
 import { useRTL } from "@/utils/rtl";
 
@@ -89,4 +89,5 @@ const styles = StyleSheet.create({
   actions: { flexDirection: "row", gap: 12 },
   btn: { flex: 1, paddingVertical: 14, borderRadius: 16, alignItems: "center" },
 });
+
 
