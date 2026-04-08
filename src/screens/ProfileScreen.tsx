@@ -99,7 +99,9 @@ export default function ProfileScreen() {
       <ScreenHeader
         title={t("profile")}
         showBack={false}
-        notificationTestID="profile-notifications-button"
+        actionIcon="settings-outline"
+        onActionPress={() => nav.navigate("Settings")}
+        notificationTestID="settings-button"
       />
 
       <View style={styles.content}>

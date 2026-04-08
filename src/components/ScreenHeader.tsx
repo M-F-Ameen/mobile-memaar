@@ -1,5 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import IconActionButton from "@/components/IconActionButton";
 import UserAvatar from "@/components/UserAvatar";
@@ -14,6 +15,8 @@ interface Props {
   showNotification?: boolean;
   notificationCount?: number;
   onAvatarPress?: () => void;
+  actionIcon?: keyof typeof Ionicons.glyphMap;
+  onActionPress?: () => void;
   onNotificationPress?: () => void;
   testID?: string;
   avatarTestID?: string;
@@ -26,6 +29,8 @@ export default function ScreenHeader({
   showNotification = true,
   notificationCount = 3,
   onAvatarPress,
+  actionIcon = "notifications-outline",
+  onActionPress,
   onNotificationPress,
   testID = "screen-header",
   avatarTestID = "header-avatar",
@@ -37,27 +42,27 @@ export default function ScreenHeader({
   const { isRTL, textAlign, writingDirection, backIcon, badgeAlign } =
     useRTL();
 
-  const accessoryCluster = (
+  const actionsCluster = (
     <View
       style={[
-        styles.accessoryCluster,
+        styles.actionsCluster,
         { flexDirection: isRTL ? "row-reverse" : "row" },
       ]}
     >
-      <UserAvatar
-        onPress={
-          onAvatarPress ?? (() => nav.navigate("MainTabs", { screen: "Profile" }))
-        }
-        testID={avatarTestID}
-      />
       {showNotification ? (
         <IconActionButton
-          icon="notifications-outline"
-          onPress={onNotificationPress ?? (() => nav.navigate("Notifications"))}
+          icon={actionIcon}
+          onPress={
+            onActionPress ??
+            onNotificationPress ??
+            (() => nav.navigate("Notifications"))
+          }
           iconColor={colors.foreground}
           boxed={false}
           testID={notificationTestID}
-          badgeCount={notificationCount}
+          badgeCount={
+            actionIcon === "notifications-outline" ? notificationCount : undefined
+          }
           badgeBackgroundColor="#d71920"
           badgeTextColor="#fff"
           badgeAlign={badgeAlign}
@@ -87,22 +92,53 @@ export default function ScreenHeader({
       ]}
       testID={testID}
     >
-      <View style={[styles.sideSlot, isRTL ? styles.sideSlotRtl : styles.sideSlotLtr]}>
-        {isRTL ? accessoryCluster : null}
+      <View
+        style={[
+          styles.sideSlot,
+          isRTL ? styles.sideSlotRtl : styles.sideSlotLtr,
+        ]}
+      >
+        {isRTL ? actionsCluster : null}
       </View>
-      <View style={[styles.titleSlot, isRTL ? styles.titleSlotRtl : styles.titleSlotLtr]}>
-        <Text
+
+      <View
+        style={[
+          styles.titleSlot,
+          isRTL ? styles.titleSlotRtl : styles.titleSlotLtr,
+        ]}
+      >
+        <View
           style={[
-            styles.title,
-            { color: colors.foreground, textAlign, writingDirection },
+            styles.titleCluster,
+            { flexDirection: isRTL ? "row-reverse" : "row" },
           ]}
-          numberOfLines={1}
         >
-          {title}
-        </Text>
+          <UserAvatar
+            onPress={
+              onAvatarPress ??
+              (() => nav.navigate("MainTabs", { screen: "Profile" }))
+            }
+            testID={avatarTestID}
+          />
+          <Text
+            style={[
+              styles.title,
+              { color: colors.foreground, textAlign, writingDirection },
+            ]}
+            numberOfLines={1}
+          >
+            {title}
+          </Text>
+        </View>
       </View>
-      <View style={[styles.sideSlot, isRTL ? styles.sideSlotRtl : styles.sideSlotLtr]}>
-        {isRTL ? null : accessoryCluster}
+
+      <View
+        style={[
+          styles.sideSlot,
+          isRTL ? styles.sideSlotRtl : styles.sideSlotLtr,
+        ]}
+      >
+        {isRTL ? null : actionsCluster}
       </View>
     </View>
   );
@@ -126,7 +162,7 @@ const styles = StyleSheet.create({
   sideSlotRtl: {
     alignItems: "flex-start",
   },
-  accessoryCluster: {
+  actionsCluster: {
     alignItems: "center",
     gap: 10,
   },
@@ -140,7 +176,13 @@ const styles = StyleSheet.create({
   titleSlotRtl: {
     alignItems: "flex-end",
   },
+  titleCluster: {
+    alignItems: "center",
+    gap: 10,
+    maxWidth: "100%",
+  },
   title: {
+    flexShrink: 1,
     fontSize: 20,
     fontWeight: "700",
     textAlign: "left",
