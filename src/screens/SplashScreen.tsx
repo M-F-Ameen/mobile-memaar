@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { View, Text, StyleSheet, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { APP_NAME, SPLASH_DURATION_MS } from "@/constants";
+import { APP_LOGO } from "@/constants/images";
 
 export default function SplashScreen() {
   const nav = useNavigation<any>();
@@ -16,7 +17,9 @@ export default function SplashScreen() {
   return (
     <View style={styles.container} testID="splash-screen">
       <Image
-        source={require("../../assets/Degla icon.png")}
+        source={APP_LOGO}
+        defaultSource={APP_LOGO}
+        fadeDuration={0}
         style={styles.logoImage}
         resizeMode="contain"
       />

@@ -4,6 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useTheme } from "@/context/ThemeContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { APP_LOGO } from "@/constants/images";
 
 const slides = [
   {
@@ -60,7 +61,9 @@ export default function OnboardingScreen() {
       <View style={styles.center}>
         <View style={styles.logoBox}>
           <Image
-            source={require("../../assets/Degla icon.png")}
+            source={APP_LOGO}
+            defaultSource={APP_LOGO}
+            fadeDuration={0}
             style={styles.logo}
             resizeMode="contain"
           />

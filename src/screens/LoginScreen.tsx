@@ -12,6 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { useRTL } from "@/utils/rtl";
+import { APP_LOGO } from "@/constants/images";
 
 export default function LoginScreen() {
   const { t } = useLanguage();
@@ -34,7 +35,9 @@ export default function LoginScreen() {
     >
       <View style={styles.inner}>
         <Image
-          source={require("../../assets/Degla icon.png")}
+          source={APP_LOGO}
+          defaultSource={APP_LOGO}
+          fadeDuration={0}
           style={styles.logo}
           resizeMode="contain"
         />
